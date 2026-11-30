@@ -55,8 +55,7 @@ const promoItems = c.promos.map((p) => `<b>${esc(p.title)}</b> (${esc(p.tag)}) �
 const faqItems = c.faq.map((f) => `<b>${esc(f.q)}</b> ${esc(f.a)}`);
 
 const PAGES = {
-  "index.html": `  <h1>Signa Cafe — a neighbourhood all-day cafe in Nusa Dua, Bali</h1>
-  <p>
+  "index.html": `  <p>
     Family-run since ${s.since}. Specialty coffee, pizza, fresh pasta, all-day breakfast
     and an in-house bakery on Jl. Raya Kampial in Benoa, Nusa Dua — the Bukit peninsula,
     minutes from Ungasan, Jimbaran and Tanjung Benoa. Work-friendly tables, free fast WiFi,
