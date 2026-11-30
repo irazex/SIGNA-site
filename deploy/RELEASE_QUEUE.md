@@ -1,5 +1,12 @@
 # Signa Cafe release queue
 
+## signa-homepage-h1-20261130
+
+- **DONE**, 30.11.2026 WITA. [PR #20](https://github.com/irazex/SIGNA-site/pull/20), проверенная ревизия `99761afd5339`, слияние в main `5977c281801f`. Независимое ревью LOGIC и SEC прошло.
+- На хостинг `signa.cafe` передан `index.html`. Временный файл сверён перед переключением через FTP с TLS для входа и команд. HTTPS вернул точную копию из Git с SHA-256 `6064bc5ca499f124277e2c7777a5c9aa664519af7fa8e3945bc40cb2d90bd698`.
+- Chrome на проде подтвердил один видимый H1 без JS, а с JS проверены EN на десктопе и RU/ID на мобильной ширине. Запрос с User-Agent Bingbot получил HTTP 200 и H1 в обычном HTML. IndexNow принял обновление главной с HTTP 200.
+- Для отката `9d00f62a363e:index.html` сверен с предыдущей боевой копией до переключения.
+
 ## signa-stories-recovery-20261109
 
 - Owner thread: `01a06f49-ffde-7933-9b13-b8900a0e6aaf` (task author).
