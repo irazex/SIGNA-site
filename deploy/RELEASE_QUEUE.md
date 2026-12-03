@@ -1,5 +1,10 @@
 # Signa Cafe release queue
 
+## signa-localindonesia-verification-20261204
+
+- **READY**, 4 декабря 2026 WITA. На главную страницу добавлен метатег для подтверждения управления [карточкой SIGNA в Local Indonesia](https://localindonesia.net/usaha/signa-cafe-badung). После подтверждения каталог публикует прямую ссылку на `signa.cafe`.
+- Выпуск содержит `index.html`. До переключения сверить временный файл и сохранить предыдущую копию. После переключения сверить HTML по HTTPS, проверить метатег в `<head>`, затем подтвердить домен в каталоге и проверить публичную ссылку.
+
 ## signa-homepage-h1-20261130
 
 - **DONE**, 30.11.2026 WITA. [PR #20](https://github.com/irazex/SIGNA-site/pull/20), проверенная ревизия `99761afd5339`, слияние в main `5977c281801f`. Независимое ревью LOGIC и SEC прошло.
