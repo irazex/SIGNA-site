@@ -1,7 +1,351 @@
 {
-  "version": "20261126d",
+  "version": "20261203a",
   "note": "Source of truth for /stories. Edited by hand or via /admin -> Stories tab. Rendered server-side by story.php / stories.php - no build step, no JS required, so AI crawlers see full text.",
   "posts": [
+    {
+      "slug": "balinese-fruit-plate-nusa-dua",
+      "date": "2026-12-10",
+      "cover": "assets/stories/balinese-fruit-plate-2b1dca80.webp",
+      "dish": {
+        "name": "Balinese Fruit Plate",
+        "price": "69 000 IDR",
+        "menuUrl": "https://signa.dishi.rest/",
+        "syrveId": "2b1dca80-30c5-48a6-b163-506862bd4ae1",
+        "syrveCategory": "SALADS AND APPETIZERS"
+      },
+      "tags": [
+        "balinese fruit plate",
+        "fruit plate",
+        "nusa dua",
+        "bukit",
+        "ungasan",
+        "breakfast",
+        "brunch",
+        "family cafe"
+      ],
+      "sourceFacts": [
+        "The dish name is Balinese Fruit Plate.",
+        "The menu price is 69 000 IDR.",
+        "The dish is listed in the Salads and Appetizers section.",
+        "The plate includes magenta dragon fruit, ripe mango, banana, watermelon, and pineapple.",
+        "The plate is finished with fresh mint, lime, and delicate edible flowers.",
+        "Fruit platters in Indonesia are commonly served as fresh fruit, cut fruit, or rujak-style fruit with seasoning, depending on the setting.",
+        "Dragon fruit comes from cactus species in the genus Selenicereus, native to the Americas, and is now widely grown in Southeast Asia.",
+        "Mango has been cultivated in South Asia for more than 4,000 years and is now common across tropical regions.",
+        "Pineapple originated in South America and spread through global trade after European contact in the late fifteenth century.",
+        "Watermelon was cultivated in Africa before spreading through the Mediterranean and Asia.",
+        "Bananas were domesticated in Southeast Asia and New Guinea before spreading widely through the tropics.",
+        "Good fruit plate preparation depends on ripeness, clean cutting, and serving fruit soon after cutting.",
+        "Signa Cafe is a family cafe with the tagline Eat. Meet. Create.",
+        "Signa Cafe has been open since 2024.",
+        "Signa Cafe is at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361.",
+        "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30."
+      ],
+      "en": {
+        "faq": [
+          {
+            "q": "Where can I get a fresh fruit plate in Nusa Dua?",
+            "a": "You can order the Balinese Fruit Plate at Signa Cafe in Nusa Dua. It is a tropical platter of dragon fruit, mango, banana, watermelon, and pineapple with mint, lime, and edible flowers."
+          },
+          {
+            "q": "Is the Balinese Fruit Plate good for breakfast on the Bukit?",
+            "a": "Yes, the Balinese Fruit Plate works well for breakfast on the Bukit because it is light, fresh, and easy to share. Signa Cafe opens at 08:00 daily."
+          },
+          {
+            "q": "Is Signa Cafe near Ungasan for brunch?",
+            "a": "Yes, Signa Cafe is a short drive from Ungasan and is open from 08:00 for brunch. The Balinese Fruit Plate is a useful order if you want fruit before coffee, eggs, pastries, or a larger main."
+          },
+          {
+            "q": "Is the Balinese Fruit Plate kid-friendly?",
+            "a": "Yes, it is kid-friendly because the fruit is familiar, naturally sweet, and served without heavy dressing. Children who like mango, banana, watermelon, or pineapple will usually find something easy to eat."
+          }
+        ],
+        "seoTitle": "Balinese Fruit Plate in Nusa Dua",
+        "category": "Appetizer",
+        "description": "Balinese Fruit Plate in Nusa Dua: dragon fruit, mango, banana, watermelon and pineapple with mint and lime at Signa Cafe.",
+        "keywords": [
+          "balinese fruit plate",
+          "fruit plate nusa dua",
+          "tropical fruit platter",
+          "breakfast",
+          "brunch",
+          "family cafe",
+          "kid-friendly",
+          "coffee",
+          "bukit cafe",
+          "ungasan cafe",
+          "nusa dua breakfast"
+        ],
+        "facts": [
+          [
+            "Origin",
+            "Tropical fruit platters come from everyday fresh fruit service rather than one single inventor or year."
+          ],
+          [
+            "Key ingredients",
+            "Dragon fruit, mango, banana, watermelon, pineapple, mint, lime and edible flowers."
+          ],
+          [
+            "Price",
+            "69 000 IDR."
+          ],
+          [
+            "Best time",
+            "Morning breakfast or light brunch, especially when you want something fresh."
+          ],
+          [
+            "Who it suits",
+            "Families, children, light eaters, and guests sharing several dishes."
+          ],
+          [
+            "Address",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361."
+          ]
+        ],
+        "lead": "The Balinese Fruit Plate in Nusa Dua is a fresh tropical platter for breakfast, brunch, or sharing before a larger meal.",
+        "title": "Balinese Fruit Plate: a fresh start before the day gets heavy",
+        "blocks": [
+          {
+            "h": "A fruit plate with a long tropical map",
+            "p": [
+              "A fruit plate does not have one tidy origin story. People have served cut fruit wherever ripe fruit is plentiful, and in Indonesia that can mean anything from a simple plate after a meal to rujak, where fruit is cut and served with a sweet, sour, spicy seasoning. A cafe fruit platter sits on the gentler side of that habit: fresh fruit, cut cleanly, served cold or cool, with enough acidity to keep it lively.",
+              "The ingredients carry their own history. Mango has been cultivated in South Asia for more than 4,000 years, then travelled across tropical regions until it became part of everyday eating in many warm countries. Pineapple began in South America and moved around the world after European contact in the late fifteenth century. Watermelon was cultivated in Africa before it spread through the Mediterranean and Asia. Bananas were domesticated in Southeast Asia and New Guinea, while dragon fruit comes from cactus species native to the Americas and is now widely grown across Southeast Asia.",
+              "That mix of routes is why a modern tropical fruit plate feels so familiar in this part of the world. It is not a museum piece. It is a practical way to eat fruit at the point where ripeness, weather, and appetite meet."
+            ]
+          },
+          {
+            "h": "What is on Signa's plate",
+            "p": [
+              "The Balinese Fruit Plate at Signa Cafe is an abundant tropical platter with magenta dragon fruit, ripe mango, banana, watermelon, and pineapple, finished with fresh mint, lime, and delicate edible flowers. The price is 69 000 IDR.",
+              "Each fruit brings a different job to the plate. Dragon fruit gives colour and a mild, juicy bite. Mango adds softness and perfume when it is properly ripe. Banana makes the plate more filling, which helps if this is your first food of the day. Watermelon brings water and crunch, while pineapple adds sharper acidity. Mint and lime keep the fruit from feeling flat, especially after a few sweet bites.",
+              "This is the kind of order that works before heavier food because it does not ask much from the appetite. It also works at a table that is not yet sure what everyone wants. One person can start with fruit, another can order eggs or something baked, and the plate can sit in the middle without becoming the main event."
+            ]
+          },
+          {
+            "h": "Why simple fruit still takes care",
+            "p": [
+              "A good fruit plate depends less on cooking and more on judgement. The cook has to choose fruit that is ripe enough to taste of itself but firm enough to cut neatly. Mango that is too hard tastes green; mango that is too soft collapses. Pineapple needs trimming well because tough eyes and a fibrous core can make a beautiful fruit unpleasant. Watermelon loses its clean bite if it sits too long after cutting.",
+              "Knife work matters because fruit changes quickly once it is opened. Clean cuts hold juice better and make the platter easier to eat with a fork. Lime is useful for flavour, but it also needs restraint. Too much acid can make ripe fruit taste thin, while a small amount sharpens the sweetness. Mint has the same problem: it should smell fresh, not take over the plate.",
+              "This is why fruit service is often a good test of a kitchen's everyday discipline. There is no sauce to cover poor ripeness and no frying to add richness. The value is in good selection, clean preparation, and serving it while the fruit still has its own texture."
+            ]
+          },
+          {
+            "h": "When to order it at Signa Cafe",
+            "p": [
+              "Signa Cafe is in Nusa Dua on the Bukit, a short drive from Ungasan, and it works well as a family cafe when different people want different kinds of food. For this plate, the most useful time is morning. The cafe opens at 08:00 daily, and from 08:00 till 09:00 there is free coffee with any order, which fits neatly if you want a light breakfast and a hot drink before the day starts.",
+              "It is also a good brunch order if you are not ready for a heavy plate. Fruit gives you something fresh while you decide whether to add a sandwich, salad, pastry, or a cooked dish. If you are coming after the beach, a cold drink can work, but coffee is the cleaner match in the morning because it gives bitterness against the sweetness of mango and banana.",
+              "Families should find it easy to share. The plate is kid-friendly because the pieces are familiar and the flavours are direct. Children who avoid salad leaves or sauces will often still eat watermelon, banana, or mango. Adults who want something light before a meeting, a drive, or a long lunch can use it the same way."
+            ]
+          },
+          {
+            "h": "Who should choose it",
+            "p": [
+              "Choose this dish if you want freshness more than richness. It suits a guest who has had several heavy meals in a row, someone who wants a small breakfast before coffee, or a table ordering several things to share. Travellers may find it useful because tropical fruit is part of the pleasure of eating here, but a prepared platter saves the trouble of buying, peeling, and cutting fruit yourself.",
+              "This is not a full cooked breakfast, and it is not trying to be dessert. The sweetness comes from ripe fruit, with lime and mint keeping the finish clean. If you want protein, order something alongside it. If you want a lighter first course before lunch, this is enough to wake up the appetite without filling the table too early.",
+              "Signa Cafe is open 08:00-23:00 daily, with last order at 22:30, so you can order it early or later in the day. Still, fruit is at its best when it feels like a beginning: before plans, before a larger meal, or before the afternoon gets too hot and slow."
+            ]
+          }
+        ],
+        "coverAlt": "Balinese Fruit Plate with dragon fruit, mango, banana, watermelon and pineapple"
+      },
+      "ru": {
+        "faq": [
+          {
+            "q": "Где попробовать фруктовую тарелку в Signa Cafe в Нуса Дуа?",
+            "a": "Фруктовую тарелку можно заказать в Signa Cafe по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361."
+          },
+          {
+            "q": "Сколько стоит фруктовая тарелка в Signa Cafe?",
+            "a": "Фруктовая тарелка стоит 69 000 IDR."
+          },
+          {
+            "q": "Подходит ли фруктовая тарелка в Signa Cafe для завтрака с детьми?",
+            "a": "Да, фруктовая тарелка подходит для завтрака с детьми: кусочки удобно делить за столом, а вкус остаётся лёгким и знакомым."
+          },
+          {
+            "q": "Что заказать в Signa Cafe после поездки с Букита или из Унгасана?",
+            "a": "После поездки с Букита или из Унгасана можно взять фруктовую тарелку как лёгкое блюдо для бранча или паузы с кофе."
+          }
+        ],
+        "seoTitle": "Balinese Fruit Plate в Signa Cafe",
+        "category": "Салаты и закуски",
+        "description": "Balinese Fruit Plate в Signa Cafe: лёгкая фруктовая тарелка для завтрака, бранча или перекуса в Нуса Дуа.",
+        "keywords": [
+          "Signa Cafe",
+          "Balinese Fruit Plate",
+          "фруктовая тарелка",
+          "Нуса Дуа",
+          "Букит",
+          "Унгасан",
+          "завтрак",
+          "бранч",
+          "кофе",
+          "с детьми"
+        ],
+        "facts": [
+          [
+            "Блюдо",
+            "Balinese Fruit Plate"
+          ],
+          [
+            "Цена",
+            "69 000 IDR"
+          ],
+          [
+            "Раздел меню",
+            "Салаты и закуски"
+          ],
+          [
+            "Состав",
+            "драгонфрут, манго, банан, арбуз, ананас, свежая мята, лайм, съедобные цветы"
+          ],
+          [
+            "Кафе",
+            "Signa Cafe"
+          ],
+          [
+            "Слоган",
+            "Eat. Meet. Create."
+          ]
+        ],
+        "lead": "Balinese Fruit Plate в Signa Cafe - лёгкая тарелка со спелыми тропическими фруктами, мятой и лаймом. Её удобно заказать на завтрак, на бранч или днём, когда хочется свежей еды без тяжёлых соусов и жареных компонентов.",
+        "title": "Фруктовая тарелка Balinese Fruit Plate в Signa Cafe",
+        "blocks": [
+          {
+            "h": "Когда хочется свежего вкуса",
+            "p": [
+              "Фруктовая тарелка в Signa Cafe держится на простых вещах: спелые плоды, ровная нарезка и подача без лишних добавок. В ней есть драгонфрут, манго, банан, арбуз, ананас, свежая мята, лайм и съедобные цветы. Стоит блюдо 69 000 IDR.",
+              "Такой заказ хорош утром, когда плотная еда пока не нужна. Его можно взять отдельно, поставить в центр стола или добавить к кофе: лайм даёт кислинку, мята добавляет прохладный аромат, а сладость фруктов остаётся главной.",
+              "Для гостей с детьми это удобный формат. Кусочки легко разделить, вкус знакомый, острых соусов и сложных приправ нет. Signa Cafe работает как семейное кафе, поэтому такая тарелка хорошо подходит для стола, где у взрослых и детей разный аппетит."
+            ]
+          },
+          {
+            "h": "Что даёт каждый фрукт",
+            "p": [
+              "Драгонфрут добавляет сочность и мягкую сладость. У него спокойный вкус, зато яркая мякоть сразу делает тарелку заметной. Плод родом из Америки, но сегодня его широко выращивают в Юго-Восточной Азии, поэтому на Бали он давно воспринимается как привычный тропический фрукт.",
+              "Манго отвечает за более насыщенный вкус. У спелого плода аромат теплее и плотнее, чем у арбуза или драгонфрута. Манго выращивают в Южной Азии больше 4 000 лет, а сейчас оно распространено во многих тропических регионах. Рядом с ананасом его сладость ощущается особенно выразительно.",
+              "Банан смягчает общий вкус и добавляет сытности. Его одомашнили в Юго-Восточной Азии и Новой Гвинее, после чего он распространился по тропикам. Арбуз даёт много сока; его культивировали в Африке ещё до того, как он разошёлся через Средиземноморье и Азию. Ананас родом из Южной Америки, а после европейских контактов конца пятнадцатого века попал в мировую торговлю. В этой тарелке он нужен для яркой кислинки."
+            ]
+          },
+          {
+            "h": "Фрукты на Бали и подача в кафе",
+            "p": [
+              "В Индонезии фруктовые тарелки бывают разными. Иногда это простая нарезка на одного, иногда большая порция на компанию, а иногда вариант ближе к руджаку, где к фруктам добавляют приправу. В Signa Cafe выбран спокойный формат: аккуратные кусочки, свежий аромат и без тяжёлой заправки.",
+              "По настроению это блюдо ближе к лёгкой закуске, чем к полноценному обеду. Оно подойдёт перед прогулкой по Нуса Дуа, после дороги с Букита или как первая еда дня, если позже планируется более плотный приём пищи. Для бранча тарелку удобно сочетать с напитком и чем-то более сытным для тех, кто хочет продолжить завтрак.",
+              "Signa Cafe открыто с 2024 года и работает под слоганом Eat. Meet. Create. Кафе находится по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Часы работы - ежедневно с 08:00 до 23:00, последний заказ принимают в 22:30. Ранним гостям может быть кстати акция: с 08:00 до 09:00 кофе дают бесплатно при любом заказе."
+            ]
+          },
+          {
+            "h": "Кому стоит выбрать эту тарелку",
+            "p": [
+              "Balinese Fruit Plate уместна, когда хочется сладкого, но не десерта с кремом и не выпечки. В ней есть сочность, мягкая сладость и кислинка, поэтому блюдо не кажется однообразным даже без сиропа.",
+              "Её можно заказать в первой половине дня перед встречей, работой за ноутбуком или поездкой в Унгасан. Тарелка не перегружает, но помогает быстро перекусить, если времени на долгий обед нет. Тем, кто предпочитает вегетарианскую еду или начинает день с фруктов, такой вариант будет особенно близок.",
+              "Качество здесь зависит от базовых деталей: насколько спелые фрукты, как они нарезаны и как быстро попали на стол. В хорошей подаче такая еда не нуждается в усложнении. Она просто даёт свежий вкус тропиков и аккуратно вписывается в ритм дня в Signa Cafe."
+            ]
+          }
+        ],
+        "coverAlt": "Balinese Fruit Plate в Signa Cafe: драгонфрут, манго, банан, арбуз, ананас, мята и лайм"
+      },
+      "id": {
+        "faq": [
+          {
+            "q": "Apakah Balinese Fruit Plate tersedia untuk sarapan di Nusa Dua?",
+            "a": "Ya, Balinese Fruit Plate bisa menjadi pilihan sarapan di Nusa Dua karena Signa Cafe buka sejak 08:00 setiap hari. Piring buah ini cocok saat ingin makan ringan dengan rasa buah tropis yang segar."
+          },
+          {
+            "q": "Di mana kafe keluarga di Bukit yang punya piring buah tropis?",
+            "a": "Signa Cafe di area Nusa Dua, tidak jauh dari rute Bukit dan Ungasan, menyajikan Balinese Fruit Plate sebagai pilihan buah tropis. Kafe ini membawa konsep kafe keluarga dengan suasana ramah anak."
+          },
+          {
+            "q": "Berapa harga Balinese Fruit Plate di Signa Cafe?",
+            "a": "Harga Balinese Fruit Plate adalah 69 000 IDR. Hidangan ini tercantum dalam bagian Salads and Appetizers."
+          },
+          {
+            "q": "Apa saja isi Balinese Fruit Plate?",
+            "a": "Balinese Fruit Plate berisi buah naga magenta, mangga matang, pisang, semangka, dan nanas. Penyajiannya dilengkapi daun mint segar, jeruk nipis, dan bunga edible yang halus."
+          }
+        ],
+        "seoTitle": "Balinese Fruit Plate di Signa Cafe Nusa Dua",
+        "category": "Food",
+        "description": "Balinese Fruit Plate di Signa Cafe Nusa Dua: piring buah tropis segar untuk sarapan, brunch, atau jeda ringan di Bali.",
+        "keywords": [
+          "Balinese Fruit Plate",
+          "Signa Cafe",
+          "Nusa Dua",
+          "Bukit",
+          "Ungasan",
+          "sarapan",
+          "brunch",
+          "kafe keluarga",
+          "ramah anak",
+          "kopi",
+          "buah tropis Bali"
+        ],
+        "facts": [
+          [
+            "Nama tempat",
+            "Signa Cafe"
+          ],
+          [
+            "Tagline",
+            "Eat. Meet. Create."
+          ],
+          [
+            "Buka sejak",
+            "2024"
+          ],
+          [
+            "Alamat",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Jam buka",
+            "08:00-23:00 setiap hari, pesanan terakhir 22:30"
+          ],
+          [
+            "Harga hidangan",
+            "69 000 IDR [per 2026-12-10]"
+          ]
+        ],
+        "lead": "Balinese Fruit Plate di Signa Cafe menempatkan buah tropis sebagai hidangan ringan yang mudah dipahami: potongan buah matang, jeruk nipis, mint, dan sentuhan bunga edible.",
+        "title": "Balinese Fruit Plate: Piring Buah Tropis di Signa Cafe",
+        "blocks": [
+          {
+            "h": "Warna buah di meja pagi",
+            "p": [
+              "Ada makanan yang menarik perhatian bukan karena bentuknya rumit, melainkan karena warnanya langsung terbaca. Balinese Fruit Plate di Signa Cafe berada di wilayah itu. Di atas piring, buah naga magenta memberi warna paling tegas, lalu disusul mangga matang, pisang, semangka, dan nanas. Daun mint segar, jeruk nipis, serta bunga edible yang halus menjadi penyelesai tanpa membuat hidangan terasa berat.",
+              "Piring buah seperti ini akrab di Indonesia dalam beberapa wajah. Di rumah makan, hotel, atau kafe, buah bisa hadir sebagai buah segar, buah potong, atau versi rujak dengan bumbu, tergantung tempatnya. Di sini, arahnya jelas ke buah potong yang rapi dan bersih, dengan rasa alami buah sebagai pusatnya. Harga Balinese Fruit Plate adalah 69 000 IDR, dan hidangan ini berada di bagian Salads and Appetizers.",
+              "Untuk sarapan, piring buah memberi awal yang ringan sebelum kopi atau makanan lain. Untuk brunch, ia bisa menjadi pendamping saat meja diisi beberapa pesanan. Bagi tamu yang datang bersama keluarga, termasuk anak-anak, buah potong juga mudah dibagi tanpa perlu banyak penjelasan. Itulah sebabnya hidangan sederhana seperti ini sering terasa berguna di kafe keluarga yang ramah anak."
+            ]
+          },
+          {
+            "h": "Rasa tropis yang tidak perlu dibuat ramai",
+            "p": [
+              "Komposisi buahnya membawa beberapa arah rasa. Mangga matang memberi manis yang lembut dan berisi. Semangka membawa banyak air, sehingga mulut terasa bersih setelah gigitan yang lebih manis. Nanas memberi asam segar, sementara pisang menambah tekstur yang lebih padat. Buah naga magenta tidak hanya hadir untuk warna; rasanya yang ringan membuatnya cocok berdampingan dengan buah lain tanpa mendominasi.",
+              "Jeruk nipis berperan penting karena asamnya mengangkat rasa buah yang sudah manis. Mint memberi wangi hijau yang singkat, cukup untuk menyegarkan tanpa mengubah hidangan menjadi seperti minuman. Bunga edible menambah tampilan yang rapi, tetapi tidak perlu dibaca sebagai hiasan yang berlebihan. Pada piring buah, kesan terbaik datang dari buah yang matang, potongan yang bersih, dan penyajian tidak lama setelah dipotong.",
+              "Hal ini membuat Balinese Fruit Plate cocok untuk jeda di tengah hari, terutama saat selera makan belum menuju makanan panas. Tidak semua orang ingin langsung menyantap hidangan besar setelah perjalanan dari kawasan Bukit atau setelah aktivitas di sekitar Nusa Dua. Piring buah memberi ruang untuk makan pelan, lalu melanjutkan dengan kopi, dessert, atau hidangan lain jika masih ingin menambah pesanan."
+            ]
+          },
+          {
+            "h": "Buah yang akrab, asal yang panjang",
+            "p": [
+              "Buah-buahan di piring ini terasa sangat tropis, tetapi masing-masing punya perjalanan panjang sebelum menjadi akrab di Bali. Buah naga berasal dari kelompok kaktus dalam genus Selenicereus, tanaman asli Amerika, lalu kini banyak dibudidayakan di Asia Tenggara. Warnanya yang kuat membuatnya sering dipakai untuk memberi kontras pada piring buah dan minuman.",
+              "Mangga punya sejarah lebih tua dalam budaya pangan Asia. Buah ini telah dibudidayakan di Asia Selatan selama lebih dari 4.000 tahun dan sekarang umum ditemukan di banyak wilayah tropis. Nanas berasal dari Amerika Selatan, kemudian menyebar melalui perdagangan global setelah kontak Eropa pada akhir abad kelima belas. Semangka lebih dulu dibudidayakan di Afrika sebelum menyebar melalui kawasan Mediterania dan Asia.",
+              "Pisang memiliki jejak yang sangat dekat dengan kawasan ini karena didomestikasi di Asia Tenggara dan Nugini sebelum menyebar luas ke daerah tropis lain. Saat buah-buah tersebut disusun bersama, piringnya tidak perlu menjadi pelajaran sejarah di meja makan. Namun, latar asal itu menjelaskan mengapa rasa yang tampak sehari-hari sebenarnya lahir dari perpindahan tanaman, perdagangan, dan kebiasaan makan yang panjang."
+            ]
+          },
+          {
+            "h": "Signa Cafe dan waktu yang pas untuk memesan",
+            "p": [
+              "Signa Cafe memakai tagline Eat. Meet. Create. dan telah buka sejak 2024. Alamat resminya berada di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Kafe ini buka setiap hari pukul 08:00-23:00, dengan pesanan terakhir pukul 22:30. Untuk yang ingin melihat pilihan lain atau memesan secara online, menu dan layanan antar tersedia melalui https://signa.dishi.rest/, sementara Instagramnya ada di @signa.cafe.",
+              "Balinese Fruit Plate paling mudah ditempatkan pada momen awal hari, jeda brunch, atau saat ingin makan sesuatu yang segar sebelum menu yang lebih mengenyangkan. Jika datang pukul 08:00-09:00, ada penawaran kopi gratis dengan pesanan apa pun. Tawaran itu relevan untuk tamu yang ingin memasangkan buah dengan kopi tanpa membuat meja terlalu penuh.",
+              "Konteks lokasinya juga membantu. Nusa Dua sering menjadi titik temu untuk keluarga, pekerja jarak jauh, dan tamu yang bergerak antara Bukit, Ungasan, dan kawasan resor. Piring buah bukan hidangan yang meminta perhatian panjang, tetapi bisa mengisi celah makan dengan cara yang bersih dan ringan. Untuk sebuah kafe yang menampung sarapan, brunch, sampai makan malam larut, pilihan seperti ini punya fungsi yang jelas."
+            ]
+          }
+        ],
+        "coverAlt": "Balinese Fruit Plate dengan buah naga magenta, mangga, pisang, semangka, nanas, mint, jeruk nipis, dan bunga edible di Signa Cafe Nusa Dua"
+      }
+    },
     {
       "slug": "chicken-club-sandwich-nusa-dua",
       "date": "2026-12-03",

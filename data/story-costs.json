@@ -1530,6 +1530,102 @@
         "reasoning": 173
       },
       "usd": 0.0743
+    },
+    {
+      "at": "2026-12-03T01:01:04.404Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 50,
+      "responseId": "resp_028cfa38b22c02fe006b10bf21c0a087d0b0d6fdb195300bdd",
+      "tokens": {
+        "input": 3567,
+        "cachedInput": 0,
+        "output": 2269,
+        "reasoning": 97
+      },
+      "usd": 0.0859
+    },
+    {
+      "at": "2026-12-03T01:01:33.894Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 29,
+      "responseId": "resp_0763ef107d3d244f006b10bf507e3487d0a2bd9628d4640410",
+      "tokens": {
+        "input": 5710,
+        "cachedInput": 2816,
+        "output": 2333,
+        "reasoning": 129
+      },
+      "usd": 0.0859
+    },
+    {
+      "at": "2026-12-03T01:02:08.870Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "transcreate:ru",
+      "seconds": 35,
+      "responseId": "resp_059347de8037c9fa006b10bf6e002887d0ba5da2063e1d5634",
+      "tokens": {
+        "input": 2581,
+        "cachedInput": 0,
+        "output": 1762,
+        "reasoning": 0
+      },
+      "usd": 0.0658
+    },
+    {
+      "at": "2026-12-03T01:03:22.158Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "transcreate:id",
+      "seconds": 73,
+      "responseId": "resp_0550ccfe427cb661006b10bf91075087d096c3721c9db74151",
+      "tokens": {
+        "input": 1862,
+        "cachedInput": 0,
+        "output": 1817,
+        "reasoning": 40
+      },
+      "usd": 0.0638
+    },
+    {
+      "at": "2026-12-03T01:03:57.316Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "polish:ru",
+      "seconds": 35,
+      "responseId": "resp_0647551ed1bcf929006b10bfda3da487d0ae7e8d4f8166ae98",
+      "tokens": {
+        "input": 3092,
+        "cachedInput": 0,
+        "output": 1884,
+        "reasoning": 143
+      },
+      "usd": 0.072
+    },
+    {
+      "at": "2026-12-03T01:04:26.926Z",
+      "slug": "balinese-fruit-plate",
+      "postDate": "2026-12-10",
+      "model": "gpt-5.5",
+      "stage": "polish:id",
+      "seconds": 30,
+      "responseId": "resp_094b3e8ec4fcfd50006b10bffd674c87d0acdaa14d5a5ff8e3",
+      "tokens": {
+        "input": 2673,
+        "cachedInput": 0,
+        "output": 1962,
+        "reasoning": 141
+      },
+      "usd": 0.0722
     }
   ]
 }
