@@ -2,8 +2,9 @@
 
 ## signa-localindonesia-verification-20261204
 
-- **READY**, 4 декабря 2026 WITA. На главную страницу добавлен метатег для подтверждения управления [карточкой SIGNA в Local Indonesia](https://localindonesia.net/usaha/signa-cafe-badung). После подтверждения каталог публикует прямую ссылку на `signa.cafe`.
-- Выпуск содержит `index.html`. До переключения сверить временный файл и сохранить предыдущую копию. После переключения сверить HTML по HTTPS, проверить метатег в `<head>`, затем подтвердить домен в каталоге и проверить публичную ссылку.
+- **DONE**, 4 декабря 2026 WITA. [PR #22](https://github.com/irazex/SIGNA-site/pull/22), ревизия `afd191568305` прошла независимое ревью LOGIC, REL и SEC. Выпущен `index.html` из main `cc62467f14e1`.
+- Прежний HTML сохранён и сверен с `29530143d347:index.html`. Замена проверена на временном файле и выполнена под блокировкой через HTTPS cPanel. Публичный HTML совпадает с выпущенным файлом, SHA-256 `910529733db3430322f449546487d4111c69f589a8123502cc882bd37617b996`.
+- Local Indonesia подтвердил домен. [Публичная карточка SIGNA](https://localindonesia.net/usaha/signa-cafe-badung) вернула HTTP 200 и содержит прямую ссылку на `https://signa.cafe/`.
 
 ## signa-homepage-h1-20261130
 
