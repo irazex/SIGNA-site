@@ -15,29 +15,9 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "heroVariant": "C"
 }/*EDITMODE-END*/;
 
-// ---------- Lang persistence: URL ?lang= → localStorage → navigator → default ----------
-const LANG_STORAGE_KEY = "signa.lang";
-function detectInitialLang(defaultLang) {
-  try {
-    const urlLang = new URLSearchParams(window.location.search).get("lang");
-    if (urlLang && ["en", "ru", "id"].includes(urlLang)) return urlLang;
-    const stored = localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored && ["en", "ru", "id"].includes(stored)) return stored;
-    const nav = (navigator.language || "en").toLowerCase().slice(0, 2);
-    if (nav === "ru") return "ru";
-    if (nav === "id" || nav === "in") return "id";
-  } catch (_) {}
-  return defaultLang || "en";
-}
-
 function HomeApp(){
   const [t, setTweak] = window.useTweaks(TWEAK_DEFAULTS);
-  const [lang, setLangState] = useState(() => detectInitialLang("en"));
-  const setLang = (v) => {
-    setLangState(v);
-    try { localStorage.setItem(LANG_STORAGE_KEY, v); } catch (_) {}
-    document.documentElement.lang = v;
-  };
+  const lang = window.siteLanguage();
 
   useEffect(() => {
     document.documentElement.style.setProperty("--tile", t.tileSize + "px");
@@ -56,7 +36,7 @@ function HomeApp(){
 
   return (
     <div className="signa-app">
-      <window.PageHeader page="home" lang={lang} setLang={setLang}/>
+      <window.PageHeader page="home" lang={lang}/>
 
       <main>
         <window.HeroSection scrapOn={t.scrapbook} lang={lang} variant={t.heroVariant}/>

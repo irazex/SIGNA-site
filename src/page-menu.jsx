@@ -19,6 +19,6 @@ window.mountSitePage("menu", ({ lang, scrapbook }) => (
         "The cards above show twelve seasonal picks. Prices are in IDR. The full live menu, with photos and current availability, lives on our ordering page."
       ]}
     />
-    <window.FooterSection/>
+    <window.FooterSection lang={lang}/>
   </>
 ));

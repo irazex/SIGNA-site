@@ -28,12 +28,11 @@ header('Cache-Control: public, max-age=3600');
 
 - Coordinates: -8.817627, 115.190137
 - Neighbourhoods served: Nusa Dua, Benoa, Tanjung Benoa, Kampial, Ungasan, Jimbaran, Pecatu, Bukit peninsula
-- Hours: <?= $site['hoursOpen'] ?> – <?= $site['hoursClose'] ?> every day. Kitchen closes 22:30. Pizza from 14:00.
+- Hours: <?= $site['hoursOpen'] ?> – <?= $site['hoursClose'] ?> every day. Last orders at <?= $site['lastOrder'] ?>. Pizza from <?= $site['pizzaFrom'] ?>.
 - Phone / WhatsApp: <?= $site['phone'] ?>
 
 - Email: <?= $site['email'] ?>
 
-- Google rating: <?= $site['rating'] ?> from <?= $site['reviewCount'] ?>+ reviews
 - Price range: $$ (most mains 65,000–145,000 IDR)
 - Payment: cash, credit card, QRIS, bank transfer. Currency IDR.
 - Free on-site parking (cars and motorbikes). Free fast WiFi, outlets at most tables.
@@ -58,10 +57,9 @@ header('Cache-Control: public, max-age=3600');
 
 ## Pages
 
-- <?= ST_BASE ?>/ — home
-- <?= ST_BASE ?>/menu.html — menu highlights and current offers
-- <?= ST_BASE ?>/about.html — the room, the story, working from the cafe
-- <?= ST_BASE ?>/visit.html — map, directions, hours, FAQ, contact
+<?php foreach (['/' => 'nav_home', '/menu.html' => 'nav_menu', '/about.html' => 'nav_about', '/visit.html' => 'nav_visit'] as $path => $label): ?>
+- [<?= st_t($label, 'en') ?>](<?= st_page_url($path, 'en', true) ?>) · [<?= st_t($label, 'ru') ?>](<?= st_page_url($path, 'ru', true) ?>) · [<?= st_t($label, 'id') ?>](<?= st_page_url($path, 'id', true) ?>)
+<?php endforeach; ?>
 - <?= st_url(null, 'en') ?> — Stories: one dish, one story, every week
 - <?= st_url(null, 'ru') ?> — Истории (Russian)
 - <?= st_url(null, 'id') ?> — Cerita (Indonesian)

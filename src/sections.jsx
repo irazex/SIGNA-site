@@ -11,7 +11,7 @@ const STRINGS = {
   en: {
     nav_tell: "Contact us", nav_menu: "Menu", nav_sig: "Signature",
     nav_place: "Place", nav_order: "Order", nav_find: "Find us",
-    nav_home: "Home", nav_about: "Place", nav_visit: "Visit", nav_stories: "Stories",
+    nav_home: "Home", nav_about: "Place", nav_visit: "Visit", nav_stories: "Stories", language: "Language",
     place_interior: "Flowers line a long wooden table beneath four pendant lights.",
     place_detail: "A slice of pumpkin tart on a cake server.",
     place_brunch: "Scrambled eggs with bacon, mushrooms, beans and sourdough toast.",
@@ -78,7 +78,7 @@ const STRINGS = {
     place_evening: "Над входом в кафе светится вывеска Signa Cafe.",
     nav_tell: "Контакты", nav_menu: "Меню", nav_sig: "Сигнечные",
     nav_place: "Место", nav_order: "Заказ", nav_find: "Как найти",
-    nav_home: "Главная", nav_about: "О нас", nav_visit: "Визит", nav_stories: "Истории",
+    nav_home: "Главная", nav_about: "О нас", nav_visit: "Визит", nav_stories: "Истории", language: "Язык",
     fullmenu_kicker: "Это лишь часть. Полное меню — 180+ блюд —",
     fullmenu_cta: "ОТКРЫТЬ ПОЛНОЕ МЕНЮ",
     fullmenu_note: "актуальные цены · фото · заказ онлайн",
@@ -132,7 +132,7 @@ const STRINGS = {
     place_evening: "Papan nama Signa Cafe menyala di atas pintu masuk pada malam hari.",
     nav_tell: "Kontak", nav_menu: "Menu", nav_sig: "Andalan",
     nav_place: "Tempat", nav_order: "Pesan", nav_find: "Lokasi",
-    nav_home: "Beranda", nav_about: "Tentang", nav_visit: "Kunjungi", nav_stories: "Cerita",
+    nav_home: "Beranda", nav_about: "Tentang", nav_visit: "Kunjungi", nav_stories: "Cerita", language: "Bahasa",
     fullmenu_kicker: "Ini hanya beberapa. Menu lengkap — 180+ item —",
     fullmenu_cta: "BUKA MENU LENGKAP",
     fullmenu_note: "harga terkini · foto · pesan online",
@@ -193,19 +193,29 @@ function loc(obj, field, lang) {
 }
 window.loc = loc;
 
-function LangToggle({ lang, onChange }) {
+function LangToggle({ lang, page = "home" }) {
   const opts = [{ id: "en", label: "EN" }, { id: "ru", label: "RU" }, { id: "id", label: "ID" }];
   return (
-    <div className="lang-toggle" role="tablist" aria-label="Language">
-      {opts.map(o => (
-        <button
-          key={o.id}
-          role="tab"
-          aria-selected={lang === o.id}
-          className={`lang-btn ${lang === o.id ? "active" : ""}`}
-          onClick={() => onChange(o.id)}
-        >{o.label}</button>
-      ))}
+    <div className="lang-toggle" role="group" aria-label={T(lang)("language")}>
+      {opts.map(({ id, label }) => {
+        const url = new URL(window.location.href);
+        if (id === "en") url.searchParams.delete("lang");
+        else url.searchParams.set("lang", id);
+        const active = lang === id;
+        return (
+          <a
+            key={id}
+            href={`${url.pathname}${url.search}${url.hash}`}
+            hrefLang={id}
+            lang={id}
+            aria-current={active ? "page" : undefined}
+            className={`lang-btn${active ? " active" : ""}`}
+            onClick={() => {
+              if (!active) window.__signaTrack?.({ t: "lang", page, from: lang, to: id });
+            }}
+          >{label}</a>
+        );
+      })}
     </div>
   );
 }
@@ -263,7 +273,7 @@ function SignaHeader({ lang, setLang }) {
           <a href="#order" onClick={onNav("#order")}>{t("nav_order")}</a>
           <a href="#location" onClick={onNav("#location")}>{t("nav_find")}</a>
         </nav>
-        <window.LangToggle lang={lang || "en"} onChange={setLang} />
+        <window.LangToggle lang={lang || "en"} />
         <div className="header-open-status header-slot">
           <window.OpenStatus compact />
         </div>
@@ -529,7 +539,7 @@ function HeroVariantC({ scrapOn }) {
             <a className="h-btn paper" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">
               <span>ORDER</span><span className="arr">→</span>
             </a>
-            <a className="h-btn outline-paper" href="visit.html">
+            <a className="h-btn outline-paper" href={window.sitePageUrl("/visit.html", lang)}>
               <span>CONTACT</span><span className="arr">↗</span>
             </a>
           </div>
@@ -1289,7 +1299,7 @@ function FooterSection({ lang }) {
         <a className="foot-row" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">
           <span className="lbl">{t("foot_order_lbl")}</span><span className="val">signa.dishi.rest ↗</span>
         </a>
-        <a className="foot-row" href="/stories">
+        <a className="foot-row" href={window.sitePageUrl("/stories", lang)}>
           <span className="lbl">{t("nav_stories")}</span><span className="val">signa.cafe/stories ↗</span>
         </a>
         <div className="foot-row">

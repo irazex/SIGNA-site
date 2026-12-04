@@ -76,16 +76,15 @@ AddType model/mtl .mtl
   Header set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
-# 6. Pretty URLs + server-rendered Stories
-#
-# WHY: index/menu/about/visit are React transpiled in the browser. Googlebot runs
-# JS and copes, but AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot) do not —
-# they see an empty <div id="root">. The Stories section is therefore rendered
-# server-side by PHP so every word is in the raw HTML on first byte.
-# sitemap.xml / feed.xml / llms.txt are generated too, so a new post in
-# data/stories.json appears everywhere with no build step and no manual edit.
+# 6. Canonical host and public routes
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?signa\.cafe$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.signa\.cafe$ [NC]
+  RewriteRule ^(?!\.well-known/acme-challenge/) https://signa.cafe%{REQUEST_URI} [R=301,L,NE]
+
+  RewriteRule ^(index\.html|menu\.html|about\.html|visit\.html)?$ main-page.php [L]
   RewriteRule ^admin/?$     admin.php [L,QSA]
   RewriteRule ^admin\.html$ admin.php [L,QSA]
 

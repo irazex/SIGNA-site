@@ -20,6 +20,6 @@ window.mountSitePage("about", ({ lang, scrapbook }) => (
         "Free on-site parking for bikes and cars. Outdoor seating is pet-friendly. A calm, unhurried room — no one will rush you out."
       ]}
     />
-    <window.FooterSection/>
+    <window.FooterSection lang={lang}/>
   </>
 ));

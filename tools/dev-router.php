@@ -8,6 +8,11 @@
  */
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+if (in_array($path, ['/', '/index.html', '/menu.html', '/about.html', '/visit.html'], true)) {
+    require __DIR__ . '/../main-page.php';
+    return true;
+}
+
 $map = [
     '#^/stories/?$#'                        => ['stories.php', []],
     '#^/stories/(ru|id)/?$#'                => ['stories.php', ['lang' => 1]],

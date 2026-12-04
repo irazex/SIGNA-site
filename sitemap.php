@@ -1,58 +1,53 @@
 <?php
-/**
- * sitemap.php — generated sitemap. Served at /sitemap.xml (see .htaccess).
- * Replaces the old hand-maintained sitemap.xml so new stories appear the
- * moment data/stories.json changes, with no build or manual edit.
- */
+/** Dynamic map of canonical public pages and published Stories. */
 require __DIR__ . '/lib/stories.php';
 
-$data  = st_load();
-$posts = $data['posts'];
-$today = date('Y-m-d');
+function sitemap_entry(string $url, array $alternates, ?string $lastmod): void {
+    ?>
+  <url>
+    <loc><?= e($url) ?></loc>
+<?php if ($lastmod): ?>
+    <lastmod><?= e($lastmod) ?></lastmod>
+<?php endif; ?>
+<?php foreach ($alternates as $lang => $alt): ?>
+    <xhtml:link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e($alt) ?>" />
+<?php endforeach; ?>
+  </url>
+<?php
+}
 
-// Static React pages: URL => [lastmod, changefreq, priority]
-$pages = [
-    '/'           => ['weekly',  '1.0'],
-    '/menu.html'  => ['weekly',  '0.9'],
-    '/about.html' => ['monthly', '0.8'],
-    '/visit.html' => ['monthly', '0.8'],
-];
-
+$posts = st_load()['posts'];
 header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=3600');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<?php foreach ($pages as $path => [$freq, $prio]): ?>
-  <url>
-    <loc><?= ST_BASE . $path ?></loc>
-    <lastmod><?= $today ?></lastmod>
-    <changefreq><?= $freq ?></changefreq>
-    <priority><?= $prio ?></priority>
-    <xhtml:link rel="alternate" hreflang="en" href="<?= ST_BASE . $path ?>?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ru" href="<?= ST_BASE . $path ?>?lang=ru" />
-    <xhtml:link rel="alternate" hreflang="id" href="<?= ST_BASE . $path ?>?lang=id" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="<?= ST_BASE . $path ?>" />
-  </url>
-<?php endforeach; ?>
-<?php foreach (ST_LANGS as $l): ?>
-  <url>
-    <loc><?= st_url(null, $l) ?></loc>
-    <lastmod><?= $posts ? e($posts[0]['date']) : $today ?></lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-<?php endforeach; ?>
-<?php foreach ($posts as $p): foreach (ST_LANGS as $l): if (!st_has($p, $l)) continue; ?>
-  <url>
-    <loc><?= st_url($p['slug'], $l) ?></loc>
-    <lastmod><?= e($p['updated'] ?? $p['date']) ?></lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-<?php foreach (ST_LANGS as $alt): if (!st_has($p, $alt)) continue; ?>
-    <xhtml:link rel="alternate" hreflang="<?= $alt ?>" href="<?= st_url($p['slug'], $alt) ?>" />
-<?php endforeach; ?>
-    <xhtml:link rel="alternate" hreflang="x-default" href="<?= st_url($p['slug'], 'en') ?>" />
-  </url>
-<?php endforeach; endforeach; ?>
+<?php
+$mainUpdated = max(filemtime(__DIR__ . '/main-page.php'), filemtime(__DIR__ . '/content.json'));
+foreach (ST_MAIN_PAGES as $path => $template) {
+    $alts = [];
+    foreach (ST_LANGS as $lang) $alts[$lang] = st_page_url($path, $lang, true);
+    $alts['x-default'] = $alts['en'];
+    $updated = gmdate(DATE_W3C, max($mainUpdated, filemtime(__DIR__ . '/' . $template)));
+    foreach (ST_LANGS as $lang) sitemap_entry($alts[$lang], $alts, $updated);
+}
+
+$indexAlts = [];
+foreach (ST_LANGS as $lang) $indexAlts[$lang] = st_url(null, $lang);
+$indexAlts['x-default'] = $indexAlts['en'];
+foreach (ST_LANGS as $lang) {
+    $dates = [];
+    foreach ($posts as $post) if (st_has($post, $lang)) $dates[] = $post['updated'] ?? $post['date'];
+    sitemap_entry($indexAlts[$lang], $indexAlts, $dates ? max($dates) : null);
+}
+
+foreach ($posts as $post) {
+    $alts = [];
+    foreach (ST_LANGS as $lang) if (st_has($post, $lang)) $alts[$lang] = st_url($post['slug'], $lang);
+    if (isset($alts['en'])) $alts['x-default'] = $alts['en'];
+    foreach (ST_LANGS as $lang) {
+        if (isset($alts[$lang])) sitemap_entry($alts[$lang], $alts, $post['updated'] ?? $post['date']);
+    }
+}
+?>
 </urlset>
