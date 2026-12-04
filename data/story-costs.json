@@ -1626,6 +1626,134 @@
         "reasoning": 141
       },
       "usd": 0.0722
+    },
+    {
+      "at": "2026-12-04T04:46:27.389Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "brief",
+      "seconds": 14,
+      "responseId": "resp_0fbabf5b60873596006b124595cdb087d08b4962670920c677",
+      "tokens": {
+        "input": 1009,
+        "cachedInput": 0,
+        "output": 420,
+        "reasoning": 0
+      },
+      "usd": 0.0176
+    },
+    {
+      "at": "2026-12-04T04:47:02.822Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 35,
+      "responseId": "resp_03cf292c7e15c730006b1245a37e3c87d086af94aa85d4a1bc",
+      "tokens": {
+        "input": 3349,
+        "cachedInput": 0,
+        "output": 1968,
+        "reasoning": 169
+      },
+      "usd": 0.0758
+    },
+    {
+      "at": "2026-12-04T04:47:43.115Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 40,
+      "responseId": "resp_06d7e362bd9c3250006b1245c6eb3487d08bf97adf16128cb2",
+      "tokens": {
+        "input": 3534,
+        "cachedInput": 0,
+        "output": 2065,
+        "reasoning": 100
+      },
+      "usd": 0.0796
+    },
+    {
+      "at": "2026-12-04T04:48:18.270Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "write:id",
+      "seconds": 35,
+      "responseId": "resp_0861ec928631d93d006b1245ef33dc87d0b7a793488b70274f",
+      "tokens": {
+        "input": 2392,
+        "cachedInput": 0,
+        "output": 1773,
+        "reasoning": 44
+      },
+      "usd": 0.0651
+    },
+    {
+      "at": "2026-12-04T04:48:43.175Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "write:id",
+      "seconds": 25,
+      "responseId": "resp_086891835e0e6a0d006b1246125fa887d0a2c4401dd9cdec80",
+      "tokens": {
+        "input": 4141,
+        "cachedInput": 1792,
+        "output": 1835,
+        "reasoning": 74
+      },
+      "usd": 0.0677
+    },
+    {
+      "at": "2026-12-04T04:49:07.251Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "polish:en",
+      "seconds": 24,
+      "responseId": "resp_041aa7a793e88ac8006b12462b43e487d0bf6da491db0b56df",
+      "tokens": {
+        "input": 2931,
+        "cachedInput": 0,
+        "output": 1592,
+        "reasoning": 0
+      },
+      "usd": 0.0624
+    },
+    {
+      "at": "2026-12-04T04:49:36.819Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "polish:ru",
+      "seconds": 30,
+      "responseId": "resp_03ce0f44d02cccfc006b12464356dc87d09d45ee084e4a3d91",
+      "tokens": {
+        "input": 4202,
+        "cachedInput": 0,
+        "output": 2057,
+        "reasoning": 136
+      },
+      "usd": 0.0827
+    },
+    {
+      "at": "2026-12-04T04:50:06.175Z",
+      "slug": "watermelon-juice",
+      "postDate": "2026-12-17",
+      "model": "gpt-5.5",
+      "stage": "polish:id",
+      "seconds": 29,
+      "responseId": "resp_0863096badc1a53f006b124660e94487d0b0e0652d6e03acdb",
+      "tokens": {
+        "input": 3157,
+        "cachedInput": 0,
+        "output": 2046,
+        "reasoning": 221
+      },
+      "usd": 0.0772
     }
   ]
 }

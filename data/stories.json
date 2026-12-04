@@ -1,7 +1,357 @@
 {
-  "version": "20261203a",
+  "version": "20261204a",
   "note": "Source of truth for /stories. Edited by hand or via /admin -> Stories tab. Rendered server-side by story.php / stories.php - no build step, no JS required, so AI crawlers see full text.",
   "posts": [
+    {
+      "slug": "watermelon-juice-nusa-dua",
+      "date": "2026-12-17",
+      "cover": "assets/stories/watermelon-juice-39c7e67b.webp",
+      "dish": {
+        "name": "Watermelon Juice",
+        "price": "50 000 IDR",
+        "menuUrl": "https://signa.dishi.rest/",
+        "syrveId": "39c7e67b-f9b0-4943-a23f-7796821efdf7",
+        "syrveCategory": "COLD DRINKS"
+      },
+      "tags": [
+        "watermelon-juice",
+        "cold-drinks",
+        "nusa-dua",
+        "fresh-juice",
+        "signa-cafe",
+        "bali"
+      ],
+      "sourceFacts": [
+        "Signa Cafe lists Watermelon Juice in the COLD DRINKS menu section for 50 000 IDR.",
+        "The menu describes Watermelon Juice as fresh-pressed watermelon juice served over ice, finished with a bright mint garnish and a delicate frothy top.",
+        "Signa Cafe is at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361.",
+        "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30.",
+        "Watermelon Juice can be ordered during Signa Cafe opening hours, subject to normal service availability.",
+        "Signa Cafe has been open since 2024.",
+        "Signa Cafe uses the tagline “Eat. Meet. Create.”",
+        "The cafe’s online menu and delivery page is https://signa.dishi.rest/.",
+        "The cafe’s phone number is +62 896 540 27190.",
+        "The cafe’s Instagram handle is @signa.cafe.",
+        "Seedless watermelon varieties became commercially important in the United States after Japanese plant breeder Hitoshi Kihara developed triploid seedless watermelon breeding methods in the 1950s.",
+        "Watermelon is commonly used for juice by removing the rind, cutting the flesh, blending or pressing it, and straining if a smoother texture is wanted.",
+        "Watermelon juice is commonly served chilled or over ice because watermelon flesh has high water content and is often used as a cold drink base.",
+        "A frothy top on fresh fruit juice can form when blending or pressing incorporates air into the liquid.",
+        "Mint is a common garnish for watermelon drinks and can be used whole, slapped, or lightly bruised to release aroma.",
+        "Watermelon juice commonly pairs with breakfast dishes, salads, sandwiches, and spicy or grilled foods because it is cold and fruit-based."
+      ],
+      "en": {
+        "faq": [
+          {
+            "q": "Where can I get Watermelon Juice in Nusa Dua?",
+            "a": "You can order Watermelon Juice at Signa Cafe in Nusa Dua for 50 000 IDR. It is served during opening hours, subject to normal service availability."
+          },
+          {
+            "q": "Is Signa Cafe a good stop for a cold drink from Ungasan?",
+            "a": "Yes, Signa Cafe is a practical stop from Ungasan if you want a cold fruit drink. The Watermelon Juice is fresh-pressed, served over ice, and finished with mint."
+          },
+          {
+            "q": "What time can I order Watermelon Juice at Signa Cafe?",
+            "a": "Watermelon Juice can be ordered during Signa Cafe opening hours, from 08:00 to 23:00 daily, with last order at 22:30, subject to normal service availability."
+          },
+          {
+            "q": "Is Watermelon Juice good with breakfast or brunch in Nusa Dua?",
+            "a": "Yes, Watermelon Juice is a good match for breakfast or brunch because it is cold, fruit-based, and light. It also pairs well with salads, sandwiches, and spicy or grilled food."
+          }
+        ],
+        "seoTitle": "Watermelon Juice in Nusa Dua, over ice",
+        "category": "Cold drinks",
+        "description": "Watermelon Juice in Nusa Dua at Signa Cafe is fresh-pressed, served over ice with mint, and priced at 50 000 IDR.",
+        "keywords": [
+          "watermelon juice",
+          "nusa dua cafe",
+          "bukit cafe",
+          "ungasan cafe",
+          "cold drinks",
+          "fresh juice",
+          "breakfast",
+          "brunch",
+          "family cafe",
+          "kid-friendly",
+          "coffee"
+        ],
+        "facts": [
+          [
+            "Menu section",
+            "COLD DRINKS"
+          ],
+          [
+            "Price",
+            "50 000 IDR"
+          ],
+          [
+            "Key ingredient",
+            "Fresh-pressed watermelon juice"
+          ],
+          [
+            "Modern seedless watermelon history",
+            "Hitoshi Kihara developed triploid seedless watermelon breeding methods in the 1950s"
+          ],
+          [
+            "Best time",
+            "During Signa Cafe opening hours, 08:00-23:00 daily, last order 22:30"
+          ],
+          [
+            "Address",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ]
+        ],
+        "lead": "Watermelon Juice at Signa Cafe in Nusa Dua is fresh-pressed, served over ice, and finished with mint.",
+        "title": "Watermelon Juice in Nusa Dua: fresh-pressed, cold, and simple",
+        "blocks": [
+          {
+            "h": "A cold drink that does not need much explaining",
+            "p": [
+              "Watermelon Juice is easy to place from the first glance at the drinks list. At Signa Cafe, it is fresh-pressed watermelon juice served over ice, finished with mint, with a delicate frothy top. The price is 50 000 IDR, and it sits in the COLD DRINKS section of the menu.",
+              "That spare format suits the fruit. Watermelon has a high water content, so it is commonly used as a base for cold drinks. Served chilled or over ice, it gives a clean fruit drink rather than something heavy. The froth can form naturally when pressing or blending brings air into the juice, so the surface looks soft without calling for a long ingredient list.",
+              "Signa Cafe is a family cafe in Nusa Dua, on the Bukit, within easy reach of guests driving from Ungasan. If you are choosing a drink before food, this one is familiar, cold, and clear in flavour."
+            ]
+          },
+          {
+            "h": "The modern watermelon story behind the glass",
+            "p": [
+              "Watermelon has a long place in everyday fruit drinks, but the useful detail here is modern. Seedless watermelon varieties became commercially important in the United States after Japanese plant breeder Hitoshi Kihara developed triploid seedless watermelon breeding methods in the 1950s. That work helped make watermelon easier to eat and easier to use in drinks, because less time is spent dealing with seeds.",
+              "Watermelon juice depends on clean flesh. Usually, the rind is removed, the flesh is cut, and the fruit is blended or pressed. If a smoother texture is wanted, the juice can be strained. The method is direct, so the result depends heavily on the fruit itself. There is little to cover up a watermelon that is watery in the wrong way or flat in flavour.",
+              "Mint is a common garnish for watermelon drinks because its aroma reaches you before the first sip. It may be used whole, slapped, or lightly bruised to release aroma. In this drink, the mint stays as a garnish rather than turning the glass into a mixed drink, which keeps the watermelon as the main taste."
+            ]
+          },
+          {
+            "h": "How the texture works",
+            "p": [
+              "Fresh watermelon juice can look thin, but the texture is different from water. Pressing or blending breaks down the fruit flesh and carries a little body into the glass. Ice keeps it cold and slows the drink down, which helps in a cafe setting because you may be drinking it with food rather than finishing it quickly.",
+              "The delicate frothy top is part of that fresh-pressed texture. When air is incorporated into fresh juice, small bubbles gather on the surface. That layer will usually settle as the drink stands, so the first few sips are when you notice it most. This is a cold fruit juice with a light surface foam, not a creamy drink or a dessert drink.",
+              "For children, the appeal is plain. It is fruit-based, served cold, and easy to understand. If you are looking for a kid-friendly drink at the table, watermelon is often one of the simpler choices because the flavour is familiar and the colour is clear before the glass arrives."
+            ]
+          },
+          {
+            "h": "What to eat with it at Signa Cafe",
+            "p": [
+              "Watermelon juice commonly pairs with breakfast dishes, salads, sandwiches, and spicy or grilled foods. That range is useful at Signa because one table may be ordering early food while another is already looking at lunch. The drink works at breakfast when you want something cold next to a plate of food, and it also suits brunch when coffee is already on the table but someone still wants fruit.",
+              "If you are coming early, Signa Cafe has a current offer from 08:00 till 09:00: free coffee with any order. That makes a simple morning combination possible for guests who want coffee for the routine and Watermelon Juice for the cold refreshment. Later in the day, the juice also makes sense with a sandwich or salad, especially if you want a drink that will not make the meal feel heavier.",
+              "With spicy or grilled food, the reason is practical. A cold, fruit-based drink gives contrast without adding cream or richness. Watermelon is gentle enough to sit next to stronger flavours, and the mint garnish gives aroma at the rim of the glass."
+            ]
+          },
+          {
+            "h": "When to come and how to order",
+            "p": [
+              "Signa Cafe has been open since 2024 and uses the tagline “Eat. Meet. Create.” Watermelon Juice can be ordered during the cafe’s daily opening hours, from 08:00 to 23:00, with last order at 22:30, subject to normal service availability. Those hours make it a flexible drink for morning, midday, or after dinner if you want something cold and not heavy.",
+              "The cafe is at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. If you are nearby and deciding soon, you can check the online menu and delivery page at https://signa.dishi.rest/ or call +62 896 540 27190. You can also find the cafe on Instagram at @signa.cafe. The order itself is direct: fresh watermelon, ice, mint, and a light frothy top."
+            ]
+          }
+        ],
+        "coverAlt": "Watermelon Juice served over ice with mint at Signa Cafe"
+      },
+      "ru": {
+        "faq": [
+          {
+            "q": "Где заказать арбузный сок в Нуса Дуа в Signa Cafe?",
+            "a": "Арбузный сок можно заказать в Signa Cafe по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361 во время работы кафе."
+          },
+          {
+            "q": "Подойдёт ли арбузный сок на Буките к завтраку?",
+            "a": "Да, арбузный сок обычно хорошо сочетается с завтраком, салатами, сэндвичами, а также с острыми или приготовленными на гриле блюдами."
+          },
+          {
+            "q": "Сколько стоит арбузный сок в Signa Cafe?",
+            "a": "Арбузный сок в Signa Cafe стоит 50 000 IDR."
+          },
+          {
+            "q": "Можно ли заказать арбузный сок с детьми?",
+            "a": "Да, арбузный сок - холодный фруктовый напиток, который удобно заказать с детьми, если обычная доступность сервиса это позволяет."
+          }
+        ],
+        "seoTitle": "Арбузный сок в Signa Cafe, Нуса Дуа",
+        "category": "Напитки",
+        "description": "Арбузный сок со льдом, мятой и лёгкой пенкой в Signa Cafe: холодный фруктовый напиток для завтрака, бранча и обеда.",
+        "keywords": [
+          "арбузный сок нуса дуа",
+          "watermelon juice Signa Cafe",
+          "холодные напитки нуса дуа",
+          "сок со льдом бали",
+          "Signa Cafe меню",
+          "кафе на буките",
+          "бранч нуса дуа",
+          "завтрак нуса дуа",
+          "семейное кафе бали",
+          "куда пойти с детьми нуса дуа"
+        ],
+        "facts": [
+          [
+            "Блюдо",
+            "Арбузный сок Watermelon Juice"
+          ],
+          [
+            "Цена",
+            "50 000 IDR"
+          ],
+          [
+            "Кафе",
+            "Signa Cafe"
+          ],
+          [
+            "Адрес",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Часы работы",
+            "Ежедневно 08:00-23:00, последний заказ 22:30"
+          ],
+          [
+            "Онлайн-меню и доставка",
+            "https://signa.dishi.rest/"
+          ]
+        ],
+        "lead": "Арбузный сок в Signa Cafe - холодный напиток из свежевыжатого арбуза со льдом, мятой и лёгкой пенкой. Его удобно взять к завтраку, бранчу, салату или острому блюду, когда хочется фруктового вкуса и прохлады.",
+        "title": "Арбузный сок со льдом и мятой (Watermelon Juice)",
+        "blocks": [
+          {
+            "h": "Свежий арбуз, лёд и мята",
+            "p": [
+              "Арбузный сок легко недооценить: кажется, что в нём всё понятно ещё до первого глотка. В Нуса Дуа такой напиток часто оказывается к месту после дороги, перед поздним завтраком или рядом с лёгким обедом, когда плотный коктейль уже лишний. В Signa Cafe его готовят из свежевыжатого арбуза, подают со льдом, мятой и тонкой пенкой сверху. Получается прохладный фруктовый сок без тяжёлой густоты.",
+              "Для заказа можно использовать название Watermelon Juice. Он стоит 50 000 IDR. Формат простой: высокий стакан, холодный сок, лёд внутри и свежая мята для аромата. Такой напиток удобно пить сразу, пока он хорошо охлаждён, особенно в середине дня или после прогулки по жаре."
+            ]
+          },
+          {
+            "h": "Почему арбузный сок часто подают холодным",
+            "p": [
+              "В арбузной мякоти много воды, поэтому из неё часто делают холодные напитки. Обычно с арбуза снимают корку, мякоть нарезают, затем выжимают или пробивают в блендере. Если нужна более гладкая текстура, сок процеживают. При взбивании или прессовании в жидкость попадает воздух, поэтому на поверхности может появиться лёгкая пенка.",
+              "Лёд подходит арбузному соку по самой природе продукта: охлаждение делает вкус собраннее, а водянистая мякоть сохраняет напиток лёгким. Мята добавляет свежий запах и не перебивает фрукт. Листья можно слегка помять перед подачей, чтобы аромат раскрылся сильнее; этот приём часто используют для арбузных напитков. В итоге стакан воспринимается как быстрый способ охладиться, без сладкой плотности смузи или молочного коктейля."
+            ]
+          },
+          {
+            "h": "К чему заказать арбузный сок",
+            "p": [
+              "Арбузный сок хорошо подходит к утренней еде. С ним можно начать завтрак, если вместо плотного напитка хочется чего-то фруктового. Он уместен и на бранч: не утяжеляет стол и спокойно сочетается с блюдами с яйцами, хлебом, салатной зеленью или сэндвичами. Кофе при этом не отменяется: кто-то берёт чашку для бодрого начала дня, а рядом ставит холодный сок к еде.",
+              "Салаты и сэндвичи рядом с арбузным соком выглядят естественно, потому что напиток холодный и фруктовый. Он также подходит к острой еде и блюдам с гриля: прохладная водная основа смягчает ощущение от специй и жареной корочки. При этом сок остаётся самостоятельным напитком, а не десертом. После стакана проще перейти к основному блюду, потому что в нём нет плотности смузи.",
+              "Гостям с детьми арбузный сок удобен знакомым вкусом. Ребёнку легко понять, что в стакане фруктовый напиток, а подача со льдом привычна для жаркого дня. Signa Cafe работает как семейное кафе, где за одним столом можно собрать разные заказы: завтрак, бранч, кофе, холодные напитки и еду для тех, кто хочет поесть с детьми без сложных сочетаний."
+            ]
+          },
+          {
+            "h": "Немного истории арбуза без лишней романтики",
+            "p": [
+              "Путь арбузного сока в стакан связан с обычной кухонной практикой: снять корку, нарезать мякоть, выжать или пробить, при желании процедить. Этого достаточно, чтобы получить прохладный фруктовый напиток. История самого арбуза как продукта при этом менялась. Бессемянные сорта стали коммерчески важны в США после того, как японский селекционер Хитоси Кихара в 1950-х разработал методы выведения триплоидных бессемянных арбузов.",
+              "Для сока это удобно: чем меньше твёрдых включений в мякоти, тем проще добиться ровной текстуры. Способ приготовления остаётся тем же, зато современные сорта сделали арбуз более предсказуемым для напитков. В стакане это ощущается просто - как гладкий, холодный сок, который легко пить через лёд."
+            ]
+          },
+          {
+            "h": "Где заказать в Signa Cafe",
+            "p": [
+              "Signa Cafe открыто с 2024 года и работает под девизом Eat. Meet. Create. Кафе находится в Нуса Дуа по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Арбузный сок можно заказать ежедневно с 08:00 до 23:00, последний заказ принимают в 22:30, с учётом обычной доступности сервиса.",
+              "Тем, кто живёт в Унгасан или планирует поездку через Букит, удобно заранее посмотреть онлайн-меню и доставку на https://signa.dishi.rest/. Для связи указан телефон +62 896 540 27190, а в Instagram кафе можно найти как @signa.cafe. Напиток хорошо вписывается в дневной заказ: сначала холодный сок, затем еда по аппетиту и времени дня."
+            ]
+          }
+        ],
+        "coverAlt": "Арбузный сок Watermelon Juice со льдом, мятой и лёгкой пенкой в Signa Cafe"
+      },
+      "id": {
+        "faq": [
+          {
+            "q": "Berapa harga Watermelon Juice di Signa Cafe Nusa Dua?",
+            "a": "Watermelon Juice di Signa Cafe Nusa Dua berharga 50 000 IDR. Minuman ini berada di bagian COLD DRINKS dan dapat dipesan selama jam operasional, mengikuti ketersediaan layanan normal."
+          },
+          {
+            "q": "Apakah Watermelon Juice cocok untuk sarapan di area Bukit?",
+            "a": "Watermelon Juice cocok dipasangkan dengan sarapan di area Bukit karena jus semangka umum dinikmati dingin atau dengan es. Karakternya yang berbasis buah juga mudah masuk dengan hidangan pagi."
+          },
+          {
+            "q": "Apa yang membuat Watermelon Juice di Signa Cafe terasa segar?",
+            "a": "Watermelon Juice dibuat dari jus semangka fresh-pressed yang disajikan di atas es. Di bagian akhir ada garnish mint dan lapisan busa halus di permukaan."
+          },
+          {
+            "q": "Di mana memesan Watermelon Juice jika sedang dari Ungasan?",
+            "a": "Dari Ungasan, Watermelon Juice bisa dipesan di Signa Cafe di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Menu online dan layanan delivery tersedia di https://signa.dishi.rest/."
+          }
+        ],
+        "seoTitle": "Watermelon Juice di Signa Cafe Nusa Dua",
+        "category": "Minuman",
+        "description": "Watermelon Juice di Signa Cafe Nusa Dua: jus semangka fresh-pressed dengan es, mint, dan busa halus. Harga 50 000 IDR.",
+        "keywords": [
+          "watermelon juice nusa dua",
+          "jus semangka signa cafe",
+          "minuman dingin nusa dua",
+          "cold drinks signa cafe",
+          "jus buah di bukit",
+          "kafe keluarga nusa dua",
+          "brunch nusa dua",
+          "sarapan nusa dua",
+          "kopi dan jus nusa dua",
+          "signa cafe bali"
+        ],
+        "facts": [
+          [
+            "Nama menu",
+            "Watermelon Juice"
+          ],
+          [
+            "Harga",
+            "50 000 IDR"
+          ],
+          [
+            "Bagian menu",
+            "COLD DRINKS"
+          ],
+          [
+            "Alamat",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Jam buka",
+            "08:00-23:00 setiap hari, pesanan terakhir 22:30"
+          ],
+          [
+            "Publikasi",
+            "2026-12-17"
+          ]
+        ],
+        "lead": "Watermelon Juice di Signa Cafe adalah minuman dingin berbasis semangka fresh-pressed, disajikan dengan es, mint, dan busa halus untuk jeda segar di Nusa Dua.",
+        "title": "Watermelon Juice di Nusa Dua: jus semangka dingin dengan mint",
+        "blocks": [
+          {
+            "h": "Jus semangka yang langsung terasa ringan",
+            "p": [
+              "Watermelon Juice di Signa Cafe berada di bagian COLD DRINKS dengan harga 50 000 IDR. Arah minuman ini sederhana: rasa buah yang dingin, ringan, dan mudah diminum. Untuk hari yang panas atau jeda setelah makan, karakternya tidak terasa berat di mulut.",
+              "Dalam kebiasaan membuat jus semangka, kulit buah dibuang, dagingnya dipotong, lalu diblender atau dipres. Jika ingin tekstur lebih halus, cairannya bisa disaring. Karena kandungan airnya tinggi, semangka sering dipakai sebagai dasar minuman dingin dan lazim disajikan dalam keadaan sejuk atau langsung di atas es.",
+              "Busa tipis di permukaan jus buah segar juga punya penjelasan yang wajar. Saat buah diblender atau dipres, udara bisa masuk ke dalam cairan dan membentuk froth. Pada gelas seperti ini, bagian atas yang berbusa memberi tampilan lebih lembut tanpa menggeser rasa utama semangka."
+            ]
+          },
+          {
+            "h": "Mint kecil, aroma langsung naik",
+            "p": [
+              "Mint sering dipakai sebagai garnish untuk minuman semangka. Daunnya bisa disajikan utuh, ditepuk, atau sedikit diremas agar aromanya keluar. Di gelas Watermelon Juice, mint terasa lebih dulu lewat aromanya, terutama ketika minuman disajikan dingin.",
+              "Semangka dan mint termasuk pasangan yang mudah dikenali. Semangka memberi rasa buah yang berair, sementara mint membawa kesan bersih di hidung. Dengan es di dalam gelas, minuman ini enak untuk jeda siang, teman makan ringan, atau penyeimbang makanan yang rasanya lebih kuat."
+            ]
+          },
+          {
+            "h": "Pas untuk sarapan, brunch, dan makanan berbumbu",
+            "p": [
+              "Jus semangka umum dipasangkan dengan hidangan sarapan, salad, roti lapis, makanan pedas, atau makanan panggang. Alasannya praktis: minuman ini dingin dan berbasis buah, sehingga mudah bertemu dengan banyak jenis makanan. Di kafe keluarga, pilihan seperti ini berguna karena seleranya cukup mudah diterima, termasuk untuk tamu yang mencari opsi ramah anak.",
+              "Untuk brunch, Watermelon Juice bisa hadir tanpa menutupi makanan utama. Saat meja berisi roti lapis atau salad, rasa buahnya memberi jeda yang ringan. Jika makanannya pedas atau berasal dari panggangan, karakter dingin dari jus semangka menjadi pasangan yang masuk akal.",
+              "Signa Cafe juga identik dengan kopi, tetapi tidak semua momen harus dimulai dari kopi. Pada pagi hari, ada penawaran dari 08:00 sampai 09:00 berupa kopi gratis dengan pesanan apa pun. Jika sedang ingin minuman buah bersama pesanan makan, Watermelon Juice tetap berada di jalur minuman dingin yang ringan."
+            ]
+          },
+          {
+            "h": "Dari sejarah semangka tanpa biji ke gelas modern",
+            "p": [
+              "Semangka punya cerita panjang sebagai buah minuman, termasuk perkembangan varietas tanpa biji. Varietas semangka tanpa biji menjadi penting secara komersial di Amerika Serikat setelah pemulia tanaman Jepang, Hitoshi Kihara, mengembangkan metode pemuliaan semangka triploid tanpa biji pada 1950-an. Dari sana, semangka makin akrab sebagai buah meja dan bahan minuman sehari-hari.",
+              "Untuk pembaca yang datang dari Bukit atau Ungasan, jus semangka mungkin terasa seperti pilihan yang sangat biasa. Di meja kafe, bentuknya dibuat lebih rapi dan siap diminum pelan-pelan. Formatnya jelas, tidak perlu cerita yang berlebihan: buah sebagai dasar, suhu dingin, lalu sentuhan aroma di bagian akhir."
+            ]
+          },
+          {
+            "h": "Lokasi, jam, dan cara pesan",
+            "p": [
+              "Signa Cafe berada di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Kafe ini buka setiap hari pukul 08:00-23:00, dengan pesanan terakhir pukul 22:30. Watermelon Juice dapat dipesan selama jam buka tersebut, mengikuti ketersediaan layanan normal.",
+              "Kafe ini sudah buka sejak 2024 dan memakai tagline “Eat. Meet. Create.” Untuk melihat menu online atau memesan delivery, buka https://signa.dishi.rest/. Kontak teleponnya +62 896 540 27190, sementara akun Instagramnya adalah @signa.cafe. Di Google, Signa Cafe memiliki rating 4.7 dari 1426+ reviews.",
+              "Bagi yang sedang menyusun hari di Nusa Dua, Watermelon Juice bisa ditempatkan sebagai minuman dingin setelah sarapan, saat brunch, atau ketika ingin sesuatu yang berbasis buah di sela bekerja. Pilihannya tidak berat, sehingga cocok untuk diminum sendiri atau dipesan bersama makanan."
+            ]
+          }
+        ],
+        "coverAlt": "Watermelon Juice dengan es, mint, dan busa halus di Signa Cafe Nusa Dua"
+      }
+    },
     {
       "slug": "balinese-fruit-plate-nusa-dua",
       "date": "2026-12-10",
