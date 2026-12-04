@@ -5,6 +5,8 @@
 
 ## 🟡 В работе
 
+- [x] **05.12.2026 — Coffee на Menu и Place.** Текст страниц, описания для поиска и соцсетей и сводка сайта обновлены. Проверены все 39 страниц из карты сайта. [PR #31](https://github.com/irazex/SIGNA-site/pull/31) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-coffee-sitewide-20261205).
+
 - [x] **04.12.2026 — Coffee на главной.** Слово «Coffee» стоит на первом экране и в описаниях главной SIGNA. Правка проверена на рабочем сайте. [PR #29](https://github.com/irazex/SIGNA-site/pull/29) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-home-coffee-20261204).
 
 - [x] **04.12.2026 — фотографии в Inside SIGNA.** В галерее на странице Place опубликованы восемь обработанных кадров из декабрьской подборки Pinterest. На настольной и мобильной ширине все фотографии загружаются. [PR #27](https://github.com/irazex/SIGNA-site/pull/27) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-place-pinterest-20261204).
