@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // Weekly Stories generator. Picks a dish that has never been written about,
-// writes one English original, commissions independent RU and ID editions,
-// pulls the dish photo out of Syrve,
-// validates the result and writes it into data/stories.json.
+// pulls the dish photo out of Syrve, prepares one fact brief, has a writer of
+// each language (EN, RU, ID) write their own article from it, runs a native
+// editor over each, checks every edition against the brief and writes the
+// post into data/stories.json. No edition is translated from another.
 //
 //   node tools/story-gen.mjs                        one post, next free Thursday
 //   node tools/story-gen.mjs --count 3 --date 2026-09-10
 //   node tools/story-gen.mjs --dish "burrata pizza" force a dish by name or id
 //   node tools/story-gen.mjs --rewrite <slug>       redo an existing post in place
 //   node tools/story-gen.mjs --addlang id           add a missing language to every post
-//   node tools/story-gen.mjs --edit-only id         rewrite one language from the English facts
+//   node tools/story-gen.mjs --edit-only id         rewrite one language from the post's brief
+//   node tools/story-gen.mjs --polish <slug|all>    one editor pass over existing editions
 //   node tools/story-gen.mjs --fix-geo              re-anchor titles/descriptions on the searched districts
 //   node tools/story-gen.mjs --dry-run              print, write nothing
 //
@@ -19,8 +21,10 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
-import { systemPrompt, userPrompt, transcreationPrompt, editorPrompt, RU_DEAD, RU_CRINGE, schema, geoFixPrompt, geoFixSchema,
+import { systemPrompt, userPrompt, nativePrompt, briefPrompt, briefSchema, bodySchema, editorPrompt, venueFacts, fullPrice,
+         LANGUAGE_CONTRACT, RU_DEAD, RU_CRINGE, geoFixPrompt, geoFixSchema,
          LANGS, GEO, GEO_PRIMARY, GEO_SECONDARY, POSITIONING } from "./story-prompt.mjs";
+import { allowedFrom, factIssues, pricesOf, editionText } from "./story-facts.mjs";
 import { fetchDishPhoto } from "./dish-photo.mjs";
 import { record as recordCost, spentOn, spentInMonth, pricing, load as loadCosts } from "./cost-ledger.mjs";
 import { openDraft, draftedDish } from "./story-draft.mjs";
@@ -175,7 +179,16 @@ function usedKeys(posts) {
 }
 const isUsed = (d, keys) => keys.has(norm(d.title)) || keys.has(d.key) || (d.img && keys.has(`img:${d.img}`));
 
-const anglesOf = (posts) => posts.map((p) => `${p.dish?.name}: ${p.en?.title || ""}`).filter(Boolean);
+// Past angles in each language's own words: a writer is shown its own
+// language's past titles, never another language's.
+const anglesOf = (posts) => Object.fromEntries(LANGS.map((l) => [l, posts.filter((p) => p[l]?.title).map((p) => `${p.dish?.name}: ${p[l].title}`)]));
+// An existing post keeps the price it was published with, so a new or edited
+// edition agrees with the editions already live; --rewrite takes today's menu.
+const dishFor = (post, cat, { livePrice = false } = {}) => {
+  const d = cat.find((x) => norm(x.title) === norm(post.dish?.name));
+  if (!d) return { title: post.dish?.name || post.slug, price: post.dish?.price, cat: post.en?.category || "Menu", desc: "" };
+  return livePrice || !post.dish?.price ? d : { ...d, price: post.dish.price };
+};
 const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
 
 // ---------- model ----------
@@ -349,12 +362,6 @@ function factDossier(source, storedFacts = null) {
   return (source?.facts || []).map(([label, value]) => `${label}: ${value}`);
 }
 
-function transcreationSectionCount(dish, lang, sourceSections) {
-  const candidates = [4, 5, 6].filter((n) => n !== sourceSections);
-  const seed = [...`${dish.title}:${lang}`].reduce((n, c) => n + c.codePointAt(0), 0);
-  return candidates[seed % candidates.length];
-}
-
 function normalizeNativeBody(value, lang) {
   if (typeof value === "string") {
     return lang === "ru" ? value.replace(/signa cafe/gi, "Signa Cafe") : value;
@@ -366,46 +373,95 @@ function normalizeNativeBody(value, lang) {
   return value;
 }
 
-async function transcreateLang(facts, dish, site, promos, lang, key, bill = {}, sourceSections = 5) {
-  const one = schema([lang]).schema.properties[lang];
-  const targetSections = transcreationSectionCount(dish, lang, sourceSections);
-  const persona = lang === "ru"
-    ? "Ты русскоязычный гастрономический автор. Ты пишешь самостоятельную статью с нуля по фактическому досье. Ты не переводчик и не редактор перевода."
-    : "You are a native Indonesian food writer. You write a new Bahasa Indonesia article from a factual dossier, never a translation or an edited translation. You do not change facts.";
+// Everything an edition may state, as numbers and links: the dossier, the menu
+// entry, the venue facts, the offers and the date. The editor prompt rounds the
+// review count down to hundreds, so that rounding is allowed too.
+export function briefAllowed({ facts = [], dish = {}, site = {}, promos = [], date = "" }) {
+  const reviews = Number(site.reviewCount) || 0;
+  return allowedFrom(
+    [(facts || []).join("\n"), dish.title, dish.price, fullPrice(dish.price ?? ""), dish.desc, venueFacts(site), promos.map((p) => `${p.tag} ${p.title}`).join("\n"), date],
+    [Number(String(date).slice(0, 4)), Number(String(date).slice(8, 10)), ...(reviews ? [Math.floor(reviews / 100) * 100, Math.floor(reviews / 1000) * 1000] : [])],
+  );
+}
+
+// The gate every edition passes, written or edited: the house rules of its
+// language plus the brief. An edition that states a number or a link the brief
+// lacks is rejected the same way as one with a long dash.
+export function editionCheck({ lang, dish, allowed }) {
+  const prices = pricesOf(dish.price);
+  return (body) => [
+    ...validate({ [lang]: body }, [lang], dish.title),
+    ...factIssues(body, lang, allowed, { prices }),
+  ];
+}
+
+const anglesFor = (usedAngles, lang) => (Array.isArray(usedAngles) ? usedAngles : usedAngles?.[lang] || []);
+
+const WRITER = {
+  ru: "Ты русскоязычный гастрономический автор. Ты пишешь самостоятельную статью с нуля по брифу с фактами. Перевода в этой работе нет: других языковых версий ты не видишь. Факты из брифа ты не меняешь и новых не добавляешь.",
+  id: "Kamu penulis kuliner berbahasa Indonesia. You write your own Bahasa Indonesia article from a fact brief. There is no translation in this job and you never see the other editions. You never change a fact from the brief and never add one.",
+};
+const EDITOR = {
+  en: "You are the editor of a food column. You edit an English article so it reads as written by a person who knows food, not by a machine. You never change a fact, a price or the number of sections, and you add no new number or link.",
+  ru: "Ты русскоязычный редактор колонки о еде. Ты правишь чужую статью так, чтобы она читалась как живой русский текст, написанный человеком. Факты, цены и число разделов не меняешь, новых чисел и ссылок не добавляешь.",
+  id: "Kamu editor kolom kuliner berbahasa Indonesia. You edit a native article so it reads as natural Bahasa Indonesia written by a person. You never change a fact, a price or the number of sections, and you add no new number or link.",
+};
+
+// The fact brief: one call, before any edition. Every writer receives the same
+// dossier, so no edition is the original of another.
+async function writeBrief({ dish, site, promos, date, usedAngles, key, slug }) {
+  if (opts.verbose) log("    brief");
+  const brief = await chat({
+    key,
+    messages: [
+      { role: "system", content: "You are the research editor of a food column. You prepare fact briefs for writers in three languages: accurate, atomic, checkable claims. You never write prose and never invent anything about the venue." },
+      { role: "user", content: briefPrompt({ dish, site, promos, date, usedAngles: anglesFor(usedAngles, "en") }) },
+    ],
+    jsonSchema: briefSchema(),
+    maxTokens: 8000,
+    stage: "brief", slug, date,
+  });
+  const leak = brief.sourceFacts.find((f) => /json|schema|prompt|instruction/i.test(f));
+  if (leak) throw new Error(`brief leaked writing instructions into a fact: "${leak}"`);
+  return brief;
+}
+
+// One edition, written from the brief by a writer of that language. A rejected
+// edition gets one retry that is shown its own previous JSON and the issues.
+async function writeEdition({ facts, dish, site, promos, lang, key, date, slug, usedAngles, check }) {
+  const angles = anglesFor(usedAngles, lang);
   return validatedEdition({
     label: `${lang.toUpperCase()} ${dish.title}`,
     onRetry: (issues) => log(`    retry ${lang} only: ${issues.join("; ")}`),
+    check,
     write: async (feedback, previous) => normalizeNativeBody(await chat({
-    key,
-    messages: [
-      { role: "system", content: persona },
-      { role: "user", content: transcreationPrompt({ facts, dish, site, promos, lang, date: bill.date, targetSections }) + qualityFeedback(feedback, previous) },
-    ],
-    jsonSchema: { name: `signa_story_${lang}`, strict: true, schema: one },
-    // The limit is headroom, not a bill. One ID rewrite spent 13.8k including
-    // hidden reasoning and was charged despite ending incomplete at 12k.
-    maxTokens: 16000,
-    stage: `transcreate:${lang}`, slug: bill.slug ?? null, date: bill.date ?? null,
+      key,
+      messages: lang === "en"
+        ? [
+          { role: "system", content: systemPrompt() },
+          { role: "user", content: userPrompt({ dish, site, promos, facts, usedAngles: angles, date }) + qualityFeedback(feedback, previous) },
+        ]
+        : [
+          { role: "system", content: WRITER[lang] },
+          { role: "user", content: nativePrompt({ facts, dish, site, promos, lang, date, usedAngles: angles }) + qualityFeedback(feedback, previous) },
+        ],
+      jsonSchema: { name: `signa_story_${lang}`, strict: true, schema: bodySchema() },
+      // The limit is headroom, not a bill. One ID rewrite spent 13.8k including
+      // hidden reasoning and was charged despite ending incomplete at 12k.
+      maxTokens: 16000,
+      stage: `write:${lang}`, slug, date,
     }), lang),
-    check: (body) => [
-      ...validate({ [lang]: body }, [lang], dish.title),
-      ...(body.blocks.length !== targetSections ? [`${lang} needs ${targetSections} sections, received ${body.blocks.length}`] : []),
-    ],
   });
 }
 
 async function editLang(body, dish, lang, key, bill = {}, site = {}) {
-  const one = schema([lang]).schema.properties[lang];
-  const persona = lang === "ru"
-    ? "Ты русскоязычный редактор колонки о еде. Ты правишь чужую статью так, чтобы она читалась как живой русский текст, написанный человеком. Факты, цены и число разделов не меняешь."
-    : "You are an Indonesian food-column editor. You edit a native article so it reads as natural Bahasa Indonesia written by a person. You never change a fact, a price or the number of sections.";
   return normalizeNativeBody(await chat({
     key,
     messages: [
-      { role: "system", content: persona },
+      { role: "system", content: EDITOR[lang] || EDITOR.en },
       { role: "user", content: editorPrompt({ body, dish, lang, site }) },
     ],
-    jsonSchema: { name: `signa_story_${lang}`, strict: true, schema: one },
+    jsonSchema: { name: `signa_story_${lang}`, strict: true, schema: bodySchema() },
     maxTokens: 16000,
     // Not edit:<lang> - that name belongs to the 2026-09 translation editor
     // the ledger and admin keep as "legacy".
@@ -413,9 +469,10 @@ async function editLang(body, dish, lang, key, bill = {}, site = {}) {
   }), lang);
 }
 
-// The accepted native edition, polished once by an editor when the edit passes
-// the same gate; otherwise the native edition as it was.
-async function polishLang(body, dish, lang, key, bill = {}, site = {}) {
+// The accepted edition, polished once by an editor of its language when the
+// edit passes the same gate (house rules and brief); otherwise the edition as
+// it was written.
+async function polishLang(body, dish, lang, key, bill = {}, site = {}, check = (b) => validate({ [lang]: b }, [lang], dish.title)) {
   if (opts.noEdit) return body;
   // A paid request with an unknown result blocks every further call; do not
   // spend one on prose when it would only be refused.
@@ -424,74 +481,58 @@ async function polishLang(body, dish, lang, key, bill = {}, site = {}) {
   return polishedEdition({
     body,
     edit: (b) => editLang(b, dish, lang, key, bill, site),
-    check: (b) => validate({ [lang]: b }, [lang], dish.title),
-    onReject: (issues) => warn(`${lang} editor result discarded, native edition kept: ${issues.join("; ")}`),
+    check,
+    onReject: (issues) => warn(`${lang} editor result discarded, written edition kept: ${issues.join("; ")}`),
   });
 }
 
-export async function generate({ dish, site, promos, usedAngles, date, key, langs = opts.langs, reference = null, slug = null, draft = null }) {
+/**
+ * One post, every language written separately (04.12.2026).
+ *
+ *   brief -> write:<lang> for each language -> polish:<lang> for each -> gate
+ *
+ * Until now English was written first and its dossier fed the other two, so
+ * English stayed the original and Russian read like its echo. Now the brief
+ * comes first and English is one writer among three. Every edition passes the
+ * same gate: its language's house rules plus the brief (story-facts.mjs), so
+ * prices, years, hours and links agree across languages.
+ *
+ * `facts` - an existing post's dossier (--addlang, --edit-only): no new brief.
+ */
+export async function generate({ dish, site, promos, usedAngles, date, key, langs = opts.langs, facts = null, slug = null, draft = null }) {
   let data = draft?.data || {};
-  let source = reference;
-  let facts = reference ? factDossier(reference) : null;
 
-  // English is the sole original. Asking one response to write all languages
-  // at once made Russian inherit English sentence order even after editing.
-  if (langs.includes("en") && !source && data.en && !validate(data, ["en"]).length) {
-    source = data.en;
-    facts = factDossier(source, data.sourceFacts);
-    log("    reuse accepted en draft (no paid call)");
-  }
-  if (langs.includes("en") && !source) {
-    data = await validatedEdition({
-      label: `EN ${dish.title}`,
-      onRetry: (issues) => log(`    retry en only: ${issues.join("; ")}`),
-      check: (value) => validate(value, ["en"]),
-      write: (feedback, previous) => chat({
-      key,
-      messages: [
-        { role: "system", content: systemPrompt() },
-        { role: "user", content: userPrompt({ dish, site, promos, langs: ["en"], usedAngles, date }) + qualityFeedback(feedback, previous) },
-      ],
-      jsonSchema: schema(["en"]),
-      stage: "write:en", slug, date,
-      }),
-    });
-    source = data.en;
-    facts = factDossier(source, data.sourceFacts);
+  if (facts?.length) {
+    data.sourceFacts = facts;
+  } else if (data.sourceFacts?.length) {
+    log("    reuse accepted brief (no paid call)");
+  } else {
+    const brief = await writeBrief({ dish, site, promos, date, usedAngles, key, slug });
+    data = { ...data, slug: brief.slug, tags: brief.tags, sourceFacts: brief.sourceFacts };
     draft?.save(data);
-  } else if (langs.includes("en") && source) {
-    data.en = source;
   }
+  const allowed = briefAllowed({ facts: data.sourceFacts, dish, site, promos, date });
 
-  if (!source && langs.some((l) => l !== "en")) {
-    throw new Error("non-English transcreation requires an English source");
-  }
-
-  // Each language is commissioned independently from the English fact dossier.
-  // There is no intermediate translated draft. Since 26.11.2026 the accepted
-  // native edition gets one editor pass (polishLang): the editor sees only the
-  // native article, and an edit that fails the gate is discarded.
   const fresh = [];
-  for (const lang of langs.filter((l) => l !== "en")) {
-    if (data[lang] && !validate(data, [lang], dish.title).length && data[lang].blocks.length === transcreationSectionCount(dish, lang, source?.blocks?.length || 5)) {
+  for (const lang of langs) {
+    const check = editionCheck({ lang, dish, allowed });
+    if (data[lang] && !check(data[lang]).length) {
       log(`    reuse accepted ${lang} draft (no paid call)`);
       continue;
     }
-    if (opts.verbose) log(`    ${lang} independent transcreation`);
-    data[lang] = await transcreateLang(
-      facts, dish, site, promos, lang, key, { slug, date }, source?.blocks?.length || 5,
-    );
+    if (opts.verbose) log(`    ${lang} writer`);
+    data[lang] = await writeEdition({ facts: data.sourceFacts, dish, site, promos, lang, key, date, slug, usedAngles, check });
     fresh.push(lang);
     draft?.save(data);
   }
   // Editor passes only after every language is accepted and saved. An editor
   // call that fails, even one leaving a paid request with an unknown result,
   // can then cost the polish but never the post, and never spends cap room a
-  // transcreation still needs. Reused drafts are not edited again: after a
-  // failed run an accepted language may ship without the editor - `--polish`
-  // fixes that for one call per language.
+  // writer still needs. Reused drafts are not edited again: after a failed run
+  // an accepted language may ship without the editor - `--polish` fixes that
+  // for one call per language.
   for (const lang of fresh) {
-    data[lang] = await polishLang(data[lang], dish, lang, key, { slug, date }, site);
+    data[lang] = await polishLang(data[lang], dish, lang, key, { slug, date }, site, editionCheck({ lang, dish, allowed }));
     draft?.save(data);
   }
   return data;
@@ -499,36 +540,51 @@ export async function generate({ dish, site, promos, usedAngles, date, key, lang
 
 // Read completed, already billed responses for an explicitly requested recovery.
 // No create endpoint is called here and existing usage is not booked twice.
-export async function recoverBilledDraft({ key, dish, date, draft, site, promos, usedAngles }, rows=loadCosts().runs) {
-  const data={...draft.data};
-  for(const lang of ["en","ru","id"]) {
-    if(data[lang])continue;
-    const stage=lang==="en"?"write:en":`transcreate:${lang}`;
-    const row=rows.slice().reverse().find(r=>r.responseId&&r.slug===slugify(dish.title)&&r.postDate===date&&r.stage===stage);
-    if(!row)continue;
-    const job=await api(key,`/responses/${row.responseId}`);
-    if(job.error || job._httpStatus !== 200 || job.status!=="completed") {
-      throw new Error(`cannot read billed ${lang} response; recovery stopped before any new paid call`);
+export async function recoverBilledDraft({ key, dish, date, draft, site, promos, usedAngles }, rows = loadCosts().runs) {
+  const data = { ...draft.data };
+  const billed = async (stage, expected) => {
+    const row = rows.slice().reverse().find((r) => r.responseId && r.slug === slugify(dish.title) && r.postDate === date && r.stage === stage);
+    if (!row) return null;
+    const job = await api(key, `/responses/${row.responseId}`);
+    if (job.error || job._httpStatus !== 200 || job.status !== "completed") {
+      throw new Error(`cannot read billed ${stage} response; recovery stopped before any new paid call`);
     }
-    const inputs=await api(key,`/responses/${row.responseId}/input_items?limit=100`);
-    if(inputs.error || inputs._httpStatus!==200 || !Array.isArray(inputs.data) || inputs.has_more) {
-      throw new Error(`cannot verify billed ${lang} input context; recovery stopped`);
+    const inputs = await api(key, `/responses/${row.responseId}/input_items?limit=100`);
+    if (inputs.error || inputs._httpStatus !== 200 || !Array.isArray(inputs.data) || inputs.has_more) {
+      throw new Error(`cannot verify billed ${stage} input context; recovery stopped`);
     }
-    const prompts=inputs.data.filter(x=>x.role==="user").map(x=>(x.content||[]).map(c=>c.text||"").join(""));
-    const expected=lang==="en"
-      ? userPrompt({dish,site,promos,langs:["en"],usedAngles,date})
-      : transcreationPrompt({facts:data.sourceFacts,dish,site,promos,lang,date,targetSections:transcreationSectionCount(dish,lang,data.en?.blocks?.length||5)});
-    if(prompts.length!==1 || !(prompts[0]===expected || prompts[0].startsWith(expected+"\n\nPREVIOUS ATTEMPT WAS REJECTED."))) {
-      throw new Error(`billed ${lang} context differs from current facts; recovery stopped`);
+    const prompts = inputs.data.filter((x) => x.role === "user").map((x) => (x.content || []).map((c) => c.text || "").join(""));
+    if (prompts.length !== 1 || !(prompts[0] === expected || prompts[0].startsWith(expected + "\n\nPREVIOUS ATTEMPT WAS REJECTED."))) {
+      throw new Error(`billed ${stage} context differs from current facts; recovery stopped`);
     }
-    const text=job.output_text||(job.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("");
-    const value=JSON.parse(text);
-    const candidate=lang==="en"?value:{[lang]:normalizeNativeBody(value,lang)};
-    if(validate(candidate,[lang],dish.title).length)continue;
-    Object.assign(data,candidate);
-    log(`    recovered already-paid ${lang} response (no paid call)`);
+    const text = job.output_text || (job.output || []).flatMap((x) => x.content || []).filter((x) => x.type === "output_text").map((x) => x.text).join("");
+    return JSON.parse(text);
+  };
+
+  if (!data.sourceFacts?.length) {
+    const brief = await billed("brief", briefPrompt({ dish, site, promos, date, usedAngles: anglesFor(usedAngles, "en") }));
+    if (brief?.sourceFacts?.length) {
+      Object.assign(data, { slug: brief.slug, tags: brief.tags, sourceFacts: brief.sourceFacts });
+      log("    recovered already-paid brief (no paid call)");
+    }
   }
-  draft.data=data;draft.save(data);
+  if (data.sourceFacts?.length) {
+    const allowed = briefAllowed({ facts: data.sourceFacts, dish, site, promos, date });
+    for (const lang of LANGS) {
+      if (data[lang]) continue;
+      const angles = anglesFor(usedAngles, lang);
+      const expected = lang === "en"
+        ? userPrompt({ dish, site, promos, facts: data.sourceFacts, usedAngles: angles, date })
+        : nativePrompt({ facts: data.sourceFacts, dish, site, promos, lang, date, usedAngles: angles });
+      const value = await billed(`write:${lang}`, expected);
+      if (!value) continue;
+      const body = normalizeNativeBody(value, lang);
+      if (editionCheck({ lang, dish, allowed })(body).length) continue;
+      data[lang] = body;
+      log(`    recovered already-paid ${lang} response (no paid call)`);
+    }
+  }
+  draft.data = data; draft.save(data);
 }
 
 // ---------- validation ----------
@@ -704,7 +760,8 @@ async function main() {
         const fixed = await chat({
           key,
           messages: [
-            { role: "system", content: systemPrompt() },
+            // One call touches several languages, so it carries their contracts.
+            { role: "system", content: [systemPrompt(), ...off.filter((l) => LANGUAGE_CONTRACT[l]).map((l) => LANGUAGE_CONTRACT[l])].join("\n\n") },
             { role: "user", content: geoFixPrompt(post, off) },
           ],
           jsonSchema: { ...geoFixSchema(off), strict: true },
@@ -726,51 +783,44 @@ async function main() {
     return;
   }
 
-  // --edit-only is kept as a backwards-compatible CLI name. It now discards the
-  // existing non-English edition and writes a fresh native article from the
-  // English fact dossier. Editing a translated draft preserves its skeleton.
+  // --edit-only <lang>: discard one existing edition and write it again from
+  // the post's own brief (sourceFacts), then one editor pass. The new edition
+  // must pass the same gate as a new post, or the live text stays.
   if (opts.editOnly) {
     const lang = opts.editOnly;
     const targets = store.posts.filter((p) => p[lang] && (!opts.slug || p.slug === opts.slug));
     if (!targets.length) { console.error(`no post has "${lang}"${opts.slug ? ` at slug "${opts.slug}"` : ""}`); process.exit(1); }
-    if (lang === "en") { console.error("--edit-only is for a non-English edition"); process.exit(1); }
-    log(`rewriting "${lang}" independently on ${targets.length} post(s)`);
+    log(`rewriting "${lang}" from the brief on ${targets.length} post(s)`);
 
     for (const post of targets) {
-      const dish = cat.find((d) => norm(d.title) === norm(post.dish.name))
-        || { title: post.dish.name, price: post.dish.price, cat: post.en?.category || "Menu", desc: post.en?.lead || "" };
+      const dish = dishFor(post, cat);
       log(`  ${post.date} ${post.slug}`);
       if (opts.dryRun) continue;
       try {
-        const candidate = await transcreateLang(
-          factDossier(post.en, post.sourceFacts), dish, site, promos, lang, key,
-          { slug: post.slug, date: post.date }, post.en?.blocks?.length || 5,
-        );
-        const issues = validate({ ...post, [lang]: candidate }, [lang]);
-        if (issues.length) {
-          issues.forEach((i) => warn(i));
-          warn("native edition rejected; existing live text kept");
-          continue;
-        }
-        post[lang] = candidate;
-        if (!post.sourceFacts?.length) post.sourceFacts = factDossier(post.en);
+        const facts = factDossier(post.en, post.sourceFacts);
+        const data = await generate({
+          dish, site, promos, usedAngles: anglesOf(store.posts.filter((p) => p !== post)), date: post.date, key,
+          langs: [lang], facts, slug: post.slug,
+        });
+        post[lang] = data[lang];
+        if (!post.sourceFacts?.length) post.sourceFacts = facts;
       } catch (e) {
-        warn(`transcreation failed, existing edition kept: ${e.message}`);
+        warn(`rewrite failed, existing edition kept: ${e.message}`);
         if (pendingResponse() || stopping) throw e;
         continue;
       }
-      if (!opts.dryRun) writeStore(store);
+      writeStore(store);
     }
-    log(opts.dryRun ? "--dry-run: nothing written" : `done, ${targets.length} post(s) rewritten independently`);
+    log(opts.dryRun ? "--dry-run: nothing written" : `done, ${targets.length} post(s) rewritten`);
     return;
   }
 
-  // --polish: one editor pass over the RU/ID editions of existing posts.
+  // --polish: one editor pass over existing editions (every language in --langs).
   if (has("polish") && !opts.polish) { console.error("--polish needs a slug or all"); process.exit(1); }
   if (opts.polish) {
     const targets = store.posts.filter((p) => opts.polish === "all" || p.slug === opts.polish);
     if (!targets.length) { console.error(`no post at slug "${opts.polish}"`); process.exit(1); }
-    const langs = opts.langs.filter((l) => l !== "en");
+    const langs = opts.langs;
     log(`editor pass over ${langs.join("+")} on ${targets.length} post(s)`);
     let changed = 0;
     for (const post of targets) {
@@ -779,7 +829,11 @@ async function main() {
         log(`  ${post.date} ${post.slug} ${lang}`);
         if (opts.dryRun) continue;
         const before = post[lang];
-        const after = await polishLang(before, { title: post.dish?.name || post.slug }, lang, key, { slug: post.slug, date: post.date }, site);
+        const dish = dishFor(post, cat);
+        // A published edition may already state figures its dossier lacks (hand
+        // edits of 26.11). The editor may keep them, never add new ones.
+        const allowed = briefAllowed({ facts: [...factDossier(post.en, post.sourceFacts), editionText(before)], dish, site, promos, date: post.date });
+        const after = await polishLang(before, dish, lang, key, { slug: post.slug, date: post.date }, site, editionCheck({ lang, dish, allowed }));
         if (after !== before) { post[lang] = after; changed++; postChanged = true; log(`    ${lang} polished`); }
         if (pendingResponse() || stopping) break;
       }
@@ -805,13 +859,12 @@ async function main() {
     log(`adding "${lang}" to ${targets.length} post(s)`);
 
     for (const post of targets) {
-      const dish = cat.find((d) => norm(d.title) === norm(post.dish.name))
-        || { title: post.dish.name, price: post.dish.price, cat: post.en?.category || "Menu", desc: post.en?.lead || "" };
+      const dish = dishFor(post, cat);
       log(`  ${post.date} ${post.slug}`);
       if (opts.dryRun) continue;
       const data = await generate({
         dish, site, promos, usedAngles: [], date: post.date, key,
-        langs: [lang], reference: post.en, slug: post.slug,
+        langs: [lang], facts: factDossier(post.en, post.sourceFacts), slug: post.slug,
       });
       const candidate = data[lang];
       const issues = validate({ ...post, [lang]: candidate }, [lang]);
@@ -831,8 +884,7 @@ async function main() {
     const idx = store.posts.findIndex((p) => p.slug === opts.rewrite);
     if (idx === -1) { console.error(`no post with slug "${opts.rewrite}"`); process.exit(1); }
     const old = store.posts[idx];
-    const dish = cat.find((d) => norm(d.title) === norm(old.dish.name))
-      || { title: old.dish.name, price: old.dish.price, cat: old.en?.category || "Menu", desc: old.en?.lead || "" };
+    const dish = dishFor(old, cat, { livePrice: true });
 
     log(`rewriting ${old.slug} (${old.date}) - ${dish.title}`);
     if (opts.dryRun) { log("--dry-run: nothing generated or written"); return; }
@@ -849,7 +901,7 @@ async function main() {
     if (!cover || cover === "assets/photo-breakfast.webp" || !fs.existsSync(path.join(ROOT, cover))) {
       throw new Error(`no verified dish photo for ${dish.title}; rewrite cancelled before paid generation`);
     }
-    const data = await generate({ dish, site, promos, usedAngles: [], date: old.date, key, slug: old.slug });
+    const data = await generate({ dish, site, promos, usedAngles: anglesOf(store.posts.filter((p) => p !== old)), date: old.date, key, slug: old.slug });
     const post = { ...old, cover, updated: iso(new Date()), tags: data.tags, sourceFacts: data.sourceFacts };
     for (const l of opts.langs) if (data[l]) post[l] = data[l];
     const issues = validate(post);

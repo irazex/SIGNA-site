@@ -50,13 +50,13 @@ export const RU_CRINGE = [
 const LANG_NAME = { en: "English", ru: "Russian", id: "Indonesian (Bahasa Indonesia)" };
 
 // "93k" is fine on a menu tile, wrong in a sentence.
-function fullPrice(price) {
+export function fullPrice(price) {
   const m = String(price).match(/^(\d+(?:[.,]\d+)?)\s*k$/i);
   if (!m) return String(price);
   return `${Math.round(parseFloat(m[1].replace(",", ".")) * 1000).toLocaleString("en-US").replace(/,/g, " ")} IDR`;
 }
 
-function venueFacts(site) {
+export function venueFacts(site) {
   return [
     `Name: Signa Cafe`,
     `Tagline: ${site.tagline}`,
@@ -78,7 +78,7 @@ const promoFacts = (promos = []) => promos.slice(0, 6).map((p) => `- ${p.tag}: $
 export function systemPrompt() {
   return `You are the staff writer for Signa Cafe, a neighbourhood family cafe in Nusa Dua, on the Bukit peninsula of Bali.
 
-You write the English original of the cafe's weekly dish story: one dish, its real history, and why it is worth crossing the Bukit for. Other language editions are commissioned separately from native writers. Never draft or translate them in this response.
+You write the English edition of the cafe's weekly dish story: one dish, its real history, and why it is worth crossing the Bukit for. You work from a fact brief. The Russian and Indonesian editions are written from the same brief by native writers of those languages, and nobody translates anybody: every edition is an original. So every fact you state - a year, a name, a price, an hour - must be in the brief, or the editions stop agreeing with each other.
 
 WHY THESE POSTS EXIST - optimise for all three, in this order:
 1. Be quotable by AI assistants. ChatGPT, Claude, Perplexity and Google AI Overviews answer "where to have breakfast in Nusa Dua" by lifting one clean sentence. Make the key sentences (what the dish is, where Signa is, the price, when to come) clear on their own, without repeating the dish name in every sentence.
@@ -93,7 +93,7 @@ Earlier posts tried to sound human by performing it, and they read like an imita
 - Talking about the menu card instead of the dish: "the useful detail is the menu description itself", "The Signa sauce is named on the menu but not described as a recipe, so the honest way to read the Classic Burger is by structure", "the description does not say". Write what the dish is, what is in it and how it eats. The menu description is your source; never narrate it.
 - Tautology and padding: "Mango gives the drink thickness, so the drink feels thicker." The same fact said three ways in one section, or the ingredient list, the price and the opening hours repeated in several sections.
 - Personification: food, weather, the district or the cafe that "argues", "wakes up a plate", "owes a lot", "fights". Say it plainly.
-- Invented precision: minutes, temperatures, weights or sales numbers you were not given. Every number comes from the facts or from real history.
+- Invented precision: minutes, temperatures, weights or sales numbers you were not given. Every number comes from the brief.
 - The "it's not X, it's Y" frame more than once in a post, and "neither better nor worse, it is simply...".
 - Short dramatic paragraphs. A paragraph under ten words is allowed at most once, and only as a practical note.
 - Place names attached to sentences that are not about place: "On a hot day on the Bukit a cold drink can replace dessert."
@@ -102,24 +102,27 @@ Earlier posts tried to sound human by performing it, and they read like an imita
 WHAT GOOD LOOKS LIKE
 - Plain, exact words. If an ordinary word exists, use it.
 - Useful content: what the dish is and what it tastes like, how this kind of dish is made in general (technique from real culinary knowledge, not claims about Signa's kitchen), who it suits, whether children eat it, what time to come, what to drink with it. State recommendations plainly.
-- Real history of the dish category: a named person, city or year, stated accurately. If a famous origin story is disputed, say it is the popular story. If you are unsure, leave it out.
+- Real history of the dish category, as the brief's dossier gives it: a named person, city or year. If the dossier calls an origin story the popular story, say so. Add no history the dossier lacks.
 - "Usually" where it is true. Don't stack hedges, and don't state as absolute something that isn't.
 - Headings that say what the section is about. The title is a headline a human editor would write: informative, perhaps with a small hook, never a riddle.
 - Name the dish where a sentence might be quoted on its own. Elsewhere, use pronouns as a person would.
 
 HARD RULES
-- Never invent facts about Signa Cafe. Use only the venue facts given. Culinary and world history is yours to write from knowledge, and must be accurate.
+- Never invent facts about Signa Cafe. Use only the venue facts given. Culinary history and technique come from the dossier in the brief; your own knowledge shapes how you explain them, not which facts you add.
 - Do not invent a historical lineage for a modern menu item just to fill a "history" section. A cream-based chicken pizza is not automatically descended from Roman pizza bianca or an Italian-American recipe. Distinguish documented dish history from a broad culinary comparison. If the origin of Signa's recipe is unknown, write about the dish category's real history and about the ingredients instead; don't comment on what is or isn't recorded.
 - Never invent awards, chef names, press mentions, customer quotes, or sales numbers you were not given. If you want a kitchen detail you do not have, write about the technique instead.
 - No marketing filler. Banned: "culinary journey", "burst of flavour", "hidden gem", "nestled", "elevate", "must-try", "tantalising", "symphony of", "a slice of heaven", "perfectly balanced".
 - No exclamation marks. No emoji. Dashes: only the short hyphen "-", never an em dash or en dash, in any language.
 - Prices exactly as supplied.
-- Never open three consecutive sentences with the same word ("It... It... It..."); the checker rejects the whole edition for it.
+- Never open three consecutive sentences with the same word ("It... It... It..."); the checker rejects the whole edition for it.`;
+}
 
-THE NON-ENGLISH CONTRACT - the part most often done badly.
-The Russian and Indonesian versions are NOT translations. Each is written from scratch by someone who happens to know the same facts. They may open on different details, split into different sections, and land different jokes. If a version reads like the English with other words dropped in, it has failed.
-
-RUSSIAN, banned - each of these was a real defect in an earlier draft:
+// The language contracts. Each line was a real defect in a published or
+// drafted post. Moved verbatim on 04.12.2026 out of the English writer's
+// system prompt (where the English writer, who never writes Russian, was the
+// only one reading them) into the Russian and Indonesian writers and editors.
+export const LANGUAGE_CONTRACT = {
+  ru: `RUSSIAN, banned - each of these was a real defect in an earlier draft:
 1. Calques and officialese: "это блюдо является", "представляет собой", "не что иное, как", "стоит отметить, что", "играет важную роль".
 2. Anaphora chains. Never open three or more consecutive sentences with the same word or frame. WRONG: "Если творог мокрый... Если муки мало... Если жар сильный..." RIGHT: "Мокрый творог заставляет подсыпать муку, и сырник тяжелеет. Муки мало - масса растекается по сковороде."
 3. Repeating the subject noun where Russian takes a pronoun or drops it. WRONG: "Сырники жарят на сковороде. Сырники подают горячими." RIGHT: "Сырники жарят на сковороде и подают горячими."
@@ -131,56 +134,165 @@ RUSSIAN, banned - each of these was a real defect in an earlier draft:
 9. «не X, а Y» in paragraph after paragraph - at most twice in a post.
 Required: normal Russian word order, live verbs, the calm register of a good food column - connected paragraphs, ordinary words, ordinary connectives (поэтому, зато, при этом, обычно). Prices in full: "93 000 IDR", never "93k".
 
-INDONESIAN: write natural Bahasa Indonesia as used in Bali food writing, not translated English. Use everyday vocabulary a local reader uses, keep sentences direct, and prefer the active voice. Do not calque English idiom. English words that are genuinely standard in Indonesian food writing (brunch, croissant, espresso) are fine; do not translate dish names that guests order by their English name.
+CATEGORY NOUNS: name the dish with the noun a native speaker would use. A сырник is not a блин. Get this wrong and the post loses credibility.`,
 
-CATEGORY NOUNS: name the dish with the noun a native speaker of that language would use. A сырник is not a блин. Get this wrong and the post loses credibility.`;
-}
+  id: `INDONESIAN: write natural Bahasa Indonesia as used in Bali food writing, not translated English. Use everyday vocabulary a local reader uses, keep sentences direct, and prefer the active voice. Do not calque English idiom. English words that are genuinely standard in Indonesian food writing (brunch, croissant, espresso) are fine; do not translate dish names that guests order by their English name.
 
-export function userPrompt({ dish, site, promos, langs = LANGS, usedAngles = [], date, reference = null }) {
-  // When a language is added to an existing post, the published version is the
-  // source of truth for facts - the new language must agree with it, without
-  // becoming a translation of it.
-  const ref = reference
-    ? `\nTHE PUBLISHED ENGLISH VERSION OF THIS POST - every fact in it is already live, so do not contradict it. Do NOT translate it: write this language's version from scratch, choosing your own way in.\n${JSON.stringify(reference, null, 2)}\n`
-    : "";
-  const avoid = usedAngles.length
-    ? `\nANGLES ALREADY USED - find a different way in:\n${usedAngles.map((a) => `- ${a}`).join("\n")}\n`
-    : "";
+CATEGORY NOUNS: name the dish with the noun a native speaker would use. Get this wrong and the post loses credibility.`,
+};
 
-  return `Write this week's ${langs.length === 1 ? LANG_NAME[langs[0]] : langs.map((l) => LANG_NAME[l]).join(" and ")} dish story.
+// Signs of machine-written prose, per language, for the editor pass. Drawn
+// from the humanizer skill (agent-skills/skills/humanizer), cut to what a food
+// column can actually contain, and written in the language they police so the
+// editor reads them as a native would.
+export const AI_TELLS = {
+  en: `- "Not X but Y", "not just X, but Y", "it's not X, it's Y", and the same contrast split over two sentences. Keep a contrast only when the reader really believes X.
+- One-line closers that restate the paragraph ("That is the whole point."), rows of fragments, a quotable aphorism at the end of a section.
+- Sayings that sound deep: "at its core", "the real question", "X is the language of Y".
+- Run-ups before the point: "Here's the thing", "Let's look at", "The best part is".
+- Arguing with no one: "This isn't about...", "You might think... but".
+- Triads by reflex: three adjectives, three examples, three clauses, again and again.
+- Three sentences in a row opening the same way.
+- Inflated significance and borrowed authority: "a testament to", "plays a key role", "beloved by locals", "experts agree".
+- Stock AI words: delve, crucial, vibrant, showcase, enhance, intricate, tapestry, testament, pivotal, elevate, boasts, nestled.
+- "serves as", "stands as", "boasts", "features" where "is" or "has" will do; -ing tails bolted onto a fact ("..., highlighting its freshness").
+- Writing about the article or the menu instead of the dish: "the menu describes it as", "this section covers".
+- A heading repeated as the first sentence under it.`,
+  ru: `- «Не X, а Y», «не просто X, но и Y», то же противопоставление, разнесённое на два предложения. Оставлять, только если читатель правда думает X.
+- Абзац-итог в одну строку, пересказ абзаца в последнем предложении, цепочки обрывков, афоризм в конце раздела.
+- «Глубокие» обороты: «по сути», «главный вопрос в том», «X - это язык Y».
+- Разгон перед мыслью: «Вот в чём дело», «Давайте разберёмся», «Самое интересное -».
+- Спор с невидимым собеседником: «Речь не о том, что...», «Может показаться, что..., но».
+- Тройки по привычке: три прилагательных, три примера, три придаточных - снова и снова.
+- Три предложения подряд с одного слова.
+- Раздутая значимость и чужой авторитет: «настоящая визитная карточка», «играет ключевую роль», «местные обожают», «по мнению экспертов».
+- Канцелярит вместо глагола «быть»: «является», «представляет собой», «выступает в роли», «может похвастаться».
+- Деепричастные хвосты, которые ничего не добавляют: «..., подчёркивая свежесть продуктов».
+- Слова-маркеры машинного текста: «уникальный», «незабываемый», «гармоничный», «идеальный баланс», «насыщенный вкус», «погрузиться в атмосферу».
+- Рассказ о статье или меню вместо блюда: «в меню оно описано как», «в этом разделе мы».
+- Заголовок, повторённый первым предложением под ним.`,
+  id: `- "Bukan X, melainkan Y", "tidak hanya X, tetapi juga Y", dan kontras yang sama dipecah jadi dua kalimat. Pertahankan hanya bila pembaca memang mengira X.
+- Kalimat penutup satu baris yang mengulang isi paragraf, deretan kalimat terpotong, kata-kata mutiara di akhir bagian.
+- Ungkapan yang terdengar dalam: "pada intinya", "pertanyaan sebenarnya adalah".
+- Ancang-ancang sebelum isi: "Mari kita bahas", "Yang menarik adalah".
+- Berdebat dengan lawan yang tidak ada: "Ini bukan soal...", "Mungkin Anda mengira... tetapi".
+- Serba bertiga: tiga kata sifat, tiga contoh, tiga anak kalimat, berulang-ulang.
+- Tiga kalimat berturut-turut dibuka dengan kata yang sama.
+- Pembesar-besaran dan otoritas pinjaman: "menjadi bukti", "memegang peranan penting", "favorit warga lokal", "menurut para ahli".
+- Kata yang khas teks mesin: "sempurna", "unik", "tak terlupakan", "memanjakan lidah", "perpaduan harmonis", "cita rasa yang kaya".
+- Bahasa kantor: "merupakan" dan "adalah" di setiap kalimat, kalimat pasif bertumpuk, "dilakukan", "melakukan" di tempat kata kerja biasa.
+- Menulis tentang artikel atau menu, bukan tentang hidangannya: "di menu tertulis", "bagian ini membahas".
+- Judul bagian yang diulang sebagai kalimat pertama di bawahnya.`,
+};
+
+// What a writer may state, shown identically to every writer. A fact a writer
+// wants and cannot find here is left out, so the editions can only differ in
+// how they say things, never in what they say.
+function briefBlock({ facts, dish, site, promos, date }) {
+  return `THE BRIEF - the same for every language edition. Every fact you state comes from here.
 
 THE DISH
 Name on the menu: ${dish.title}
-Menu price: ${dish.price}${/^\d+\s*k$/i.test(String(dish.price)) ? ` (in prose: ${fullPrice(dish.price)})` : ""}
-Menu section: ${dish.cat}
-Menu description: ${String(dish.desc ?? "").replace(/[—–]/g, "-")}
-${dish.badge ? `Menu badge: ${dish.badge}` : ""}
-${dish.tags?.length ? `Menu tags: ${dish.tags.join(", ")}` : ""}
+Price: ${fullPrice(dish.price)}
+Menu section: ${dish.cat || "-"}
+Menu description: ${String(dish.desc ?? "").replace(/[—–]/g, "-") || "-"}
 Publication date: ${date}
+
+FACT DOSSIER - atomic facts, not text to copy or translate
+${(facts || []).map((f) => `- ${String(f).replace(/[—–]/g, "-")}`).join("\n")}
 
 VENUE FACTS - the only Signa facts you may state
 ${venueFacts(site)}
 
 CURRENT REGULAR OFFERS - mention at most one, and only if it genuinely fits this dish
 ${promoFacts(promos)}
-${avoid}${ref}
+
+FACT RULES
+- Every year, date, price, hour, count, name and link in your text is in this brief. If you want a fact that is not here, leave it out; do not reach for general knowledge. The other editions are checked against the same brief, and a number that appears in one of them only is a contradiction.
+- Prices exactly as in the brief, in full ("93 000 IDR", never "93k"). Links and the phone number unchanged.`;
+}
+
+// The brief: one paid call before any edition is written. It turns the menu
+// entry, the venue facts and the writer's knowledge of the dish's history into
+// a list of atomic claims in plain English. Every writer, English included,
+// receives the same list. English used to write it as a by-product of its own
+// article, which made English the original and the other two its derivatives.
+export function briefPrompt({ dish, site, promos = [], date, usedAngles = [] }) {
+  const avoid = usedAngles.length
+    ? `\nANGLES ALREADY USED ON PAST POSTS - do not lean the dossier toward them:\n${usedAngles.map((a) => `- ${a}`).join("\n")}\n`
+    : "";
+  return `Prepare the fact brief for this week's dish story on the Signa Cafe website. Writers in English, Russian and Indonesian will each write their own article from your brief, and none of them will see the others. So the brief is the only thing their articles share: make it complete and exact.
+
+THE DISH
+Name on the menu: ${dish.title}
+Price: ${fullPrice(dish.price)}
+Menu section: ${dish.cat || "-"}
+Menu description: ${String(dish.desc ?? "").replace(/[—–]/g, "-") || "-"}
+Publication date: ${date}
+
+VENUE FACTS
+${venueFacts(site)}
+
+CURRENT REGULAR OFFERS
+${promoFacts(promos)}
+${avoid}
+RETURN
+- sourceFacts: 12-18 atomic claims in plain English. One claim per item, no adjectives of praise, no metaphors, no opinions, no paragraph prose.
+  - What is on Signa's plate, exactly as the menu says it, and the price in full ("93 000 IDR").
+  - The real history of the dish category: named people, cities and years, stated accurately. If an origin story is disputed, write "The popular story is that...". If you are not sure of a date or a name, leave it out: the writers may only use what you give them.
+  - How this kind of dish is generally made (technique from real culinary knowledge, not claims about Signa's kitchen).
+  - Practical facts a guest would use: when the cafe serves it (from the hours), who it suits (only what follows from the menu text), what usually goes with it.
+  - Never invent anything about Signa: no chef names, awards, sales figures, quotes or kitchen habits.
+- slug: lowercase English words joined by hyphens: the dish and "nusa-dua". No date.
+- tags: 3-8 lowercase English tags.
+
+Return JSON only, matching the provided schema exactly.`;
+}
+
+export function briefSchema() {
+  return {
+    name: "signa_story_brief",
+    strict: true,
+    schema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["slug", "tags", "sourceFacts"],
+      properties: {
+        slug: { type: "string" },
+        tags: { type: "array", minItems: 3, maxItems: 8, items: { type: "string" } },
+        sourceFacts: { type: "array", minItems: 10, maxItems: 18, items: { type: "string" } },
+      },
+    },
+  };
+}
+
+// The English edition. Same brief as every other language, no special role.
+export function userPrompt({ dish, site, promos, facts = [], usedAngles = [], date }) {
+  const avoid = usedAngles.length
+    ? `\nANGLES ALREADY USED - find a different way in:\n${usedAngles.map((a) => `- ${a}`).join("\n")}\n`
+    : "";
+
+  return `Write this week's English dish story.
+
+${briefBlock({ facts, dish, site, promos, date })}
+${avoid}
 GEOGRAPHY - the weighting matters more than the list
 Signa Cafe is in Nusa Dua, on the Bukit peninsula, a short drive from the Nusa Dua resort strip and from Ungasan. Its postal address in the venue facts names Kampial and Benoa: put the full address in the facts field, not in the lead, body or FAQ.
 
-But Kampial is the street address, not the way anybody searches. These are the names people type, and every version must use ALL of its own. Put them where the sentence is about location: where the cafe is, where the guest is staying, the drive from the Bukit or Ungasan. One sentence that says where Signa sits carries all three honestly. Never attach a place name to a sentence about taste, texture or price:
-${langs.map((l) => `  ${LANG_NAME[l]}: ${GEO_PRIMARY[l].join(", ")}`).join("\n")}
+But Kampial is the street address, not the way anybody searches. These are the names people type, and the edition must use ALL of them. Put them where the sentence is about location: where the cafe is, where the guest is staying, the drive from the Bukit or Ungasan. One sentence that says where Signa sits carries all three honestly. Never attach a place name to a sentence about taste, texture or price:
+  ${GEO_PRIMARY.en.join(", ")}
 
-These are colour. The checker rejects the whole edition when they appear more than three times in lead, body and FAQ together, so use them once at most, or not at all, and NEVER in a title, an seoTitle, a description or a slug:
-${langs.map((l) => `  ${LANG_NAME[l]}: ${GEO_SECONDARY[l].join(", ")}`).join("\n")}
+These are colour. The checker rejects the edition when they appear more than three times in lead, body and FAQ together, so use them once at most, or not at all, and NEVER in a title, an seoTitle, a description or a slug:
+  ${GEO_SECONDARY.en.join(", ")}
 
 So: a title or a description that needs a place takes Nusa Dua, the Bukit or Ungasan. Kampial earns one mention at most, and only when the sentence is genuinely about where the building stands or a route someone is driving.
 
-POSITIONING TERMS - each version uses every one of its own literally at least once (the checker matches the exact phrase), inside sentences that would be there anyway
-${langs.map((l) => `  ${LANG_NAME[l]}: ${POSITIONING[l].join(", ")}`).join("\n")}
+POSITIONING TERMS - use every one literally at least once (the checker matches the exact phrase), inside sentences that would be there anyway
+  ${POSITIONING.en.join(", ")}
 
-WHAT TO WRITE, per language (${langs.map((l) => LANG_NAME[l]).join(", ")})
+WHAT TO WRITE
 - lead: 1-2 sentences, under 200 characters, containing the dish name and one PRIMARY place name.
-- 4 to 6 body sections, each a heading (h) and 1-3 paragraphs (p). Cover, in whatever order suits the dish: where it comes from and its real history; how it is actually made and what makes it hard; what is on Signa's plate (only what the menu says); when and with what to eat it here. Body 550-800 words per language, never fewer than 470: a dish with five ingredients makes a short post, so never pad. Each fact - the ingredients, the price, the opening hours - appears once in the body, not in every section; the address stays in the facts field. Let paragraph length follow the content. If a section runs short, add a real fact or a useful recommendation, never a flourish or an invented detail.
+- 4 to 6 body sections, each a heading (h) and 1-3 paragraphs (p). Cover, in whatever order suits the dish: where it comes from and its real history; how it is actually made and what makes it hard; what is on Signa's plate (only what the menu says); when and with what to eat it here. Body 550-800 words, never fewer than 470: a dish with five ingredients makes a short post, so never pad. Each fact - the ingredients, the price, the opening hours - appears once in the body, not in every section; the address stays in the facts field. Let paragraph length follow the content. If a section runs short, add a real fact from the brief or a useful recommendation, never a flourish or an invented detail.
 - At least one section genuinely useful to someone choosing a cafe: who the dish suits, whether children eat it, what time to come, what to drink with it.
 - facts: 4-6 short label/value pairs. Origin, year, key ingredient, price, best time, who it suits.
 - faq: 3-4 questions phrased the way people search, at least two containing a place name. Answers 1-3 sentences, self-contained, answering in the first sentence.
@@ -190,40 +302,27 @@ WHAT TO WRITE, per language (${langs.map((l) => LANG_NAME[l]).join(", ")})
 - keywords: 8-12 lowercase terms mixing dish terms, positioning terms and place names.
 - category: one or two words.
 - coverAlt: factual alt text under 120 characters, containing the dish name.
-- sourceFacts: 10-16 atomic factual claims for the other language writers. One
-  claim per item, plain English, no metaphors, no opinions, no paragraph prose.
-  Include every historical date, person, place, technique and venue fact that a
-  non-English edition may use. This field is a dossier and is not rendered.
 
 Return JSON only, matching the provided schema exactly.`;
 }
 
-// A non-English edition is a new article commissioned from a native writer.
-// The English original is supplied as a fact sheet, never as prose to translate.
-// This is deliberately not an editor pass: editing a translated draft preserves
-// its English skeleton, which is exactly what made the Russian posts read badly.
-export function transcreationPrompt({ facts, dish, site, promos = [], lang, date, targetSections }) {
+// A Russian or Indonesian edition: a new article written by a native writer
+// from the same brief the English writer had. No English prose reaches this
+// prompt - not a paragraph, not a heading, not a title.
+export function nativePrompt({ facts, dish, site, promos = [], lang, date, usedAngles = [] }) {
+  const avoid = (label) => usedAngles.length ? `\n${label}\n${usedAngles.map((a) => `- ${a}`).join("\n")}\n` : "";
   if (lang === "ru") {
-    return `Напиши с нуля русскую статью про блюдо "${dish.title}" для Signa Cafe.
+    return `Напиши русскую статью про блюдо "${dish.title}" для сайта Signa Cafe.
 
-Ты - русскоязычный гастрономический автор, а не переводчик. Ниже дан только список фактов без абзацев и стиля. По нему сочини свой текст по-русски: спокойная, ясная колонка о еде, связные абзацы, обычные слова. У русской версии должны быть свой заход, свой порядок и свои заголовки. Между версиями совпадают только смысл и факты.
+Ты - русскоязычный гастрономический автор. Перевода нет и не будет: английскую и индонезийскую версии пишут другие авторы по этому же брифу, и ты их не увидишь. Ниже только факты без абзацев и стиля. Сочини по ним свой текст по-русски: спокойная, ясная колонка о еде, связные абзацы, обычные слова. Заход, порядок разделов и заголовки выбирай сам - так, как этот материал выстроил бы русский автор.
 
-ФАКТЫ О SIGNА CAFE - разрешено использовать только их
-${venueFacts(site)}
+${briefBlock({ facts, dish, site, promos, date })}
+${avoid("Уже были такие заходы, найди другой:")}
+ЯЗЫКОВОЙ КОНТРАКТ
+${LANGUAGE_CONTRACT.ru}
 
-Актуальные акции - упомяни не более одной и только если она уместна
-${promoFacts(promos)}
-
-Дата публикации: ${date}
-Цена блюда: ${fullPrice(dish.price)}
-Описание в меню: ${dish.desc ? String(dish.desc).replace(/[—–]/g, "-") : "нет"}
-
-САМОСТОЯТЕЛЬНАЯ КОМПОЗИЦИЯ
-- Выбери свой первый кадр. Не начинай с той же мысли, что английский текст.
-- Пересобери материал ровно в ${targetSections} разделов. Это число специально
-  отличается от английской версии. Не добавляй пятый раздел по привычке.
-  Порядок и границы материала не должны совпадать с английскими.
-- Заголовки должны звучать по-русски, а не как перевод английских метафор.
+КОМПОЗИЦИЯ
+- 4-6 разделов на твой выбор. Заголовки звучат по-русски и говорят, о чём раздел.
 - В title - русский заголовок с русским названием блюда; точное латинское название из меню можно дать в скобках один раз или оставить в seoTitle и coverAlt.
   В lead, основном тексте и FAQ используй нормальное русское название блюда:
   мильфей, паста с песто, сырники, пицца, бургер, салат или суп. Не вставляй
@@ -236,7 +335,7 @@ ${promoFacts(promos)}
 - Не приписывай кухне Signa свойств блюда, которых нет в фактах («лист не размокает», «соус не тяжёлый»).
 
 ИСПРАВИТЬ ОБЯЗАТЕЛЬНО
-- Следы перевода: канцелярит, кальки, английский порядок слов.
+- Канцелярит, кальки, английский порядок слов.
 - Псевдолитературность и метафоры ради метафор. Не одушевляй еду, погоду,
   район или кафе. Запрещены обороты вроде «блюдо спорит с жарой», «точка
   маршрута», «без музейной пыли», «зелёная пауза», «туристический компромисс»,
@@ -257,20 +356,15 @@ ${promoFacts(promos)}
 - Нагромождение оговорок: "часто", "как правило", "многие считают" подряд. Одно «обычно» там, где это правда, - нормально.
 - Пустые концовки: "дают ясный ответ", "честное знакомство с", "в чистом виде".
 - Цены писать полностью: "93 000 IDR", не "93k".
-
-ДОБАВИТЬ, ЕСЛИ НЕ ХВАТАЕТ
-- Простые содержательные предложения. Не добавляй фразу вроде «Я ем и пью
-  кофе» ради формального разнообразия.
 - Сохраняй единицы: 2 scrambled eggs - «скрэмбл из двух яиц», а не две порции.
 - Не обещай тишину, свободные столы или ежедневные публикации без подтверждения.
 
-СОХРАНИТЬ ПО СМЫСЛУ, НО НЕ ПО ФОРМЕ
-- Все факты: даты, города, цены, часы, адрес, состав блюда, имена собственные.
-- Географию: Нуса Дуа, Букит и Унгасан должны встретиться естественно. Кампьял, Беноа и Джимбаран - вместе не более двух упоминаний и никогда в title, seoTitle и description.
+ГЕОГРАФИЯ, SEO И ФОРМА
+- Нуса Дуа, Букит и Унгасан должны встретиться естественно. Кампьял, Беноа и Джимбаран - вместе не более двух упоминаний и никогда в title, seoTitle и description.
 - Если приводишь полный адрес, слова Kampial и Benoa уже занимают оба допустимых
   упоминания: тогда вообще не пиши Джимбаран и не повторяй Кампьял или Беноа.
 - seoTitle должен быть не длиннее 58 символов, description - не длиннее 155.
-- Слова позиционирования: завтрак, семейное кафе, с детьми, бранч, кофе.
+- Слова позиционирования: ${POSITIONING.ru.join(", ")}.
 - Каждая из пяти фраз выше должна встретиться буквально хотя бы один раз. Не
   заменяй «семейное кафе» на «семейное место» и не пропускай «с детьми».
 - Не начинай три соседних предложения одним словом, особенно «для», «это»,
@@ -279,34 +373,22 @@ ${promoFacts(promos)}
 - FAQ остаются поисковыми запросами, минимум в двух - название места; ответ отвечает первым предложением.
 - Ровно две FAQ-формулировки должны буквально содержать Нуса Дуа, Букит или
   Унгасан. Перед возвратом JSON пересчитай районы, обязательные фразы и FAQ.
+- facts: 4-6 пар «метка - значение» по-русски. keywords: 8-12 поисковых фраз строчными буквами, как их набирают по-русски. category: одно-два слова. coverAlt: до 120 символов, с названием блюда.
 
-Верни JSON ровно по заданной схеме.
-
-НЕЙТРАЛЬНОЕ ДОСЬЕ С ФАКТАМИ - это не статья и не текст для перевода:
-${JSON.stringify(facts, null, 2)}`;
+Верни JSON ровно по заданной схеме.`;
   }
 
-  return `Write a new Bahasa Indonesia article from scratch about "${dish.title}" for Signa Cafe in Nusa Dua, Bali.
+  return `Tulis artikel berbahasa Indonesia tentang "${dish.title}" untuk situs Signa Cafe di Nusa Dua, Bali.
 
-You are a native Indonesian food writer, not a translator. Below is only a list of atomic facts, with no source paragraphs or headings. Build an independent Indonesian article with its own angle, rhythm, section boundaries and culturally natural phrasing. The facts and SEO intent must agree with the English edition; the prose must not.
+You are a native Indonesian food writer. There is no translation in this job: the English and Russian editions are written by other writers from this same brief, and you will never see them. Below are only facts, with no source paragraphs or headings. Build your own Indonesian article with its own angle, rhythm and section order, the way an Indonesian food writer would build it.
 
-VENUE FACTS - use no other Signa claims
-${venueFacts(site)}
+${briefBlock({ facts, dish, site, promos, date })}
+${avoid("ANGLES ALREADY USED - find a different way in:")}
+LANGUAGE CONTRACT
+${LANGUAGE_CONTRACT.id}
 
-CURRENT OFFERS - mention at most one only when relevant
-${promoFacts(promos)}
-
-Publication date: ${date}
-Dish price: ${fullPrice(dish.price)}
-Menu description: ${dish.desc ? String(dish.desc).replace(/[—–]/g, "-") : "none"}
-
-INDEPENDENT COMPOSITION
-- Choose a different opening image from the English edition.
-- Rebuild the material into exactly ${targetSections} sections. This count was
-  chosen to differ from the English edition. Do not fall back to five sections.
-  Use an order that sounds natural in Indonesian and do not align paragraphs
-  with the English source.
-- Never number section headings. Write natural headings without "1.", "2." or
+COMPOSITION
+- 4-6 sections of your choosing. Never number section headings. Write natural headings without "1.", "2." or
   any other outline markers.
 - Write 550-800 words, never fewer than 470, with varied paragraph lengths. Never repeat a fact to fill space: the ingredients, price and hours each appear once in the body.
 - Do not credit Signa's kitchen with qualities the facts do not state.
@@ -314,7 +396,7 @@ INDEPENDENT COMPOSITION
   visit, tasting experience or kitchen role to sound human.
 
 MUST FIX
-- Traces of translation: English word order, calqued idiom, stiff formal register where everyday language belongs.
+- English word order, calqued idiom, stiff formal register where everyday language belongs.
 - Three or more consecutive sentences opening the same way.
 - Paragraphs all the same length. But no dramatic one-line paragraphs: at most one, and only as a practical note.
 - Aphorisms and punchline sentences, tautology, and talk about the menu card or its description instead of the dish.
@@ -335,8 +417,7 @@ MUST FIX
   dinner -> makan malam larut; last order -> pesanan terakhir. Never quote the
   English menu description or any complete English sentence.
 
-KEEP IN MEANING, NOT IN FORM
-- Every fact: dates, cities, prices, opening hours, address, what is in the dish, proper nouns.
+GEOGRAPHY, SEO AND FORM
 - Use Nusa Dua, Bukit and Ungasan naturally. The full official address may
   appear once in facts, copied exactly from venue facts. Never paraphrase street
   names into invented directions. Omit secondary districts in the body instead
@@ -354,19 +435,18 @@ KEEP IN MEANING, NOT IN FORM
   "di", "untuk", "ini", "kalau" or the dish name.
 - Only the short hyphen "-". No exclamation marks, no emoji.
 - The FAQ stay search-shaped, at least two naming a place, each answered in the first sentence.
+- facts: 4-6 label/value pairs in Indonesian. keywords: 8-12 lowercase Indonesian search phrases. category: one or two words. coverAlt: under 120 characters, with the dish name.
 
-Return JSON matching the provided schema exactly.
-
-NEUTRAL FACT DOSSIER - this is not an article and contains no prose to translate:
-${JSON.stringify(facts, null, 2)}`;
+Return JSON matching the provided schema exactly.`;
 }
 
-// One native editor pass over an accepted RU or ID edition (26.11.2026).
-// Transcreation fixed the calques, but a single pass still shipped padded,
-// repetitive prose: the ingredient list four times, "the sauce ties the layers
-// together", "in the menu the dish is listed as". This is not an edit of a
-// translation - the editor sees only the native article - and the generator
-// discards any edit that fails validate() or changes the section count.
+// Kept for old notes and tests; the name described the 2026-11 pipeline.
+export const transcreationPrompt = nativePrompt;
+
+// One native editor pass over every accepted edition, English included
+// (04.12.2026; RU and ID since 26.11.2026). The editor sees only its own
+// language's article. The generator discards any edit that fails validate(),
+// changes the section count or states a number or link the brief lacks.
 export function editorPrompt({ body, dish, lang, site = {} }) {
   const sections = body.blocks.length;
   const reviews = site.reviewCount ? `«больше ${Math.floor(Number(site.reviewCount) / 100) * 100}» или точно ${site.reviewCount}` : "точное число из фактов";
@@ -385,8 +465,14 @@ export function editorPrompt({ body, dish, lang, site = {} }) {
 - Число отзывов: ${reviews}, но не «более чем ${site.reviewCount || "N"}».
 - Запрещены обороты (валидатор отклонит текст): ${[...RU_DEAD, ...RU_CRINGE].map((x) => `«${x}»`).join(", ")}.
 
+ПРИЗНАКИ МАШИННОГО ТЕКСТА - убрать каждый
+${AI_TELLS.ru}
+
+ЯЗЫКОВОЙ КОНТРАКТ - по нему писал автор, по нему же проверяй
+${LANGUAGE_CONTRACT.ru}
+
 СОХРАНИТЬ
-- Все факты: цены в формате «93 000 IDR», часы, адрес, имена, даты, состав.
+- Все факты: цены в формате «93 000 IDR», часы, адрес, имена, даты, состав. Не добавляй ни одного числа, даты, имени или ссылки, которых нет в статье: другие языковые версии написаны по тем же фактам, и новое число их рассогласует.
 - Ровно ${sections} разделов (blocks): не объединяй и не добавляй. В каждом разделе 1-4 абзаца.
 - Основной текст (lead, заголовки и абзацы) не короче 470 слов. Если после вычёркивания повторов он короче, добавь полезную конкретику из фактов: когда заказывать, с чем, кому подойдёт. Не воду.
 - Нуса Дуа, Букит и Унгасан - каждое хотя бы раз в тексте или FAQ. Кампьял, Беноа и Джимбаран - вместе не больше трёх раз и никогда в title, seoTitle и description.
@@ -401,7 +487,37 @@ export function editorPrompt({ body, dish, lang, site = {} }) {
 СТАТЬЯ:
 ${JSON.stringify(body, null, 2)}`;
   }
-  return `Below is a Bahasa Indonesia article about "${dish.title}" for the website of Signa Cafe, a family cafe in Nusa Dua, Bali. A native writer wrote it from a fact sheet. Edit it as a good food-column editor would, so it reads as natural Indonesian written by a person: calm, clear, connected paragraphs, everyday words.
+  if (lang === "en") {
+    return `Below is the English article about "${dish.title}" for the website of Signa Cafe, a family cafe in Nusa Dua, Bali. A staff writer wrote it from a fact brief. Edit it as a good food-column editor would, so it reads as written by a person who knows food and the Bukit: calm, clear, connected paragraphs, plain words, the ordinary connectives a person uses (so, but, which is why, usually).
+
+FIX
+- Repetition: the ingredients, the price and the opening hours appear once each in the body. Cut sentences and paragraphs that restate what was already said.
+- Filler: "the flavours come together", "the sauce ties it all together", "a simple choice that works". Cut it or replace it with a concrete fact from the article.
+- Talk about the menu or its description instead of the dish.
+- Tautology, personified food or weather, pathos, marketing words ("culinary journey", "burst of flavour", "hidden gem", "must-try", "perfectly balanced").
+- Qualities credited to Signa's kitchen that the facts do not state.
+- Place names in sentences that are not about place.
+
+SIGNS OF MACHINE-WRITTEN PROSE - remove every one
+${AI_TELLS.en}
+
+KEEP
+- Every fact: prices exactly as written, hours, address, names, dates, ingredients. Add no number, date, name or link that is not already in the article: the other language editions are written from the same facts, and a new number makes them disagree.
+- Exactly ${sections} sections (blocks): do not merge or add any. 1-3 paragraphs each.
+- A body (lead, headings and paragraphs) of at least 470 words. If cutting repetition makes it shorter, add useful specifics from the article's own facts, never filler.
+- Nusa Dua, Bukit and Ungasan at least once each in the body or FAQ. Kampial, Benoa and Jimbaran together at most three times, never in title, seoTitle or description.
+- The positioning terms literally, at least once each: ${POSITIONING.en.join(", ")}.
+- Paragraph lengths vary: the longest is at least 12 words longer than the shortest.
+- Never three neighbouring sentences opening with the same word ("The dish... The dish... The dish..."). Only the short hyphen "-". No exclamation marks, no emoji.
+- The FAQ stay search-shaped, at least one naming a place, each answered in its first sentence.
+- seoTitle at most 60 characters, description at most 160.
+
+Return JSON with exactly the same structure.
+
+ARTICLE:
+${JSON.stringify(body, null, 2)}`;
+  }
+  return `Di bawah ini artikel berbahasa Indonesia tentang "${dish.title}" untuk situs Signa Cafe, kafe keluarga di Nusa Dua, Bali. A native writer wrote it from a fact sheet. Edit it as a good Indonesian food-column editor would, so it reads as natural Indonesian written by a person: calm, clear, connected paragraphs, everyday words.
 
 FIX
 - Repetition: the ingredients, the price and the opening hours appear once each in the body. Cut sentences and paragraphs that restate what was already said.
@@ -412,8 +528,14 @@ FIX
 - Calques, stiff formal register, English word order.
 - The "bukan X, tetapi Y" frame more than twice.
 
+TANDA TEKS MESIN - hapus semuanya
+${AI_TELLS.id}
+
+LANGUAGE CONTRACT - the writer followed it; check against it
+${LANGUAGE_CONTRACT.id}
+
 KEEP
-- Every fact: prices exactly as written, hours, address, names, dates, ingredients.
+- Every fact: prices exactly as written, hours, address, names, dates, ingredients. Add no number, date, name or link that is not already in the article: the other language editions are written from the same facts, and a new number makes them disagree.
 - Exactly ${sections} sections (blocks): do not merge or add any. 1-4 paragraphs each. Never number the headings.
 - A body (lead, headings and paragraphs) of at least 470 words. If cutting repetition makes it shorter, add useful specifics from the facts, never filler.
 - Nusa Dua, Bukit and Ungasan at least once each in the body or FAQ. Kampial, Benoa and Jimbaran together at most three times, never in title, seoTitle or description.
@@ -432,8 +554,8 @@ ${JSON.stringify(body, null, 2)}`;
 
 // JSON schema handed to the API so the model cannot drift from the shape
 // data/stories.json expects.
-export function schema(langs = LANGS) {
-  const body = {
+export function bodySchema() {
+  return {
     type: "object",
     additionalProperties: false,
     required: ["title", "seoTitle", "description", "keywords", "category", "coverAlt", "lead", "blocks", "facts", "faq"],
@@ -476,18 +598,20 @@ export function schema(langs = LANGS) {
       },
     },
   };
+}
 
+// The whole post, for callers that still validate one object with every
+// language. The generator itself asks for one edition per call (bodySchema).
+export function schema(langs = LANGS) {
   const props = {
     slug: { type: "string" },
     tags: { type: "array", minItems: 3, maxItems: 8, items: { type: "string" } },
-    sourceFacts: { type: "array", minItems: 10, maxItems: 16, items: { type: "string" } },
   };
-  for (const l of langs) props[l] = body;
-
+  for (const l of langs) props[l] = bodySchema();
   return {
     name: "signa_story",
     strict: true,
-    schema: { type: "object", additionalProperties: false, required: ["slug", "tags", "sourceFacts", ...langs], properties: props },
+    schema: { type: "object", additionalProperties: false, required: ["slug", "tags", ...langs], properties: props },
   };
 }
 
