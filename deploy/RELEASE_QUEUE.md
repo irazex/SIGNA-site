@@ -1,5 +1,9 @@
 # Signa Cafe release queue
 
+## signa-coffee-sitewide-20261205
+
+- В очереди. На страницах Menu и Place и в описании кафе для поисковых помощников используется «coffee». Правка включает текст для посетителей, версии без JavaScript и описания страниц для поиска и соцсетей.
+
 ## signa-home-coffee-20261204
 
 - **DONE**, 4 декабря 2026 WITA. На главной SIGNA текст начинается с «Coffee, pizza, pasta & all-day breakfast». Описание для поиска, предпросмотр ссылки, ключевые слова и версия без JavaScript тоже используют «coffee». [Главная страница](https://signa.cafe/) · [PR #29](https://github.com/irazex/SIGNA-site/pull/29).

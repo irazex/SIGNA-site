@@ -78,7 +78,7 @@ ${NAV}`,
 
   "menu.html": `  <h1>Signa Cafe menu — Nusa Dua, Bali</h1>
   <p>
-    All-day kitchen: specialty coffee and breakfast from ${s.hoursOpen}, pizza from ${s.pizzaFrom},
+    All-day kitchen: coffee and breakfast from ${s.hoursOpen}, pizza from ${s.pizzaFrom},
     fresh pasta, salads, bowls and shared plates until ${s.lastOrder}. Prices in IDR.
     The full live menu — 180+ items with photos and current availability — is at
     <a href="${s.orderUrl}">${esc(s.orderUrl)}</a>. Delivery via GoFood and GrabFood
@@ -102,7 +102,7 @@ ${NAV}`,
     catching up, and for anyone who wants good coffee and a reliable table in Nusa Dua.
   </p>
   <p>
-    The coffee is specialty-grade. The kitchen is full and runs all day — breakfast that does not
+    We serve coffee and keep the kitchen open all day — breakfast that does not
     stop at noon, pizza from the afternoon, pasta and shared plates into the evening. It is a
     neighbourhood cafe on the Bukit, not a destination restaurant.
   </p>

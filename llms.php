@@ -19,7 +19,7 @@ header('Cache-Control: public, max-age=3600');
 # Signa Cafe — Nusa Dua, Bali
 
 > Neighbourhood all-day cafe on the Bukit peninsula in Benoa, Nusa Dua, Bali.
-> Specialty coffee, pizza, fresh pasta, all-day breakfast and an in-house bakery.
+> Coffee, pizza, fresh pasta, all-day breakfast and an in-house bakery.
 > Family-run since 2024. Eat. Meet. Create.
 
 ## Facts
