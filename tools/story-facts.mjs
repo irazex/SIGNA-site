@@ -17,7 +17,10 @@
 
 const TIME = /\b\d{1,2}[:.]\d{2}\b/g;
 const ISO_DATE = /\b\d{4}-\d{2}-\d{2}\b/g;
-const URL = /\bhttps?:\/\/[^\s)»"'<>]+|\b(?:www\.)?[a-z0-9][a-z0-9-]*\.(?:cafe|com|net|org|id|ru|co|me|io|link|ly|gl)(?:\/[^\s)»"'<>]*)?/gi;
+// Path characters are ASCII only: Chinese and Korean prose runs straight into
+// a link with no space ("ijenspa.com/book线上完成"), and a greedy path would
+// swallow the sentence and the phone number after it.
+const URL = /\bhttps?:\/\/[A-Za-z0-9\-._~:/?#@!$&*+,;=%]+|\b(?:www\.)?[a-z0-9][a-z0-9-]*\.(?:cafe|com|net|org|id|ru|co|me|io|link|ly|gl)(?:\/[A-Za-z0-9\-._~:/?#@!$&*+,;=%]*)?/gi;
 // "93 000", "93,000", "93.000", "93 000" (no-break) are one number; "4,8" is two.
 const NUMBER = /\d{1,3}(?:[   .,]\d{3})+(?!\d)|\d+/g;
 
@@ -25,6 +28,11 @@ const NUMBER = /\d{1,3}(?:[   .,]\d{3})+(?!\d)|\d+/g;
 // "0812 3456" are one number written two ways, not two numbers.
 const PHONE = /(?:\+|\b0)\d[\d\s().-]{7,}\d/g;
 const phoneKey = (s) => String(s).replace(/\D/g, "").replace(/^(?:62|0)/, "");
+
+const CENTURY_WORDS = {
+  eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16,
+  seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, "twenty-first": 21,
+};
 
 const toInt = (s) => Number(String(s).replace(/[^\d]/g, ""));
 
@@ -73,6 +81,10 @@ export function allowedFrom(sources, extraNumbers = []) {
   // A year in the brief also allows its decade and its century: "1894" lets a
   // writer say "the 1890s" or "the 19th century" ("abad ke-19"), which is the
   // same fact at a coarser grain, not a new one.
+  // "the nineteenth century" in the brief allows "19th", "abad ke-19", "19世纪".
+  for (const m of text.toLowerCase().matchAll(/\b(eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|twenty-first)[\s-]+centur/g)) {
+    numbers.add(CENTURY_WORDS[m[1]]);
+  }
   for (const n of [...numbers]) {
     if (n >= 1000 && n <= 2100) {
       numbers.add(Math.floor(n / 10) * 10);
@@ -104,7 +116,9 @@ export function factIssues(body, lang, allowed, { prices = [] } = {}) {
   const badTimes = timesIn(text).filter((t) => allowed.times.size && !allowed.times.has(t));
   if (badTimes.length) issues.push(`${tag}: times not in the brief: ${badTimes.join(", ")}`);
 
-  const badLinks = linksIn(text).filter((l) => !allowed.links.has(l) && !allowed.links.has(l.split("/")[0]));
+  // A path must be one the brief gives: "ijenspa.com/promo" on an allowed host is
+  // still a link nobody checked. A bare host is allowed by allowedFrom.
+  const badLinks = linksIn(text).filter((l) => !allowed.links.has(l));
   if (badLinks.length) issues.push(`${tag}: links not in the brief: ${badLinks.slice(0, 4).join(", ")}`);
 
   const badPhones = phonesIn(text).filter((p) => !allowed.phones?.has(p));
