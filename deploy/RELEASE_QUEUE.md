@@ -1,5 +1,13 @@
 # Signa Cafe release queue
 
+## signa-stories-native-languages-20261204
+
+- **DONE**, 4 декабря 2026 WITA. [PR #24](https://github.com/irazex/SIGNA-site/pull/24), проверенная ревизия `ae6ac7c2352c`, слияние в main `77e2c3d33dc3`. Независимое ревью INT, LOGIC, MONEY и SEC: ИТОГ PASS, находок нет.
+- Что выпущено: генератор Stories пишет сначала бриф, затем EN, RU и ID отдельными писателями-носителями без текста на других языках, затем редактор-носитель на каждом языке и сверка с брифом (`tools/story-facts.mjs`). Модель `gpt-5.5` и капы прежние. Сайт на FTP не менялся, выкатывать на хостинг нечего: меняется только крон-генератор.
+- VPS `/home/razex/signa-cafe-repo` под `buildfarm-global.lock` (ждали сборку bank-autopilot): `git pull --rebase --autostash` поверх локального коммита крона, HEAD `0beb6b09b454` с родителем `77e2c3d33dc3`. Node 20: `test-stories` 22/22, `test-cron` 1/1, `new-story --check` 12 постов без замечаний.
+- Проверочная генерация без деплоя и уведомлений: `story-gen --count 1 --date 2026-12-17`, Watermelon Juice, 855/640/614 слов EN/RU/ID, 8 вызовов (бриф, три писателя, повтор ID, три редактора), около $0.54 по журналу вызовов. Коммит `eea28a3` оставлен на VPS локально, как коммиты крона (push с VPS недоступен). Пост скрыт до 17.12; крон 10.12 увидит занятый слот 17.12 и платную генерацию пропустит.
+- Откат: на VPS `git checkout 3cec448 -- tools/` (прежний генератор), посты и реестр расходов не трогать.
+
 ## signa-localindonesia-verification-20261204
 
 - **DONE**, 4 декабря 2026 WITA. [PR #22](https://github.com/irazex/SIGNA-site/pull/22), ревизия `afd191568305` прошла независимое ревью LOGIC, REL и SEC. Выпущен `index.html` из main `cc62467f14e1`.
