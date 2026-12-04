@@ -9,6 +9,6 @@ window.mountSitePage("visit", ({ lang, scrapbook }) => (
     <window.LocationSection scrapOn={scrapbook} lang={lang}/>
     <window.FAQSection scrapOn={scrapbook} lang={lang}/>
     <window.FeedbackSection scrapOn={scrapbook} lang={lang}/>
-    <window.FooterSection/>
+    <window.FooterSection lang={lang}/>
   </>
 ));

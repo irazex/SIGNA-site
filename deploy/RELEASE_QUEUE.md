@@ -1,5 +1,10 @@
 # Signa Cafe release queue
 
+## signa-language-reload-20261205
+
+- **READY** после слияния. Переключатель EN, RU и ID заново загружает текущую страницу. У главной, меню, «О кафе» и контактов есть русский и индонезийский HTML по адресам с параметром языка.
+- Выкладывать через замок хостинга. Сначала подготовить шаблоны, сборку и PHP, затем включить маршрутизацию. Сверить 12 языковых URL, карту сайта и редиректы HTTP и www.
+
 ## signa-coffee-sitewide-20261205
 
 - **DONE**, 5 декабря 2026 WITA. На страницах Menu и Place и в сводке `llms.txt` кофе называется просто «coffee». Обновлены также описания для поиска и соцсетей и версии страниц без JavaScript. [Menu](https://signa.cafe/menu.html) · [Place](https://signa.cafe/about.html) · [сводка сайта](https://signa.cafe/llms.txt) · [PR #31](https://github.com/irazex/SIGNA-site/pull/31).

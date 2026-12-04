@@ -19,6 +19,12 @@ if (!defined('SIGNA_STORIES')) define('SIGNA_STORIES', 1);
 
 const ST_BASE   = 'https://signa.cafe';
 const ST_LANGS  = ['en', 'ru', 'id'];
+const ST_MAIN_PAGES = [
+    '/' => 'index.html',
+    '/menu.html' => 'menu.html',
+    '/about.html' => 'about.html',
+    '/visit.html' => 'visit.html',
+];
 const ST_WPM    = 180; // reading speed used for the "N min read" label
 const ST_GTM    = 'GTM-WN7NK7GD'; // Google Tag Manager container (GA4 lives inside it)
 
@@ -70,6 +76,7 @@ function st_site(): array {
         'phone' => '+62 896 540 27190', 'email' => 'mail@signa.cafe',
         'addressFull' => 'Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361',
         'hoursOpen' => '08:00', 'hoursClose' => '23:00',
+        'lastOrder' => '22:30', 'pizzaFrom' => '14:00',
         'orderUrl' => 'https://signa.dishi.rest/',
         'instagramUrl' => 'https://www.instagram.com/signa.cafe/',
         'rating' => '4.7', 'reviewCount' => '1426',
@@ -104,6 +111,10 @@ function st_has(array $post, string $lang): bool {
 function st_url(?string $slug = null, string $lang = 'en', bool $absolute = true): string {
     $p = '/stories' . ($lang !== 'en' && in_array($lang, ST_LANGS, true) ? '/' . $lang : '') . ($slug ? '/' . $slug : '');
     return $absolute ? ST_BASE . $p : $p;
+}
+
+function st_page_url(string $path, string $lang, bool $absolute = false): string {
+    return ($absolute ? ST_BASE : '') . $path . ($lang === 'en' ? '' : '?lang=' . $lang);
 }
 
 // ---------- text ----------
@@ -316,16 +327,16 @@ function st_header(string $lang, array $alts = []): void {
            which is the entire point of rendering them on the server. */ ?>
   <input type="checkbox" id="mnav-toggle" class="mnav-toggle" aria-hidden="true" tabindex="-1">
   <div class="signa-header-row">
-    <a class="signa-mark" href="/index.html">
+    <a class="signa-mark" href="<?= e(st_page_url('/', $lang)) ?>">
       <span class="star" aria-hidden="true"></span>
       <span class="name">Signa<span style="color:var(--red)">.</span></span>
     </a>
     <nav>
-      <a href="/index.html"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="/menu.html"><?= e(st_t('nav_menu', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/', $lang)) ?>"><?= e(st_t('nav_home', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/menu.html', $lang)) ?>"><?= e(st_t('nav_menu', $lang)) ?></a>
       <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="/about.html"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="/visit.html"><?= e(st_t('nav_visit', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/about.html', $lang)) ?>"><?= e(st_t('nav_about', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('nav_visit', $lang)) ?></a>
     </nav>
     <?php if ($alts): ?>
     <div class="lang-toggle">
@@ -342,11 +353,11 @@ function st_header(string $lang, array $alts = []): void {
 
   <div class="mobile-nav" id="mobile-nav" hidden>
     <nav>
-      <a href="/index.html"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="/menu.html"><?= e(st_t('nav_menu', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/', $lang)) ?>"><?= e(st_t('nav_home', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/menu.html', $lang)) ?>"><?= e(st_t('nav_menu', $lang)) ?></a>
       <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="/about.html"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="/visit.html"><?= e(st_t('nav_visit', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/about.html', $lang)) ?>"><?= e(st_t('nav_about', $lang)) ?></a>
+      <a href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('nav_visit', $lang)) ?></a>
     </nav>
     <a class="mobile-nav-cta" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer"><?= e(st_t('cta_order', $lang)) ?></a>
   </div>
@@ -368,7 +379,7 @@ function st_footer(string $lang): void {
       <span class="lbl">Email</span><span class="val"><?= e($site['email']) ?></span></a>
     <a class="foot-row" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer">
       <span class="lbl"><?= $lang === 'ru' ? 'Заказать' : 'Order online' ?></span><span class="val">signa.dishi.rest ↗</span></a>
-    <a class="foot-row" href="/visit.html">
+    <a class="foot-row" href="<?= e(st_page_url('/visit.html', $lang)) ?>">
       <span class="lbl"><?= $lang === 'ru' ? 'Адрес' : 'Address' ?></span><span class="val"><?= e($site['addressFull']) ?></span></a>
     <div class="foot-row">
       <span class="lbl"><?= $lang === 'ru' ? 'Часы' : 'Hours' ?></span>
@@ -393,7 +404,7 @@ function st_cta(string $lang): void {
   <p><?= e(st_t('order_p', $lang)) ?></p>
   <div class="story-cta-row">
     <a class="h-btn red" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer"><?= e(st_t('order_cta', $lang)) ?></a>
-    <a class="h-btn outline" href="/visit.html"><?= e(st_t('visit_cta', $lang)) ?></a>
+    <a class="h-btn outline" href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('visit_cta', $lang)) ?></a>
   </div>
 </section>
 <?php

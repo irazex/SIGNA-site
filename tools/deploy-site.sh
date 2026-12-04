@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Publishes the four React pages (index/menu/about/visit), their compiled
-# bundles in js/, content.json, the shared Stories head/footer (lib/stories.php)
-# and .htaccess to signa.cafe, then reads everything back.
+# bundles in js/, content.json, the PHP renderer, the shared Stories head/footer,
+# the discovery files and .htaccess to signa.cafe, then reads everything back.
 # Story posts have their own script: tools/deploy-stories.sh.
 #
 #   tools/deploy-site.sh
 #
-# Order matters: bundles first (new URLs, nothing links to them yet), then
-# .htaccess (rolled back on its own if the site starts answering 5xx), then the
-# pages that switch visitors to the new bundles.
+# Upload bundles, templates and PHP dependencies before .htaccess starts routing
+# requests to the renderer. Restore the previous .htaccess if that check fails.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -52,8 +51,15 @@ for f in js/*.js; do up "$f"; done
 
 BACKUP="$(mktemp -d)/htaccess.prod"
 curl -4 -sS --max-time 60 --retry 3 --retry-all-errors "$FTP_HOST/.htaccess" --user "$FTP_CRED" -o "$BACKUP"
+up content.json
+for p in "${PAGES[@]}"; do up "$p"; done
+up src/site.jsx
+up lib/stories.php
+up main-page.php
+up sitemap.php
+up llms.php
 up .htaccess
-for u in / /stories /admin "/js/core.js"; do
+for u in / '/?lang=ru' '/menu.html?lang=id' /stories /admin /sitemap.xml /llms.txt /js/core.js; do
   c=$(code "$SITE$u")
   case "$c" in
     2*|3*) ;;
@@ -63,17 +69,19 @@ for u in / /stories /admin "/js/core.js"; do
   esac
 done
 
-up content.json
-for p in "${PAGES[@]}"; do up "$p"; done
-up src/site.jsx
-up lib/stories.php
-
 echo "read-back"
 fail=0
 for p in "${PAGES[@]}"; do
-  live=$(curl -sS --max-time 30 "$SITE/$p")
+  path="/$p"
+  [ "$p" != index.html ] || path=/
+  live=$(curl -fsS --max-time 30 "$SITE$path")
   for v in $(grep -o 'js/[a-z]*\.js?v=[0-9a-f]*' "$p"); do
     printf '%s' "$live" | grep -q "$v" || { echo "  $p: live page does not link $v" >&2; fail=1; }
+  done
+  for lang in ru id; do
+    localized=$(curl -fsS --max-time 30 "$SITE$path?lang=$lang")
+    [[ "$localized" == *"<html lang=\"$lang\">"* ]] || { echo "  $path: $lang HTML missing" >&2; fail=1; }
+    [[ "$localized" == *"rel=\"canonical\" href=\"$SITE$path?lang=$lang\""* ]] || { echo "  $path: $lang canonical missing" >&2; fail=1; }
   done
 done
 for u in /stories /stories/ru; do
