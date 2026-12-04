@@ -31,6 +31,7 @@ if ($asset !== '') {
 }
 
 auth_require_page();
+require_once __DIR__ . '/lib/writing-rules.php';
 ?>
 <!doctype html>
 <html lang="en">
@@ -487,6 +488,8 @@ auth_require_page();
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" src="admin.php?asset=jsx&amp;v=20260905a"></script>
+<?= signa_writing_rules_script() ?>
+
+<script type="text/babel" src="admin.php?asset=jsx&amp;v=20261204a"></script>
 </body>
 </html>
