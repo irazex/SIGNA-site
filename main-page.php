@@ -67,17 +67,19 @@ $pages = [
 ];
 
 $labels = [
-    'en' => ['Language', 'Open daily', 'Last orders', 'Pizza from', 'View menu and order', 'Directions', 'Inside Signa Cafe'],
-    'ru' => ['Язык', 'Открыто каждый день', 'Последний заказ', 'Пицца с', 'Посмотреть меню и заказать', 'Проложить маршрут', 'Зал Signa Cafe'],
-    'id' => ['Bahasa', 'Buka setiap hari', 'Pesanan terakhir', 'Pizza mulai pukul', 'Lihat menu dan pesan', 'Petunjuk arah', 'Ruang makan Signa Cafe'],
+    'en' => ['Language', 'Open daily', 'Last orders', 'Pizza from', 'View menu and order', 'Directions', 'Inside Signa Cafe', 'Menu picks and prices', 'Frequently asked questions'],
+    'ru' => ['Язык', 'Открыто каждый день', 'Последний заказ', 'Пицца с', 'Посмотреть меню и заказать', 'Проложить маршрут', 'Зал Signa Cafe', 'Блюда и цены', 'Частые вопросы'],
+    'id' => ['Bahasa', 'Buka setiap hari', 'Pesanan terakhir', 'Pizza mulai pukul', 'Lihat menu dan pesan', 'Petunjuk arah', 'Ruang makan Signa Cafe', 'Pilihan menu dan harga', 'Pertanyaan umum'],
 ];
-$locales = ['en' => 'en_US', 'ru' => 'ru_RU', 'id' => 'id_ID'];
-[$languageLabel, $openLabel, $lastOrderLabel, $pizzaLabel, $orderLabel, $mapLabel, $imageAlt] = $labels[$lang];
+[$languageLabel, $openLabel, $lastOrderLabel, $pizzaLabel, $orderLabel, $mapLabel, $imageAlt, $menuLabel, $faqLabel] = $labels[$lang];
 $page = $pages[$path];
 [$title, $description] = $page[$lang];
 $canonical = st_page_url($path, $lang, true);
 $image = ST_BASE . '/assets/og/' . $page['image'];
 $site = st_site();
+$content = st_content();
+$menu = $content['menu'] ?? [];
+$faq = $content['faq'] ?? [];
 $phone = preg_replace('/\D/', '', $site['phone']);
 $map = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode('Signa Cafe, ' . $site['addressFull']);
 $restaurantId = ST_BASE . '/#restaurant';
@@ -136,14 +138,14 @@ ob_start();
 <link rel="alternate" hreflang="<?= e($otherLang) ?>" href="<?= e(st_page_url($path, $otherLang, true)) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e(st_page_url($path, 'en', true)) ?>">
-<link rel="alternate" type="application/rss+xml" title="Signa Cafe Stories" href="<?= ST_BASE ?>/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Signa Cafe Stories" href="<?= e(st_feed_url($lang)) ?>">
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($image) ?>">
 <meta property="og:site_name" content="Signa Cafe">
-<meta property="og:locale" content="<?= e($locales[$lang]) ?>">
+<meta property="og:locale" content="<?= e(str_replace('-', '_', st_locale($lang))) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($title) ?>">
 <meta name="twitter:description" content="<?= e($description) ?>">
@@ -151,6 +153,13 @@ ob_start();
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php
 $head = ob_get_clean();
+
+function main_page_field(array $row, string $field, string $lang): string {
+    $localized = $lang === 'en' ? null : ($row[$field . '_' . $lang] ?? null);
+    if (is_string($localized) && $localized !== '') return $localized;
+    $value = $row[$field] ?? '';
+    return is_string($value) || is_numeric($value) ? (string)$value : '';
+}
 
 ob_start();
 ?>
@@ -175,12 +184,33 @@ ob_start();
       <li><a href="tel:+<?= e($phone) ?>"><?= e($site['phone']) ?></a> · <a href="https://wa.me/<?= e($phone) ?>">WhatsApp</a></li>
     </ul>
     <?php if ($path === '/menu.html'): ?>
+      <?php if (is_array($menu) && $menu !== []): ?>
+        <h2><?= e($menuLabel) ?></h2>
+        <dl>
+          <?php foreach ($menu as $row): ?>
+            <?php if (!is_array($row)) continue; ?>
+            <?php $price = main_page_field($row, 'price', $lang); ?>
+            <dt><?= e(main_page_field($row, 'title', $lang)) ?></dt>
+            <dd><?= e(main_page_field($row, 'desc', $lang)) ?><?= $price === '' ? '' : ' ' . e($price) . ' IDR' ?></dd>
+          <?php endforeach; ?>
+        </dl>
+      <?php endif; ?>
       <ul>
         <?php foreach (st_load()['posts'] as $post): ?>
           <?php if (!in_array($post['slug'], ['syrniki-cottage-cheese-pancakes', 'margherita-pizza-history', 'big-breakfast-nusa-dua-signa-cafe'], true) || !st_has($post, $lang)) continue; ?>
           <li><a href="<?= e(st_url($post['slug'], $lang, false)) ?>"><?= e($post[$lang]['title']) ?></a></li>
         <?php endforeach; ?>
       </ul>
+    <?php endif; ?>
+    <?php if ($path === '/visit.html' && is_array($faq) && $faq !== []): ?>
+      <h2><?= e($faqLabel) ?></h2>
+      <dl>
+        <?php foreach ($faq as $row): ?>
+          <?php if (!is_array($row)) continue; ?>
+          <dt><?= e(main_page_field($row, 'q', $lang)) ?></dt>
+          <dd><?= e(main_page_field($row, 'a', $lang)) ?></dd>
+        <?php endforeach; ?>
+      </dl>
     <?php endif; ?>
     <nav>
       <?php foreach ($nav as $link => $label): ?>

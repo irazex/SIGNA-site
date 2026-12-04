@@ -1,5 +1,5 @@
 {
-  "version": "20261126a",
+  "version": "20261205a",
   "site": {
     "tagline": "Eat. Meet. Create.",
     "since": "2024",
@@ -31,7 +31,13 @@
       "tags": [
         "veg"
       ],
-      "desc": "Four cottage cheese pancakes with sour cream and your choice of condensed milk, strawberry jam or salted caramel."
+      "desc": "Four cottage cheese pancakes with sour cream and your choice of condensed milk, strawberry jam or salted caramel.",
+      "title_ru": "Сырники",
+      "desc_ru": "Четыре сырника со сметаной. На выбор сгущёнка, клубничный джем или солёная карамель.",
+      "title_id": "Syrniki, panekuk keju",
+      "desc_id": "Empat panekuk keju cottage dengan krim asam dan pilihan susu kental manis, selai stroberi atau karamel asin.",
+      "badge_ru": "Часто заказывают",
+      "badge_id": "Favorit tamu"
     },
     {
       "id": 2,
@@ -40,7 +46,13 @@
       "cat": "breakfast",
       "img": "assets/menu-02-big-breakfast.webp",
       "badge": "Popular",
-      "desc": "Two scrambled eggs, grilled beef bacon or chicken, mushrooms, sautéed spinach and tomatoes, beans in tomato sauce and grilled sourdough."
+      "desc": "Two scrambled eggs, grilled beef bacon or chicken, mushrooms, sautéed spinach and tomatoes, beans in tomato sauce and grilled sourdough.",
+      "title_ru": "Большой завтрак",
+      "desc_ru": "Скрембл из двух яиц, говяжий бекон на гриле или курица, грибы, шпинат, томаты, фасоль в томатном соусе и тост из хлеба на закваске.",
+      "title_id": "Sarapan lengkap",
+      "desc_id": "Dua telur orak-arik dengan pilihan bacon sapi panggang atau ayam, jamur, tumis bayam dan tomat, kacang saus tomat, serta roti sourdough panggang.",
+      "badge_ru": "Часто заказывают",
+      "badge_id": "Favorit tamu"
     },
     {
       "id": 3,
@@ -51,7 +63,11 @@
       "tags": [
         "veg"
       ],
-      "desc": "Two scrambled eggs with sautéed green beans, sliced avocado, green salad and sourdough. Add salmon, bacon or prawns if you like."
+      "desc": "Two scrambled eggs with sautéed green beans, sliced avocado, green salad and sourdough. Add salmon, bacon or prawns if you like.",
+      "title_ru": "Фирменный скрембл",
+      "desc_ru": "Скрембл из двух яиц со стручковой фасолью, авокадо, зелёным салатом и хлебом на закваске. Можно добавить лосось, бекон или креветки.",
+      "title_id": "Telur orak-arik andalan",
+      "desc_id": "Dua telur orak-arik dengan tumis buncis, irisan alpukat, salad hijau dan roti sourdough. Bisa tambah salmon, bacon atau udang."
     },
     {
       "id": 4,
@@ -62,7 +78,11 @@
       "tags": [
         "veg"
       ],
-      "desc": "Sourdough with smashed avocado, poached eggs and the house hollandaise. Add salmon, bacon or prawns if you like."
+      "desc": "Sourdough with smashed avocado, poached eggs and the house hollandaise. Add salmon, bacon or prawns if you like.",
+      "title_ru": "Тост с авокадо и яйцами бенедикт",
+      "desc_ru": "Хлеб на закваске, размятый авокадо, яйца пашот и наш голландский соус. Можно добавить лосось, бекон или креветки.",
+      "title_id": "Roti panggang alpukat Benedict",
+      "desc_id": "Sourdough dengan alpukat tumbuk, poached egg dan saus hollandaise racikan kami. Bisa tambah salmon, bacon atau udang."
     },
     {
       "id": 5,
@@ -71,7 +91,11 @@
       "cat": "breakfast",
       "img": "assets/menu-05-french-omelette.webp",
       "tags": [],
-      "desc": "Fluffy eggs with salted salmon, Greek yogurt sauce, fresh dill and grilled sourdough."
+      "desc": "Fluffy eggs with salted salmon, Greek yogurt sauce, fresh dill and grilled sourdough.",
+      "title_ru": "Французский омлет",
+      "desc_ru": "Пышный омлет с солёным лососем, соусом из греческого йогурта, укропом и тостом из хлеба на закваске.",
+      "title_id": "Omelet ala Prancis",
+      "desc_id": "Omelet lembut dengan salmon asin, saus yoghurt Yunani, daun dill segar dan sourdough panggang."
     },
     {
       "id": 6,
@@ -79,7 +103,11 @@
       "price": "80k",
       "cat": "pasta",
       "img": "assets/menu-06-creamy-bacon-pasta.webp",
-      "desc": "Home-made fettuccine with beef bacon, garlic, onion, cream and parmesan."
+      "desc": "Home-made fettuccine with beef bacon, garlic, onion, cream and parmesan.",
+      "title_ru": "Сливочная паста с говяжьим беконом",
+      "desc_ru": "Домашние фетучини с говяжьим беконом, чесноком, луком, сливками и пармезаном.",
+      "title_id": "Pasta krim dengan bacon sapi",
+      "desc_id": "Fettuccine buatan sendiri dengan bacon sapi, bawang putih, bawang bombai, krim dan parmesan."
     },
     {
       "id": 7,
@@ -88,7 +116,13 @@
       "cat": "main",
       "img": "assets/menu-07-big-salmon-poke-bowl.webp",
       "badge": "★ Chef's",
-      "desc": "Steamed rice with chicken, prawns or salmon, cucumber, edamame, avocado, pineapple, ginger, red cabbage, coriander and nori."
+      "desc": "Steamed rice with chicken, prawns or salmon, cucumber, edamame, avocado, pineapple, ginger, red cabbage, coriander and nori.",
+      "title_ru": "Большой поке-боул",
+      "desc_ru": "Рис с курицей, креветками или лососем. Добавляем огурец, эдамаме, авокадо, ананас, имбирь, краснокочанную капусту, кинзу и нори.",
+      "title_id": "Poke bowl besar",
+      "desc_id": "Nasi dengan pilihan ayam, udang atau salmon, ditambah mentimun, edamame, alpukat, nanas, jahe, kol ungu, daun ketumbar dan nori.",
+      "badge_ru": "★ Выбор шефа",
+      "badge_id": "★ Pilihan koki"
     },
     {
       "id": 8,
@@ -96,7 +130,11 @@
       "price": "79k",
       "cat": "main",
       "img": "assets/menu-08-caesar-salad.webp",
-      "desc": "Romaine, cherry tomatoes, croutons, parmesan and Caesar sauce."
+      "desc": "Romaine, cherry tomatoes, croutons, parmesan and Caesar sauce.",
+      "title_ru": "Салат «Цезарь»",
+      "desc_ru": "Романо, помидоры черри, сухарики, пармезан и соус «Цезарь».",
+      "title_id": "Salad Caesar",
+      "desc_id": "Selada romaine, tomat ceri, crouton, parmesan dan saus Caesar."
     },
     {
       "id": 9,
@@ -107,7 +145,11 @@
       "tags": [
         "veg"
       ],
-      "desc": "Fresh mango blended with ice and a little sugar."
+      "desc": "Fresh mango blended with ice and a little sugar.",
+      "title_ru": "Манговый смузи",
+      "desc_ru": "Свежее манго, лёд и немного сахара.",
+      "title_id": "Smoothie mangga",
+      "desc_id": "Mangga segar yang diblender dengan es dan sedikit gula."
     },
     {
       "id": 10,
@@ -115,7 +157,11 @@
       "price": "70k",
       "cat": "main",
       "img": "assets/menu-10-norwegian-salmon-soup.webp",
-      "desc": "Creamy fish broth with salmon, carrot, potato and croutons."
+      "desc": "Creamy fish broth with salmon, carrot, potato and croutons.",
+      "title_ru": "Норвежский суп с лососем",
+      "desc_ru": "Сливочный рыбный бульон с лососем, морковью, картофелем и сухариками.",
+      "title_id": "Sup salmon ala Norwegia",
+      "desc_id": "Kuah ikan berkrim dengan salmon, wortel, kentang dan crouton."
     },
     {
       "id": 11,
@@ -123,7 +169,11 @@
       "price": "80k",
       "cat": "main",
       "img": "assets/menu-11-classic-burger.webp",
-      "desc": "Toasted brioche potato bun, beef patty, cheddar, lettuce, tomato and creamy house sauce, with beet chips."
+      "desc": "Toasted brioche potato bun, beef patty, cheddar, lettuce, tomato and creamy house sauce, with beet chips.",
+      "title_ru": "Классический бургер",
+      "desc_ru": "Говяжья котлета на поджаренной картофельной бриоши с чеддером, салатом, томатом и сливочным соусом. Подаём со свекольными чипсами.",
+      "title_id": "Burger klasik",
+      "desc_id": "Patty sapi dalam roti brioche kentang panggang dengan cheddar, selada, tomat dan saus krim khas kami. Disajikan dengan keripik bit."
     },
     {
       "id": 12,
@@ -134,7 +184,11 @@
       "tags": [
         "veg"
       ],
-      "desc": "Crisp puff pastry layers with vanilla cream, topped with Nutella."
+      "desc": "Crisp puff pastry layers with vanilla cream, topped with Nutella.",
+      "title_ru": "«Наполеон» с Nutella",
+      "desc_ru": "Хрустящие слои теста с ванильным кремом и Nutella.",
+      "title_id": "Mille-feuille Nutella (kue Napoleon)",
+      "desc_id": "Lapisan pastri renyah dengan krim vanila dan Nutella di atasnya."
     }
   ],
   "menuCategories": [
@@ -150,77 +204,151 @@
       "tag": "FROM 08:00 TILL 09:00",
       "title": "Free coffee with any order",
       "body": "Every day, the first hour after we open. Order anything and your coffee is on the house — espresso-based, hot or iced.",
-      "style": "default"
+      "style": "default",
+      "tag_ru": "С 08:00 до 09:00",
+      "title_ru": "Кофе в подарок к заказу",
+      "body_ru": "Каждый день в первый час после открытия угощаем кофе при любом заказе. Можно выбрать горячий или холодный напиток на основе эспрессо.",
+      "tag_id": "Pukul 08.00–09.00",
+      "title_id": "Kopi gratis dengan pesanan apa saja",
+      "body_id": "Setiap hari selama satu jam pertama setelah buka, pesan apa saja dan nikmati minuman berbahan dasar espreso, panas atau dingin, gratis."
     },
     {
       "tag": "EVERY DAY · 14:00–18:00",
       "title": "Pizza for 89.000 IDR",
       "body": "Great pizza, great price. One fixed-price pie every afternoon — on Italian flour, baked in-house.",
-      "style": "primary"
+      "style": "primary",
+      "tag_ru": "Ежедневно с 14:00 до 18:00",
+      "title_ru": "Пицца за 89 000 рупий",
+      "body_ru": "Каждый день после обеда предлагаем одну пиццу по фиксированной цене. Тесто замешиваем на итальянской муке и выпекаем у нас в кафе.",
+      "tag_id": "Setiap hari, 14.00–18.00",
+      "title_id": "Pizza seharga Rp89.000",
+      "body_id": "Setiap sore ada satu pilihan pizza dengan harga tetap. Adonannya dibuat dari tepung Italia dan dipanggang di kafe."
     },
     {
       "tag": "EVERY DAY · 21:00–23:00",
       "title": "Bakery desserts −30%",
       "body": "Napoleon, eclair, tarts and the rest of the case — thirty percent off in the last two hours before close.",
-      "style": "default"
+      "style": "default",
+      "tag_ru": "Ежедневно с 21:00 до 23:00",
+      "title_ru": "Скидка 30% на десерты",
+      "body_ru": "За два часа до закрытия «Наполеон», эклеры, тарты и другие десерты с витрины стоят на 30% дешевле.",
+      "tag_id": "Setiap hari, 21.00–23.00",
+      "title_id": "Diskon 30% untuk kue",
+      "body_id": "Selama dua jam terakhir sebelum tutup, semua kue di etalase, termasuk Napoleon, eclair dan tart, mendapat diskon 30%."
     },
     {
       "tag": "MON–THU",
       "title": "Buy 2 cocktails, 3rd free",
       "body": "Order two cocktails Monday through Thursday — the third one is on us. Mix and match.",
-      "style": "dark"
+      "style": "dark",
+      "tag_ru": "С понедельника по четверг",
+      "title_ru": "Третий коктейль в подарок",
+      "body_ru": "Закажите два коктейля и получите третий за наш счёт. Можно выбрать разные.",
+      "tag_id": "Senin–Kamis",
+      "title_id": "Pesan dua koktail, gratis satu",
+      "body_id": "Pesan dua koktail dan kami traktir yang ketiga. Boleh pilih rasa yang berbeda."
     },
     {
       "tag": "SAT & SUN",
       "title": "Buy 2 wines, 3rd glass free",
       "body": "Make weekend brunches longer. Two glasses ordered together, the third one's on the house.",
-      "style": "dark"
+      "style": "dark",
+      "tag_ru": "Суббота и воскресенье",
+      "title_ru": "Третий бокал вина в подарок",
+      "body_ru": "В выходные при заказе двух бокалов вина сразу третий наливаем за наш счёт.",
+      "tag_id": "Sabtu dan Minggu",
+      "title_id": "Pesan dua gelas wine, gratis satu",
+      "body_id": "Saat akhir pekan, pesan dua gelas wine sekaligus dan nikmati gelas ketiga gratis."
     },
     {
       "tag": "BIRTHDAY · LOYALTY MEMBERS",
       "title": "20% off your entire order",
       "body": "Celebrate at Signa — show your loyalty card on your birthday for 20% off the whole bill. Bring whoever you like.",
-      "style": "primary"
+      "style": "primary",
+      "tag_ru": "Участникам программы лояльности",
+      "title_ru": "Скидка 20% в день рождения",
+      "body_ru": "Покажите карту лояльности в день рождения и получите скидку 20% на весь счёт. Приходите с близкими.",
+      "tag_id": "Ulang tahun anggota",
+      "title_id": "Diskon 20% untuk seluruh pesanan",
+      "body_id": "Tunjukkan kartu anggota saat ulang tahun dan dapatkan diskon 20% dari total tagihan. Ajak teman atau keluarga."
     },
     {
       "tag": "EVERY ORDER · LOYALTY MEMBERS",
       "title": "Earn cashback every day",
       "body": "0–2M IDR → 0%. 2–10M IDR → 5%. Over 10M → 10%. Cashback can cover up to 50% of your next order.",
-      "style": "default"
+      "style": "default",
+      "tag_ru": "Участникам программы лояльности",
+      "title_ru": "Кешбэк с заказов",
+      "body_ru": "До 2 млн рупий — 0%, от 2 до 10 млн — 5%, свыше 10 млн — 10%. Кешбэком можно оплатить до половины следующего заказа.",
+      "tag_id": "Setiap pesanan anggota",
+      "title_id": "Dapat cashback setiap hari",
+      "body_id": "Hingga Rp2 juta mendapat 0%, Rp2–10 juta mendapat 5%, dan di atas Rp10 juta mendapat 10%. Cashback bisa dipakai untuk membayar hingga separuh pesanan berikutnya."
     }
   ],
   "faq": [
     {
       "q": "Is it a good spot to work or meet?",
-      "a": "Absolutely. A relaxed room that works for solo laptop sessions, friends and groups alike."
+      "a": "Absolutely. A relaxed room that works for solo laptop sessions, friends and groups alike.",
+      "q_ru": "Удобно ли у вас работать или встречаться с друзьями?",
+      "a_ru": "Да. В зале есть место и для работы за ноутбуком, и для компании друзей.",
+      "q_id": "Apakah tempatnya cocok untuk bekerja atau bertemu teman?",
+      "a_id": "Ya. Suasananya santai, baik untuk bekerja sendiri dengan laptop maupun berkumpul bersama teman."
     },
     {
       "q": "Vegetarian or vegan options?",
-      "a": "Many. Most breakfast, salad, pasta, bakery and pizza items have plant-based versions. Ask the waiter — we'll point them out."
+      "a": "Many. Most breakfast, salad, pasta, bakery and pizza items have plant-based versions. Ask the waiter — we'll point them out.",
+      "q_ru": "Есть ли вегетарианские и веганские блюда?",
+      "a_ru": "Да. У многих завтраков, салатов, паст и пиццы есть варианты на растительной основе. Есть и подходящая выпечка. Официант поможет с выбором.",
+      "q_id": "Ada pilihan vegetarian atau vegan?",
+      "a_id": "Ada. Banyak menu sarapan, salad, pasta, roti dan pizza tersedia dalam versi berbahan nabati. Tanyakan kepada staf kami."
     },
     {
       "q": "WiFi for working?",
-      "a": "Free fast WiFi. Outlets at most tables. It's a popular spot for laptops — especially weekday mornings."
+      "a": "Free fast WiFi. Outlets at most tables. It's a popular spot for laptops — especially weekday mornings.",
+      "q_ru": "Есть ли Wi-Fi и розетки?",
+      "a_ru": "Да, у нас быстрый бесплатный Wi-Fi и розетки у большинства столиков. Особенно часто с ноутбуками приходят в будни утром.",
+      "q_id": "Ada Wi-Fi untuk bekerja?",
+      "a_id": "Ada Wi-Fi cepat gratis dan stopkontak di sebagian besar meja. Banyak tamu bekerja dengan laptop, terutama pada pagi hari kerja."
     },
     {
       "q": "Parking?",
-      "a": "Free parking on-site. Motorbikes and cars."
+      "a": "Free parking on-site. Motorbikes and cars.",
+      "q_ru": "Где припарковаться?",
+      "a_ru": "У кафе есть бесплатная парковка для байков и машин.",
+      "q_id": "Ada tempat parkir?",
+      "a_id": "Ada parkir gratis untuk motor dan mobil di lokasi."
     },
     {
       "q": "Pets?",
-      "a": "Outdoor seating is pet-friendly. Water bowls available."
+      "a": "Outdoor seating is pet-friendly. Water bowls available.",
+      "q_ru": "Можно с питомцем?",
+      "a_ru": "Да, на открытой площадке. Для питомца найдётся миска с водой.",
+      "q_id": "Boleh membawa hewan peliharaan?",
+      "a_id": "Boleh di area duduk luar. Mangkuk air juga tersedia."
     },
     {
       "q": "Book a table?",
-      "a": "Walk-ins always welcome. For groups of 4+ or a specific time slot, WhatsApp the manager. We hold tables for 15 minutes."
+      "a": "Walk-ins always welcome. For groups of 4+ or a specific time slot, WhatsApp the manager. We hold tables for 15 minutes.",
+      "q_ru": "Как забронировать стол?",
+      "a_ru": "Можно прийти без брони. Если вас четверо или больше либо нужен стол к определённому времени, напишите менеджеру в WhatsApp. Держим бронь 15 минут.",
+      "q_id": "Bagaimana cara memesan meja?",
+      "a_id": "Silakan datang langsung. Untuk rombongan empat orang atau lebih, atau jika ingin jam tertentu, hubungi manajer lewat WhatsApp. Kami simpan reservasi Anda selama 15 menit."
     },
     {
       "q": "Delivery?",
-      "a": "GoFood, GrabFood, or directly via signa.dishi.rest. In-house ordering is the fastest."
+      "a": "GoFood, GrabFood, or directly via signa.dishi.rest. In-house ordering is the fastest.",
+      "q_ru": "Как заказать доставку?",
+      "a_ru": "Закажите через GoFood, GrabFood или напрямую на signa.dishi.rest. Напрямую быстрее всего.",
+      "q_id": "Bisa pesan antar?",
+      "a_id": "Bisa lewat GoFood, GrabFood atau langsung di signa.dishi.rest. Pemesanan langsung paling cepat."
     },
     {
       "q": "Pizza all day?",
-      "a": "Pizza opens at 14:00 — the oven needs the morning to come up to temperature. Everything else is all day, 08:00–23:00."
+      "a": "Pizza opens at 14:00 — the oven needs the morning to come up to temperature. Everything else is all day, 08:00–23:00.",
+      "q_ru": "Пиццу подают весь день?",
+      "a_ru": "Пиццу начинаем печь с 14:00, когда прогреется печь. Остальное меню доступно с 08:00 до 23:00.",
+      "q_id": "Apakah pizza tersedia sepanjang hari?",
+      "a_id": "Pizza tersedia mulai pukul 14.00. Kami memanaskan oven sejak pagi. Menu lainnya tersedia sepanjang hari, pukul 08.00–23.00."
     }
   ],
   "signatureDishes": [
@@ -228,37 +356,61 @@
       "n": 1,
       "title": "Ricotta\nPancakes",
       "meta": "Brunch · 80k",
-      "img": "assets/photo-breakfast.webp"
+      "img": "assets/photo-breakfast.webp",
+      "title_ru": "Сырники\nс рикоттой",
+      "meta_ru": "Бранч · 80k",
+      "title_id": "Panekuk\nricotta",
+      "meta_id": "Brunch · 80k"
     },
     {
       "n": 2,
       "title": "Mango\nSmoothie",
       "meta": "Cold · 60k",
-      "img": "assets/photo-smoothie.webp"
+      "img": "assets/photo-smoothie.webp",
+      "title_ru": "Манговый\nсмузи",
+      "meta_ru": "Холодный напиток · 60k",
+      "title_id": "Smoothie\nmangga",
+      "meta_id": "Minuman dingin · 60k"
     },
     {
       "n": 3,
       "title": "Evening\nDinner",
       "meta": "Evening · 120k+",
-      "img": "assets/photo-dinner.webp"
+      "img": "assets/photo-dinner.webp",
+      "title_ru": "Ужин\nв Signa",
+      "meta_ru": "Вечер · от 120k",
+      "title_id": "Makan\nmalam",
+      "meta_id": "Malam · mulai 120k"
     },
     {
       "n": 4,
       "title": "Bali\nCocktail",
       "meta": "Drinks · 95k",
-      "img": "assets/photo-cocktail.webp"
+      "img": "assets/photo-cocktail.webp",
+      "title_ru": "Балийский\nкоктейль",
+      "meta_ru": "Напитки · 95k",
+      "title_id": "Koktail\nBali",
+      "meta_id": "Minuman · 95k"
     },
     {
       "n": 5,
       "title": "Sunset\nPlates",
       "meta": "Main · 110k+",
-      "img": "assets/photo-9831.webp"
+      "img": "assets/photo-9831.webp",
+      "title_ru": "Ужин\nна закате",
+      "meta_ru": "Горячее · от 110k",
+      "title_id": "Hidangan\nsenja",
+      "meta_id": "Hidangan utama · mulai 110k"
     },
     {
       "n": 6,
       "title": "Bakery\nCounter",
       "meta": "All day · from 35k",
-      "img": "assets/photo-8962.webp"
+      "img": "assets/photo-8962.webp",
+      "title_ru": "Витрина\nс выпечкой",
+      "meta_ru": "Весь день · от 35k",
+      "title_id": "Etalase\nkue",
+      "meta_id": "Sepanjang hari · mulai 35k"
     }
   ]
 }

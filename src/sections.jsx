@@ -36,8 +36,57 @@ const STRINGS = {
     hero_btn_menu: "MENU", hero_btn_order: "ORDER NOW",
     hero_btn_find: "FIND US",
     hero_note_tap: "tap any  ↓",
+    hero_c_blurb: "Coffee, pizza, pasta & all-day breakfast in the heart of Nusa Dua. Eat, meet, create — all in one place.",
+    hero_c_order: "ORDER", hero_c_contact: "CONTACT", hero_c_scroll: "Scroll",
+    hero_c_google: " on Google", hero_c_reviews: "reviews",
+    open_now: "OPEN", closed_now: "CLOSED",
+    menu_hero: {
+      ix: "MENU", kicker: "A taste of today's menu", titleA: "EAT,", titleB: "TODAY.",
+      sub: "A few of today's picks below. The full live menu — 180+ items with photos, current prices and availability — lives on our ordering page.",
+    },
+    menu_food: {
+      ix: "MENU", label: "About the food", titleA: "Made fresh,", titleB: "every day.",
+      lead: "A short, honest menu that runs from the first flat white to the last evening plate.",
+      paras: [
+        "Signa is an all-day kitchen in Nusa Dua. Mornings start with coffee, syrniki and big breakfasts; afternoons bring fresh pasta and salads; evenings settle into shared plates and Bali cocktails.",
+        "Most dishes have vegetarian versions and the bakery counter runs all day — with everything thirty percent off in the last two hours before close.",
+        "The cards above show twelve seasonal picks. Prices are in IDR. The full live menu, with photos and current availability, lives on our ordering page.",
+      ],
+    },
+    menu_categories: {},
+    menu_full: "Full menu →", menu_pancakes: "try ricotta pancakes ↗",
+    promo_label: "Daily perks", promo_title_a: "PERKS &", promo_title_b: "RITUALS.",
+    promo_sub: "Small things that make Signa yours. Show up regularly — we notice.",
+    promo_note: "↑ regulars favourite",
+    sig_label: "Signature", sig_title_a: "ONE DISH —", sig_title_b: "ONE SCREEN.",
+    about_story: {
+      ix: "PLACE", label: "Who we are", titleA: "Your spot", titleB: "in Nusa Dua.",
+      lead: "Signa is the all-day cafe on the corner — the one you come back to.",
+      paras: [
+        "We opened in 2024 with a simple idea: one room that works from the first morning coffee to the last evening plate. A place for laptop mornings and slow lunches, for friends catching up and for anyone who just wants good coffee and a reliable table.",
+        "We serve coffee and keep the kitchen open all day — breakfast that doesn't stop at noon, pizza from the afternoon, pasta and shared plates into the evening.",
+        "It's a neighbourhood cafe, not a destination restaurant. Come as you are, stay as long as you like.",
+      ],
+    },
+    about_work: {
+      ix: "PLACE", label: "Good to know", titleA: "Built for", titleB: "staying a while.",
+      paras: [
+        "Free fast WiFi and outlets at most tables make Signa a favourite for remote work — especially on weekday mornings. By evening the same room turns into a relaxed spot for dinner and drinks.",
+        "Free on-site parking for bikes and cars. Outdoor seating is pet-friendly. A calm, unhurried room — no one will rush you out.",
+      ],
+    },
+    exp_label: "The place", exp_title_a: "INSIDE", exp_title_b: "SIGNA.",
+    exp_interior: "Interior", exp_detail: "Detail", exp_brunch: "Brunch", exp_bar: "Bar",
+    exp_tables: "Tables", exp_drinks: "Drinks", exp_smoothies: "Smoothies", exp_evening: "Evening",
+    exp_note: "expat-friendly ☕",
+    visit_hero: {
+      ix: "VISIT", kicker: "Visit & contact", titleA: "FIND US,", titleB: "NUSA DUA.",
+      sub: "Open 08:00–23:00 every day. Map, hours, answers and a direct line to the team.",
+    },
+    faq_label: "Quick answers", faq_title_a: "QUESTIONS,", faq_title_b: "ANSWERED.",
     // location
     loc_label: "Location",
+    loc_map_title: "Signa Cafe on Google Maps",
     loc_title_a: "NUSA DUA,", loc_title_b: "BUKIT.",
     loc_address_lbl: "Address", loc_address_val: "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa",
     loc_hours_lbl: "Hours", loc_hours_val: "08:00 — 23:00",
@@ -92,7 +141,56 @@ const STRINGS = {
     hero_btn_menu: "МЕНЮ", hero_btn_order: "ЗАКАЗАТЬ",
     hero_btn_find: "КАК НАЙТИ",
     hero_note_tap: "нажми  ↓",
+    hero_c_blurb: "Кофе, пицца, паста и завтраки весь день в самом сердце Нуса Дуа. Заходите поесть, встретиться с друзьями или поработать.",
+    hero_c_order: "ЗАКАЗАТЬ", hero_c_contact: "КОНТАКТЫ", hero_c_scroll: "Листайте",
+    hero_c_google: " в Google", hero_c_reviews: "отзывов",
+    open_now: "ОТКРЫТО", closed_now: "ЗАКРЫТО",
+    menu_hero: {
+      ix: "МЕНЮ", kicker: "Что попробовать", titleA: "В МЕНЮ", titleB: "СЕГОДНЯ.",
+      sub: "Ниже несколько блюд из нашего меню. На странице заказа вы найдёте больше 180 позиций с фотографиями и актуальными ценами.",
+    },
+    menu_food: {
+      ix: "МЕНЮ", label: "О кухне", titleA: "Готовим", titleB: "каждый день.",
+      lead: "Утром варим флэт уайт, вечером подаём блюда на компанию.",
+      paras: [
+        "Утром в Signa приходят на кофе, сырники и большие завтраки. Днём готовим пасту и салаты, вечером подаём коктейли.",
+        "У многих блюд есть вегетарианский вариант. Выпечка есть весь день, а за два часа до закрытия на десерты действует скидка 30%.",
+        "Выше двенадцать сезонных блюд. Цены указаны в индонезийских рупиях. Полное меню и наличие блюд смотрите на странице заказа.",
+      ],
+    },
+    menu_categories: { All: "Все", Breakfast: "Завтраки", Pizza: "Пицца", Pasta: "Паста", Main: "Горячее", Drinks: "Напитки", Dessert: "Десерты" },
+    menu_full: "Полное меню →", menu_pancakes: "попробуйте сырники ↗",
+    promo_label: "Акции", promo_title_a: "ПРИЯТНЫЕ", promo_title_b: "БОНУСЫ.",
+    promo_sub: "Загляните утром на кофе или приходите вечером на десерт со скидкой.",
+    promo_note: "↑ любят постоянные гости",
+    sig_label: "Избранное", sig_title_a: "ПРИСМОТРИТЕСЬ", sig_title_b: "ПОБЛИЖЕ.",
+    about_story: {
+      ix: "КАФЕ", label: "О нас", titleA: "Своё место", titleB: "в Нуса Дуа.",
+      lead: "Signa — семейное кафе на углу, куда можно зайти с утра и вернуться к ужину.",
+      paras: [
+        "Мы открылись в 2024 году. Хотели, чтобы за одним столом утром можно было поработать с чашкой кофе, днём неспешно пообедать, а вечером встретиться с друзьями.",
+        "Мы варим кофе и готовим весь день. Завтрак можно заказать и после полудня, а с двух часов печём пиццу. Вечером гости часто берут пасту или несколько блюд на всех.",
+        "Заходите, когда удобно, и оставайтесь, сколько хочется.",
+      ],
+    },
+    about_work: {
+      ix: "КАФЕ", label: "Полезно знать", titleA: "Можно", titleB: "задержаться.",
+      paras: [
+        "У большинства столиков есть розетки, в зале быстрый бесплатный Wi-Fi. В будни сюда часто приходят с ноутбуком, а вечером встречаются за ужином или бокалом вина.",
+        "На территории есть бесплатная парковка для машин и байков. На открытой площадке можно сидеть с питомцами.",
+      ],
+    },
+    exp_label: "Интерьер", exp_title_a: "КАК ВЫГЛЯДИТ", exp_title_b: "SIGNA.",
+    exp_interior: "Зал", exp_detail: "Детали", exp_brunch: "Бранч", exp_bar: "Бар",
+    exp_tables: "Столики", exp_drinks: "Напитки", exp_smoothies: "Смузи", exp_evening: "Вечером",
+    exp_note: "здесь встречаются друзья ☕",
+    visit_hero: {
+      ix: "КОНТАКТЫ", kicker: "Как добраться", titleA: "ЖДЁМ ВАС", titleB: "В НУСА ДУА.",
+      sub: "Открыты ежедневно с 08:00 до 23:00. Здесь карта, маршрут, ответы на частые вопросы и контакты команды.",
+    },
+    faq_label: "Полезно знать", faq_title_a: "ЧАСТЫЕ", faq_title_b: "ВОПРОСЫ.",
     loc_label: "Локация",
+    loc_map_title: "Signa Cafe на Google Картах",
     loc_title_a: "НУСА ДУА,", loc_title_b: "БУКИТ.",
     loc_address_lbl: "Адрес", loc_address_val: "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa",
     loc_hours_lbl: "Часы", loc_hours_val: "08:00 — 23:00",
@@ -146,7 +244,56 @@ const STRINGS = {
     hero_btn_menu: "MENU", hero_btn_order: "PESAN SEKARANG",
     hero_btn_find: "LOKASI",
     hero_note_tap: "ketuk apa saja  ↓",
+    hero_c_blurb: "Kopi, pizza, pasta, dan sarapan sepanjang hari di Nusa Dua. Mampir untuk makan, bertemu teman, atau bekerja.",
+    hero_c_order: "PESAN", hero_c_contact: "KONTAK", hero_c_scroll: "Gulir",
+    hero_c_google: " di Google", hero_c_reviews: "ulasan",
+    open_now: "BUKA", closed_now: "TUTUP",
+    menu_hero: {
+      ix: "MENU", kicker: "Pilihan hari ini", titleA: "MAKAN APA", titleB: "HARI INI?",
+      sub: "Ini beberapa pilihan dari dapur kami. Lihat lebih dari 180 pilihan di halaman pemesanan, lengkap dengan foto, harga terbaru, dan info ketersediaan.",
+    },
+    menu_food: {
+      ix: "MENU", label: "Dari dapur", titleA: "Dimasak segar", titleB: "setiap hari.",
+      lead: "Dari flat white di pagi hari sampai hidangan untuk berbagi saat makan malam.",
+      paras: [
+        "Pagi di Signa biasanya dimulai dengan kopi, syrniki, dan sepiring sarapan lengkap. Siang hari ada pasta segar dan salad. Saat malam, pesan beberapa hidangan untuk berbagi dan segelas koktail.",
+        "Banyak hidangan bisa dipesan dalam versi vegetarian. Aneka kue tersedia sepanjang hari, dengan diskon 30% mulai dua jam sebelum tutup.",
+        "Di atas ada dua belas pilihan musiman. Semua harga dalam rupiah. Buka halaman pemesanan untuk melihat menu lengkap dan hidangan yang tersedia.",
+      ],
+    },
+    menu_categories: { All: "Semua", Breakfast: "Sarapan", Pizza: "Pizza", Pasta: "Pasta", Main: "Hidangan utama", Drinks: "Minuman", Dessert: "Hidangan penutup" },
+    menu_full: "Menu lengkap →", menu_pancakes: "coba panekuk ricotta ↗",
+    promo_label: "Promo harian", promo_title_a: "PROMO", promo_title_b: "SIGNA.",
+    promo_sub: "Mampir untuk minum kopi di pagi hari atau nikmati diskon kue menjelang tutup.",
+    promo_note: "↑ favorit pelanggan tetap",
+    sig_label: "Pilihan Signa", sig_title_a: "LIHAT LEBIH", sig_title_b: "DEKAT.",
+    about_story: {
+      ix: "KAFE", label: "Tentang kami", titleA: "Tempat singgah", titleB: "di Nusa Dua.",
+      lead: "Signa adalah kafe keluarga di sudut jalan. Anda bisa mampir pagi dan kembali untuk makan malam.",
+      paras: [
+        "Kami membuka Signa pada 2024. Kami ingin orang bisa bekerja sambil minum kopi di pagi hari, menikmati makan siang tanpa terburu-buru, atau bertemu teman sepulang kerja di tempat yang sama.",
+        "Kami menyajikan kopi dan memasak sepanjang hari. Sarapan tetap bisa dipesan lewat tengah hari, sedangkan pizza tersedia mulai pukul 14.00. Malamnya ada pasta dan hidangan untuk berbagi.",
+        "Silakan mampir dan duduk selama Anda mau.",
+      ],
+    },
+    about_work: {
+      ix: "KAFE", label: "Fasilitas", titleA: "Nyaman untuk", titleB: "duduk lama.",
+      paras: [
+        "Wi-Fi cepat tersedia gratis dan sebagian besar meja punya stopkontak. Banyak tamu membawa laptop pada pagi hari kerja. Menjelang malam, orang datang untuk makan dan minum bersama.",
+        "Parkir motor dan mobil tersedia gratis di lokasi. Hewan peliharaan boleh ikut di area duduk luar.",
+      ],
+    },
+    exp_label: "Suasana kafe", exp_title_a: "SUASANA DI", exp_title_b: "SIGNA.",
+    exp_interior: "Ruang makan", exp_detail: "Detail", exp_brunch: "Brunch", exp_bar: "Bar",
+    exp_tables: "Meja", exp_drinks: "Minuman", exp_smoothies: "Smoothie", exp_evening: "Malam",
+    exp_note: "tempat bertemu teman ☕",
+    visit_hero: {
+      ix: "KONTAK", kicker: "Lokasi dan kontak", titleA: "TEMUI KAMI", titleB: "DI NUSA DUA.",
+      sub: "Buka setiap hari pukul 08.00–23.00. Cari petunjuk arah, baca pertanyaan umum, atau hubungi tim kami.",
+    },
+    faq_label: "Informasi kunjungan", faq_title_a: "PERTANYAAN", faq_title_b: "UMUM.",
     loc_label: "Lokasi",
+    loc_map_title: "Signa Cafe di Google Maps",
     loc_title_a: "NUSA DUA,", loc_title_b: "BUKIT.",
     loc_address_lbl: "Alamat", loc_address_val: "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa",
     loc_hours_lbl: "Jam", loc_hours_val: "08:00 — 23:00",
@@ -473,6 +620,9 @@ function HeroVariantB({ scrapOn, lang }) {
 function HeroVariantC({ scrapOn, lang }) {
   const ref = window.useReveal();
   const bgRef = React.useRef(null);
+  const t = T(lang);
+  const site = _content().site || {};
+  const reviewCount = new Intl.NumberFormat(lang).format(Number(site.reviewCount) || 1426);
 
   // Flag body so the floating header timer hides (variant C has its own)
   React.useEffect(() => {
@@ -516,36 +666,33 @@ function HeroVariantC({ scrapOn, lang }) {
       <div className="hero-c-content">
         <div className="hero-c-top mono">
           <span className="hero-c-loc">Nusa Dua · Bali</span>
-          <span className="hero-c-hours"><window.OpenStatus compact /></span>
+          <span className="hero-c-hours"><window.OpenStatus compact lang={lang} /></span>
         </div>
 
         <div className="hero-c-mid">
-          <h1 className="hero-c-title">
+          <h1 className="hero-c-title" lang="en">
             <span className="l l1">EAT.</span>
             <span className="l l2">MEET.</span>
             <span className="l l3 r">CREATE.</span>
           </h1>
-          <p className="hero-c-blurb">
-            Coffee, pizza, pasta &amp; all-day breakfast in the heart of Nusa Dua.
-            Eat, meet, create — all in one place.
-          </p>
+          <p className="hero-c-blurb">{t("hero_c_blurb")}</p>
         </div>
 
         <div className="hero-c-bottom">
           <div className="hero-c-ctas">
             <a className="h-btn red" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">
-              <span>MENU</span><span className="arr">→</span>
+              <span>{t("hero_btn_menu")}</span><span className="arr">→</span>
             </a>
             <a className="h-btn paper" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">
-              <span>ORDER</span><span className="arr">→</span>
+              <span>{t("hero_c_order")}</span><span className="arr">→</span>
             </a>
             <a className="h-btn outline-paper" href={window.sitePageUrl("/visit.html", lang)}>
-              <span>CONTACT</span><span className="arr">↗</span>
+              <span>{t("hero_c_contact")}</span><span className="arr">↗</span>
             </a>
           </div>
           <a className="hero-c-scroll" href="#feedback"
             onClick={(e) => { e.preventDefault(); document.querySelector("#feedback")?.scrollIntoView({ behavior: "smooth" }); }}>
-            <span>Scroll</span>
+            <span>{t("hero_c_scroll")}</span>
             <span className="hero-c-scroll-line" aria-hidden="true"></span>
           </a>
         </div>
@@ -554,9 +701,9 @@ function HeroVariantC({ scrapOn, lang }) {
       {/* Reviews strip pinned to bottom of hero (full-bleed black bar) */}
       <a className="hero-c-reviews" href="https://g.page/r/CZpcFedoGOxKEAE/review" target="_blank" rel="noreferrer">
         <span className="rev-stars" aria-hidden="true">★★★★★</span>
-        <b>4.7</b>
-        <span className="rev-on"> on Google</span>
-        <span className="rev-count">1,426+ reviews</span>
+        <b>{site.rating || "4.7"}</b>
+        <span className="rev-on">{t("hero_c_google")}</span>
+        <span className="rev-count">{reviewCount}+ {t("hero_c_reviews")}</span>
         <span className="rev-arr" aria-hidden="true">↗</span>
       </a>
     </section>
@@ -699,6 +846,8 @@ const menuCats = () => (window.CONTENT && window.CONTENT.menuCategories) || ["Al
 function MenuSection({ scrapOn, lang }) {
   const MENU_DATA = menuData();
   const MENU_CATS = menuCats();
+  const t = T(lang);
+  const categoryLabels = new Map(Object.entries(t("menu_categories")));
   const [cat, setCat] = useState("All");
   const ref = window.useReveal();
   const filtered = useMemo(() => {
@@ -719,7 +868,7 @@ function MenuSection({ scrapOn, lang }) {
             aria-selected={cat === c}
             className={`menu-pill ${cat === c ? "active" : ""}`}
             onClick={() => setCat(c)}>
-            {c}</button>
+            {categoryLabels.get(c) || c}</button>
           )}
         </div>
       </div>
@@ -747,10 +896,10 @@ function MenuSection({ scrapOn, lang }) {
 
       <div className="menu-foot">
         {scrapOn ?
-        <span className="h-note hand-only">try ricotta pancakes ↗</span> :
+        <span className="h-note hand-only">{t("menu_pancakes")}</span> :
         <span></span>}
         <a href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">
-          Full menu →
+          {t("menu_full")}
         </a>
       </div>
 
@@ -779,6 +928,7 @@ const signatureData = () => (window.CONTENT && window.CONTENT.signatureDishes) |
 
 function SignatureSection({ scrapOn, lang }) {
   const SIGNATURE_DATA = signatureData();
+  const t = T(lang);
   const railRef = useRef(null);
   const [idx, setIdx] = useState(0);
   const ref = window.useReveal();
@@ -810,11 +960,11 @@ function SignatureSection({ scrapOn, lang }) {
       <div className="sig-head">
         <div className="s-label" style={{ color: "rgba(255,254,249,.55)" }}>
           <span className="dot"></span>
-          Signature
+          {t("sig_label")}
         </div>
         <h2 className="sig-title">
-          ONE DISH —<br />
-          <span className="r">ONE SCREEN.</span>
+          {t("sig_title_a")}<br />
+          <span className="r">{t("sig_title_b")}</span>
         </h2>
       </div>
 
@@ -864,14 +1014,14 @@ function SignatureSection({ scrapOn, lang }) {
 // EXPERIENCE — tile mosaic
 // ============================================================
 const EXPERIENCE_TILES = [
-  { cls: "c1", img: "assets/place/long-table.webp",    lbl: "Interior", alt: "place_interior", position: "50% 64%" },
-  { cls: "c2", img: "assets/place/pumpkin-tart.webp",  lbl: "Detail",   alt: "place_detail",   position: "44% 41%" },
-  { cls: "c3", img: "assets/place/big-breakfast.webp", lbl: "Brunch",   alt: "place_brunch" },
-  { cls: "c4", img: "assets/place/espresso-bar.webp",  lbl: "Bar",      alt: "place_bar",      position: "50% 59%" },
-  { cls: "c5", img: "assets/place/window-tables.webp", lbl: "Tables",   alt: "place_tables",   position: "45% 73%" },
-  { cls: "c6", img: "assets/place/basil-citrus.webp",  lbl: "Drinks",   alt: "place_drinks" },
-  { cls: "c7", img: "assets/place/mango-lassi.webp",   lbl: "Smoothies", alt: "place_smoothies" },
-  { cls: "c8", img: "assets/place/night-entrance.webp", lbl: "Evening", alt: "place_evening", position: "50% 20%" },
+  { cls: "c1", img: "assets/place/long-table.webp",    label: "exp_interior", alt: "place_interior", position: "50% 64%" },
+  { cls: "c2", img: "assets/place/pumpkin-tart.webp",  label: "exp_detail",   alt: "place_detail",   position: "44% 41%" },
+  { cls: "c3", img: "assets/place/big-breakfast.webp", label: "exp_brunch",   alt: "place_brunch" },
+  { cls: "c4", img: "assets/place/espresso-bar.webp",  label: "exp_bar",      alt: "place_bar",      position: "50% 59%" },
+  { cls: "c5", img: "assets/place/window-tables.webp", label: "exp_tables",   alt: "place_tables",   position: "45% 73%" },
+  { cls: "c6", img: "assets/place/basil-citrus.webp",  label: "exp_drinks",   alt: "place_drinks" },
+  { cls: "c7", img: "assets/place/mango-lassi.webp",   label: "exp_smoothies", alt: "place_smoothies" },
+  { cls: "c8", img: "assets/place/night-entrance.webp", label: "exp_evening",  alt: "place_evening",  position: "50% 20%" },
 ];
 
 
@@ -882,10 +1032,10 @@ function ExperienceSection({ scrapOn, lang }) {
     <section id="experience" className="s-section exp-sec reveal" ref={ref} data-screen-label="06 experience">
       <div className="exp-head">
         <div className="s-label">
-          <span className="dot"></span>The place
+          <span className="dot"></span>{translate("exp_label")}
         </div>
         <h2 className="exp-title">
-          INSIDE <span className="r">SIGNA.</span>
+          {translate("exp_title_a")} <span className="r">{translate("exp_title_b")}</span>
         </h2>
       </div>
 
@@ -899,7 +1049,7 @@ function ExperienceSection({ scrapOn, lang }) {
           style={{ backgroundImage: `url('${t.img}')`, backgroundPosition: t.position }}>
 
             {(t.red || t.ink) && <div className="exp-star" aria-hidden="true"></div>}
-            <div className="lbl">{window.loc(t, "lbl", lang)}</div>
+            <div className="lbl">{translate(t.label)}</div>
           </div>
         )}
       </div>
@@ -910,7 +1060,7 @@ function ExperienceSection({ scrapOn, lang }) {
         { kind: "smiley", top: "120px", right: "12px", rotate: 8, size: 44 }]
         }
         notes={[
-        { text: "expat-friendly ☕", top: "60px", left: "60%", rotate: -2, fontSize: 20 }]
+        { text: translate("exp_note"), top: "60px", left: "60%", rotate: -2, fontSize: 20 }]
         } />
 
       }
@@ -1012,8 +1162,8 @@ function LocationSection({ scrapOn, lang }) {
 
       <div className="loc-map loc-map-google">
         <iframe
-          title="Signa Cafe on Google Maps"
-          src="https://maps.google.com/maps?q=loc:-8.817627,115.190137&hl=en&z=17&t=m&output=embed"
+          title={t("loc_map_title")}
+          src={`https://maps.google.com/maps?q=loc:-8.817627,115.190137&hl=${lang || "en"}&z=17&t=m&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
@@ -1129,7 +1279,7 @@ function FeedbackSection({ scrapOn, lang }) {
 // ============================================================
 // OPEN STATUS — live indicator showing whether the cafe is open
 // ============================================================
-function OpenStatus({ compact = false }) {
+function OpenStatus({ compact = false, lang = "en" }) {
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     // Update every 30 seconds so the dot moves smoothly
@@ -1154,7 +1304,7 @@ function OpenStatus({ compact = false }) {
     <span className={`open-status ${isOpen ? "is-open" : "is-closed"} ${compact ? "is-compact" : ""}`} aria-live="polite">
       <span className="open-state">
         <span className="open-dot" aria-hidden="true"></span>
-        {isOpen ? "OPEN" : "CLOSED"}
+        {T(lang)(isOpen ? "open_now" : "closed_now")}
       </span>
       <span className="open-edge">08:00</span>
       <span className="open-track" aria-hidden="true">
@@ -1195,13 +1345,14 @@ window.ReviewsBadge = ReviewsBadge;
 function PromosSection({ scrapOn, lang }) {
   const ref = window.useReveal();
   const promos = (window.CONTENT && window.CONTENT.promos) || [];
+  const t = T(lang);
   return (
     <section id="promos" className="s-section promos-sec reveal" ref={ref} data-screen-label="05 promos">
       <div className="s-label">
-        <span className="dot"></span>Daily perks
+        <span className="dot"></span>{t("promo_label")}
       </div>
-      <h2 className="promos-title">PERKS &amp; <span className="r">RITUALS.</span></h2>
-      <p className="promos-sub">Small things that make Signa yours. Show up regularly — we notice.</p>
+      <h2 className="promos-title">{t("promo_title_a")} <span className="r">{t("promo_title_b")}</span></h2>
+      <p className="promos-sub">{t("promo_sub")}</p>
 
       <div className="promos-grid">
         {promos.map((p, i) => (
@@ -1216,7 +1367,7 @@ function PromosSection({ scrapOn, lang }) {
       {scrapOn && (
         <window.ScrapLayer
           notes={[
-            { text: "↑ regulars favourite", left: "44%", bottom: "32px", rotate: -3, fontSize: 18, red: true },
+            { text: t("promo_note"), left: "44%", bottom: "32px", rotate: -3, fontSize: 18, red: true },
           ]}
         />
       )}
@@ -1240,14 +1391,15 @@ const faqData = () => (window.CONTENT && window.CONTENT.faq) || FAQ_DEFAULT;
 
 function FAQSection({ scrapOn, lang }) {
   const FAQ_DATA = faqData();
+  const t = T(lang);
   const ref = window.useReveal();
   const [openIdx, setOpenIdx] = React.useState(0);
   return (
     <section id="faq" className="s-section faq-sec reveal" ref={ref} data-screen-label="09 faq">
       <div className="s-label">
-        <span className="dot"></span>Quick answers
+        <span className="dot"></span>{t("faq_label")}
       </div>
-      <h2 className="faq-title">QUESTIONS, <span className="r">ANSWERED.</span></h2>
+      <h2 className="faq-title">{t("faq_title_a")} <span className="r">{t("faq_title_b")}</span></h2>
 
       <div className="faq-list">
         {FAQ_DATA.map((item, i) => (
@@ -1415,14 +1567,14 @@ function PageHero({ ix, kicker, titleA, titleB, sub }) {
   );
 }
 
-function ProseSection({ id, ix, label, titleA, titleB, lead, paras = [], dark = false }) {
+function ProseSection({ id, ix, label, titleA, titleB, lead, paras = [], dark = false, heading: Heading = "h2" }) {
   const ref = window.useReveal();
   return (
     <section id={id} className={`s-section prose-sec reveal ${dark ? "is-dark" : ""}`} ref={ref} data-screen-label={`${ix} ${label}`}>
       <div className="s-label">
         <span className="dot"></span><span className="ix">{ix}</span> {label}
       </div>
-      <h2 className="prose-title">{titleA} <span className="r">{titleB}</span></h2>
+      <Heading className="prose-title">{titleA} <span className="r">{titleB}</span></Heading>
       {lead && <p className="prose-lead">{lead}</p>}
       <div className="prose-body">
         {paras.map((p, i) => <p key={i}>{p}</p>)}
