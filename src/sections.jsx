@@ -12,6 +12,14 @@ const STRINGS = {
     nav_tell: "Contact us", nav_menu: "Menu", nav_sig: "Signature",
     nav_place: "Place", nav_order: "Order", nav_find: "Find us",
     nav_home: "Home", nav_about: "Place", nav_visit: "Visit", nav_stories: "Stories",
+    place_interior: "Flowers line a long wooden table beneath four pendant lights.",
+    place_detail: "A slice of pumpkin tart on a cake server.",
+    place_brunch: "Scrambled eggs with bacon, mushrooms, beans and sourdough toast.",
+    place_bar: "A white cup under the spout of the espresso machine.",
+    place_tables: "Sunlight falls across the tables below a curved mirror.",
+    place_drinks: "Basil leaves and a dried citrus wheel float on ice.",
+    place_smoothies: "A glass of mango lassi topped with fresh mango and mint.",
+    place_evening: "The Signa Cafe sign lights up above the entrance at night.",
     fullmenu_kicker: "These are just a few. The full menu — 180+ items —",
     fullmenu_cta: "OPEN FULL MENU ON DISHI",
     fullmenu_note: "live prices · photos · order online",
@@ -60,6 +68,14 @@ const STRINGS = {
     bottom_tell: "CONTACT ↗",
   },
   ru: {
+    place_interior: "Длинный деревянный стол с цветами под четырьмя подвесными лампами.",
+    place_detail: "Ломтик тыквенного тарта на лопатке.",
+    place_brunch: "Скрембл с беконом, грибами, фасолью и тостами из хлеба на закваске.",
+    place_bar: "Белая чашка под носиком кофемашины.",
+    place_tables: "Солнце освещает столики под зеркалом с закруглёнными краями.",
+    place_drinks: "В стакане со льдом листья базилика и сушёный кружок цитруса.",
+    place_smoothies: "Манговый ласси с кусочками свежего манго и мятой.",
+    place_evening: "Над входом в кафе светится вывеска Signa Cafe.",
     nav_tell: "Контакты", nav_menu: "Меню", nav_sig: "Сигнечные",
     nav_place: "Место", nav_order: "Заказ", nav_find: "Как найти",
     nav_home: "Главная", nav_about: "О нас", nav_visit: "Визит", nav_stories: "Истории",
@@ -106,6 +122,14 @@ const STRINGS = {
     bottom_tell: "СВЯЗЬ ↗",
   },
   id: {
+    place_interior: "Meja kayu panjang dengan vas bunga di bawah empat lampu gantung.",
+    place_detail: "Sepotong tart labu di atas spatula kue.",
+    place_brunch: "Telur orak-arik dengan bacon, jamur, kacang dan roti panggang sourdough.",
+    place_bar: "Cangkir putih di bawah cerat mesin espresso.",
+    place_tables: "Sinar matahari menerangi meja-meja di bawah cermin bertepi lengkung.",
+    place_drinks: "Daun basil dan irisan jeruk kering di atas es dalam gelas.",
+    place_smoothies: "Segelas lassi mangga dengan potongan mangga segar dan daun mint.",
+    place_evening: "Papan nama Signa Cafe menyala di atas pintu masuk pada malam hari.",
     nav_tell: "Kontak", nav_menu: "Menu", nav_sig: "Andalan",
     nav_place: "Tempat", nav_order: "Pesan", nav_find: "Lokasi",
     nav_home: "Beranda", nav_about: "Tentang", nav_visit: "Kunjungi", nav_stories: "Cerita",
@@ -830,18 +854,20 @@ function SignatureSection({ scrapOn, lang }) {
 // EXPERIENCE — tile mosaic
 // ============================================================
 const EXPERIENCE_TILES = [
-{ cls: "c1", img: "assets/photo-interior.webp", lbl: "Interior" },
-{ cls: "c2", img: "assets/photo-9742.webp", lbl: "Detail" },
-{ cls: "c3", img: "assets/photo-breakfast.webp", lbl: "Brunch" },
-{ cls: "c4", img: "assets/photo-9887.webp", lbl: "Bar" },
-{ cls: "c5", img: "assets/photo-dinner.webp", lbl: "Tables" },
-{ cls: "c6", img: "assets/photo-cocktail.webp", lbl: "Drinks" },
-{ cls: "c7", img: "assets/photo-smoothie.webp", lbl: "Smoothies" },
-{ cls: "c8", img: "assets/photo-9831.webp", lbl: "Evening" }];
+  { cls: "c1", img: "assets/place/long-table.webp",    lbl: "Interior", alt: "place_interior", position: "50% 64%" },
+  { cls: "c2", img: "assets/place/pumpkin-tart.webp",  lbl: "Detail",   alt: "place_detail",   position: "44% 41%" },
+  { cls: "c3", img: "assets/place/big-breakfast.webp", lbl: "Brunch",   alt: "place_brunch" },
+  { cls: "c4", img: "assets/place/espresso-bar.webp",  lbl: "Bar",      alt: "place_bar",      position: "50% 59%" },
+  { cls: "c5", img: "assets/place/window-tables.webp", lbl: "Tables",   alt: "place_tables",   position: "45% 73%" },
+  { cls: "c6", img: "assets/place/basil-citrus.webp",  lbl: "Drinks",   alt: "place_drinks" },
+  { cls: "c7", img: "assets/place/mango-lassi.webp",   lbl: "Smoothies", alt: "place_smoothies" },
+  { cls: "c8", img: "assets/place/night-entrance.webp", lbl: "Evening", alt: "place_evening", position: "50% 20%" },
+];
 
 
 function ExperienceSection({ scrapOn, lang }) {
   const ref = window.useReveal();
+  const translate = T(lang);
   return (
     <section id="experience" className="s-section exp-sec reveal" ref={ref} data-screen-label="06 experience">
       <div className="exp-head">
@@ -854,11 +880,13 @@ function ExperienceSection({ scrapOn, lang }) {
       </div>
 
       <div className="exp-grid">
-        {EXPERIENCE_TILES.map((t, i) =>
+        {EXPERIENCE_TILES.map((t) =>
         <div
-          key={i}
+          key={t.cls}
+          role="img"
+          aria-label={translate(t.alt)}
           className={`exp-cell ${t.cls} ${t.red ? "red" : ""} ${t.ink ? "ink" : ""}`}
-          style={t.img ? { backgroundImage: `url('${t.img}')` } : null}>
+          style={{ backgroundImage: `url('${t.img}')`, backgroundPosition: t.position }}>
 
             {(t.red || t.ink) && <div className="exp-star" aria-hidden="true"></div>}
             <div className="lbl">{window.loc(t, "lbl", lang)}</div>
