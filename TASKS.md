@@ -5,7 +5,7 @@
 
 ## 🟡 В работе
 
-- [~] **04.12.2026 - Правила письма в переводе админки.** Правило владельца «Тексты.md»: «Translate via GPT» (`src/admin.jsx`, `gpt-4o-mini`) получает стайлгайд, признаки ИИ и глоссарий целевого языка (RU, ID) из `lib/writing-rules/`. Домашний стиль (голос молодого официанта, «93k», короткое тире) сильнее. Черновой PR, живая проверка не проведена: нужен ключ OpenAI. Для выпуска залить по FTP `admin.php`, `src/admin.jsx`, `lib/writing-rules.php` и `lib/writing-rules/`.
+- [~] **04.12.2026 - Правила письма в переводе админки.** Правило владельца «Тексты.md»: «Translate via GPT» (`src/admin.jsx`, `gpt-4o-mini`) получает стайлгайд, признаки ИИ и глоссарий целевого языка (RU, ID) из `lib/writing-rules/`. Домашний стиль (голос молодого официанта, «93k», короткое тире) сильнее. Черновой [PR #26](https://github.com/irazex/SIGNA-site/pull/26), живая проверка не проведена: нужен ключ OpenAI. Для выпуска залить по FTP `admin.php`, `src/admin.jsx`, `lib/writing-rules.php` и `lib/writing-rules/`.
 
 - [x] **30.11.2026 — H1 на главной SIGNA.** Заголовок доступен в исходном HTML. Chrome подтвердил один видимый H1 с JavaScript и без него. Главная опубликована, IndexNow принял её URL с HTTP 200. [PR #20](https://github.com/irazex/SIGNA-site/pull/20) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-homepage-h1-20261130).
 
