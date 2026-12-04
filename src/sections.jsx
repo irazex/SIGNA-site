@@ -470,7 +470,7 @@ function HeroVariantB({ scrapOn, lang }) {
   );
 }
 
-function HeroVariantC({ scrapOn }) {
+function HeroVariantC({ scrapOn, lang }) {
   const ref = window.useReveal();
   const bgRef = React.useRef(null);
 
