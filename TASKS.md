@@ -5,6 +5,8 @@
 
 ## 🟡 В работе
 
+- [x] **04.12.2026 — Coffee на главной.** Слово «Coffee» стоит на первом экране и в описаниях главной SIGNA. Правка проверена на рабочем сайте. [PR #29](https://github.com/irazex/SIGNA-site/pull/29) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-home-coffee-20261204).
+
 - [x] **04.12.2026 — фотографии в Inside SIGNA.** В галерее на странице Place опубликованы восемь обработанных кадров из декабрьской подборки Pinterest. На настольной и мобильной ширине все фотографии загружаются. [PR #27](https://github.com/irazex/SIGNA-site/pull/27) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-place-pinterest-20261204).
 
 - [x] **30.11.2026 — H1 на главной SIGNA.** Заголовок доступен в исходном HTML. Chrome подтвердил один видимый H1 с JavaScript и без него. Главная опубликована, IndexNow принял её URL с HTTP 200. [PR #20](https://github.com/irazex/SIGNA-site/pull/20) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-homepage-h1-20261130).
