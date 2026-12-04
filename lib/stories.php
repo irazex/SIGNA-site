@@ -50,6 +50,15 @@ function st_load(): array {
     return $data;
 }
 
+function st_feed_url(string $lang): string {
+    return ST_BASE . '/feed.xml' . ($lang === 'en' ? '' : '?lang=' . $lang);
+}
+
+/** BCP 47 language tags for RSS. Open Graph uses an underscore instead. */
+function st_locale(string $lang): string {
+    return ['en' => 'en-US', 'ru' => 'ru-RU', 'id' => 'id-ID'][$lang];
+}
+
 function st_find(array $posts, string $slug): ?array {
     foreach ($posts as $p) if ($p['slug'] === $slug) return $p;
     return null;
@@ -68,6 +77,15 @@ function st_find_alias(array $posts, string $slug): ?array {
     return null;
 }
 
+/** The public content shared with the React pages. */
+function st_content(): array {
+    static $content = null;
+    if ($content !== null) return $content;
+    $path = __DIR__ . '/../content.json';
+    $data = is_readable($path) ? json_decode(file_get_contents($path), true) : null;
+    return $content = is_array($data) ? $data : [];
+}
+
 /** Site-wide facts (phone, hours, address) reused from the React site's content.json. */
 function st_site(): array {
     static $site = null;
@@ -81,12 +99,8 @@ function st_site(): array {
         'instagramUrl' => 'https://www.instagram.com/signa.cafe/',
         'rating' => '4.7', 'reviewCount' => '1426',
     ];
-    $path = __DIR__ . '/../content.json';
-    if (is_readable($path)) {
-        $c = json_decode(file_get_contents($path), true);
-        if (!empty($c['site']) && is_array($c['site'])) return $site = array_merge($defaults, $c['site']);
-    }
-    return $site = $defaults;
+    $facts = st_content()['site'] ?? [];
+    return $site = is_array($facts) ? array_merge($defaults, $facts) : $defaults;
 }
 
 // ---------- language ----------
@@ -284,7 +298,7 @@ function st_head(array $o): void {
 <link rel="canonical" href="<?= e($o['canonical']) ?>" />
 <link rel="icon" href="/assets/star.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/star.png" />
-<link rel="alternate" type="application/rss+xml" title="Signa Cafe - Stories" href="<?= ST_BASE ?>/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="Signa Cafe - Stories" href="<?= e(st_feed_url($lang)) ?>" />
 <link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e($o['canonical']) ?>" />
 <?php foreach ($alts as $l => $u): if ($l === $lang) continue; ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e($u) ?>" />
@@ -298,7 +312,7 @@ function st_head(array $o): void {
 <meta property="og:image" content="<?= e(st_og($o['image'] ?? ST_BASE . '/assets/photo-breakfast.webp')) ?>" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:locale" content="<?= $lang === 'ru' ? 'ru_RU' : 'en_US' ?>" />
+<meta property="og:locale" content="<?= e(str_replace('-', '_', st_locale($lang))) ?>" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="<?= e($o['title']) ?>" />
 <meta name="twitter:description" content="<?= e($o['description']) ?>" />
@@ -384,7 +398,7 @@ function st_footer(string $lang): void {
     <div class="foot-row">
       <span class="lbl"><?= $lang === 'ru' ? 'Часы' : 'Hours' ?></span>
       <span class="val"><?= e($site['hoursOpen']) ?> — <?= e($site['hoursClose']) ?></span></div>
-    <a class="foot-row" href="<?= ST_BASE ?>/feed.xml">
+    <a class="foot-row" href="<?= e(st_feed_url($lang)) ?>">
       <span class="lbl">RSS</span><span class="val">feed.xml ↗</span></a>
   </div>
   <div class="foot-bottom">

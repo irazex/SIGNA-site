@@ -93,7 +93,7 @@ function PageHeader({ page = "home", lang }) {
           ))}
         </nav>
         <window.LangToggle lang={lang || "en"} page={page} />
-        <span className="header-open-status header-slot"><window.OpenStatus compact /></span>
+        <span className="header-open-status header-slot"><window.OpenStatus compact lang={lang} /></span>
         <a className="desk-cta" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">{t("cta_order")}</a>
         <button
           type="button"

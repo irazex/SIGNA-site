@@ -15,9 +15,9 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
   <title>Signa Cafe — <?= e(st_t('section', $lang)) ?></title>
   <link><?= e(st_url(null, $lang)) ?></link>
   <description><?= e(st_t('index_sub', $lang)) ?></description>
-  <language><?= $lang === 'ru' ? 'ru-RU' : 'en-US' ?></language>
+  <language><?= e(st_locale($lang)) ?></language>
   <lastBuildDate><?= $posts ? date(DATE_RSS, strtotime($posts[0]['date'])) : date(DATE_RSS) ?></lastBuildDate>
-  <atom:link href="<?= ST_BASE ?>/feed.xml<?= $lang === 'ru' ? '?lang=ru' : '' ?>" rel="self" type="application/rss+xml" />
+  <atom:link href="<?= e(st_feed_url($lang)) ?>" rel="self" type="application/rss+xml" />
 <?php foreach ($posts as $p): $b = st_body($p, $lang); $u = st_url($p['slug'], $lang); ?>
   <item>
     <title><?= e($b['title'] ?? $p['slug']) ?></title>

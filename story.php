@@ -20,7 +20,25 @@ if (!$post) {
         exit;
     }
     http_response_code(404);
-    header('Location: ' . st_url(null, $lang, false), true, 302);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Content-Language: ' . $lang);
+    $missing = ['en' => 'Story not found', 'ru' => 'Статья не найдена', 'id' => 'Cerita tidak ditemukan'][$lang];
+    ?>
+    <!doctype html>
+    <html lang="<?= e($lang) ?>">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title><?= e($missing) ?> | Signa Cafe</title>
+    </head>
+    <body>
+      <main>
+        <h1><?= e($missing) ?></h1>
+        <a href="<?= e(st_url(null, $lang, false)) ?>"><?= e(st_t('back', $lang)) ?></a>
+      </main>
+    </body>
+    </html>
+    <?php
     exit;
 }
 
