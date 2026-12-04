@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { baliDate, nextStoryDate } from './story-schedule.mjs';
 import { validatedEdition, polishedEdition, repeatedSentenceOpening } from './story-quality.mjs';
 import { requestCeiling, checkBudget } from './story-budget.mjs';
-import { validate, generate, recoverBilledDraft } from './story-gen.mjs';
+import { validate, generate, recoverBilledDraft, briefAllowed, editionCheck } from './story-gen.mjs';
 import { openDraft, draftedDish } from './story-draft.mjs';
-import { userPrompt, editorPrompt } from './story-prompt.mjs';
+import { userPrompt, editorPrompt, briefPrompt, nativePrompt } from './story-prompt.mjs';
+import { factIssues, allowedFrom, numbersIn, pricesOf } from './story-facts.mjs';
 import { definiteCreateRejection } from './story-runtime.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -144,10 +145,11 @@ test('accepted edition survives a failed later stage and is reused without API c
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'signa-draft-test-'));
   const priorFetch=globalThis.fetch;
   try {
-    const post=JSON.parse(fs.readFileSync(path.join(ROOT,'data/stories.json'))).posts.find(p=>!validate(p,['en']).length);
-    assert(post,'needs a validated fixture');
-    const context={dish:{key:'fixture-dish',title:'Test dish',price:'85 000 IDR'},site:{},promos:[],date:'2026-11-12',dir};
-    const saved={en:post.en,sourceFacts:['verified fixture facts'],slug:'fixture',tags:[]};
+    const content=JSON.parse(fs.readFileSync(path.join(ROOT,'content.json')));
+    const post=JSON.parse(fs.readFileSync(path.join(ROOT,'data/stories.json'))).posts.find(p=>p.slug==='omg-cold-drink-nusa-dua');
+    assert(post&&!validate(post,['en']).length,'needs a validated fixture');
+    const context={dish:{key:'fixture-dish',title:post.dish.name,price:post.dish.price},site:content.site,promos:content.promos||[],date:post.date,dir};
+    const saved={en:post.en,sourceFacts:post.sourceFacts,slug:'fixture',tags:[]};
     openDraft(context).save(saved);
     // Simulate a fresh process after a failure in the next language.
     const restored=openDraft(context);let requests=0;
@@ -166,12 +168,12 @@ test('billed recovery stops on read failure and changed factual context before a
   const priorFetch=globalThis.fetch;
   try {
     const context={key:'offline',dish:{title:'Fixture',price:'90 000 IDR'},date:'2026-11-12',draft:{data:{},save(){throw Error('must not save stale context')}},site:JSON.parse(fs.readFileSync(path.join(ROOT,'content.json'))).site,promos:[],usedAngles:[]};
-    const rows=[{responseId:'already-paid',slug:'fixture',postDate:context.date,stage:'write:en'}];
+    const rows=[{responseId:'already-paid',slug:'fixture',postDate:context.date,stage:'brief'}];
     let creates=0;
     globalThis.fetch=async(url,init)=>{if(init?.method==='POST')creates++;return new Response(JSON.stringify({error:{message:'unavailable'}}),{status:500})};
     await assert.rejects(recoverBilledDraft(context,rows),/cannot read billed/);
-    const post=JSON.parse(fs.readFileSync(path.join(ROOT,'data/stories.json'))).posts.find(p=>!validate(p,['en']).length);
-    const oldPrompt=userPrompt({...context,dish:{...context.dish,price:'85 000 IDR'},langs:['en']});
+    const post=JSON.parse(fs.readFileSync(path.join(ROOT,'data/stories.json'))).posts.find(p=>p.sourceFacts?.length);
+    const oldPrompt=briefPrompt({...context,dish:{...context.dish,price:'85 000 IDR'}});
     globalThis.fetch=async(url,init)=>{
       if(init?.method==='POST')creates++;
       const value=String(url).includes('input_items')?{data:[{role:'user',content:[{text:oldPrompt}]}],has_more:false}:{status:'completed',output_text:JSON.stringify(post)};
@@ -223,10 +225,59 @@ test('the editor pass keeps the native edition unless the edit passes the same g
 
 test('editor prompts name the exact section count and carry no unresolved values', () => {
   const post = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))).posts.find((p) => p.ru && p.id);
-  for (const lang of ['ru', 'id']) {
+  for (const lang of ['en', 'ru', 'id']) {
     const prompt = editorPrompt({ body: post[lang], dish: { title: post.dish.name }, lang });
     assert(prompt.includes(String(post[lang].blocks.length)));
     assert(!/undefined|\[object Object\]/.test(prompt));
     assert(!/[—–]/.test(prompt.split(/СТАТЬЯ:|ARTICLE:/)[0]));
   }
+});
+
+test('every edition is checked against the brief: prices, years, links and phone', () => {
+  const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json')));
+  const post = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))).posts.find((p) => p.slug === 'omg-cold-drink-nusa-dua');
+  const dish = { title: post.dish.name, price: post.dish.price };
+  const allowed = briefAllowed({ facts: post.sourceFacts, dish, site: content.site, promos: content.promos || [], date: post.date });
+  for (const lang of ['en', 'ru', 'id']) {
+    assert.deepEqual(editionCheck({ lang, dish, allowed })(post[lang]), [], `${lang} fixture must pass`);
+    const year = structuredClone(post[lang]); year.blocks[0].p.push('1931');
+    assert(factIssues(year, lang, allowed).some((x) => x.includes('1931')));
+    const link = structuredClone(post[lang]); link.blocks[0].p.push('See example.com/menu.');
+    assert(factIssues(link, lang, allowed).some((x) => x.includes('links not in the brief')));
+    const noPrice = structuredClone(post[lang]);
+    const price = pricesOf(dish.price)[0];
+    const strip = (t) => t.replace(/\d{1,3}(?:[ \u00a0.,]\d{3})+|\d+\s*k\b/gi, (m) => (Number(m.replace(/\D/g, '')) === price || Number(m.replace(/\D/g, '')) * 1000 === price ? 'X' : m));
+    noPrice.blocks = noPrice.blocks.map((b) => ({ ...b, p: b.p.map(strip) }));
+    noPrice.faq = noPrice.faq.map((f) => ({ q: strip(f.q), a: strip(f.a) }));
+    noPrice.facts = noPrice.facts.map(([k, v]) => [k, strip(v)]);
+    noPrice.lead = strip(noPrice.lead); noPrice.description = strip(noPrice.description);
+    assert(factIssues(noPrice, lang, allowed, { prices: [price] }).some((x) => x.includes('is not stated')));
+  }
+});
+
+test('number reading: separators, phones, decades and centuries', () => {
+  assert.deepEqual(numbersIn('93 000 IDR, 93,000 and 93.000'), [93000]);
+  assert.deepEqual(numbersIn('rating 4,8 at 10:00-23:00 on 2026-12-10'), []);
+  const allowed = allowedFrom(['Invented in 1894. Call +62 812-3456-7890.']);
+  assert.deepEqual(factIssues({ lead: 'Since the 1890s, in the 19th century (abad ke-19). WhatsApp 0812 3456 7890.' }, 'en', allowed), []);
+  assert(factIssues({ lead: 'Call +62 811 0000 0000.' }, 'en', allowed).some((x) => x.includes('phone')));
+  assert.deepEqual(pricesOf('79k'), [79000]);
+  assert.deepEqual(pricesOf('Rp 179,000 (30 min) · Rp 299,000 (60 min)'), [179000, 299000]);
+});
+
+test('writers never see another language: no edition text reaches a writer prompt', () => {
+  const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content.json')));
+  const post = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))).posts.find((p) => p.slug === 'omg-cold-drink-nusa-dua');
+  const dish = { title: post.dish.name, price: post.dish.price, desc: 'menu text' };
+  const args = { facts: post.sourceFacts, dish, site: content.site, promos: content.promos || [], date: post.date };
+  const prompts = { en: userPrompt(args), ru: nativePrompt({ ...args, lang: 'ru' }), id: nativePrompt({ ...args, lang: 'id' }) };
+  for (const [lang, prompt] of Object.entries(prompts)) {
+    for (const other of ['en', 'ru', 'id']) {
+      assert(!prompt.includes(post[other].lead), `${lang} writer prompt contains the ${other} lead`);
+      assert(!prompt.includes(post[other].blocks[0].p[0]), `${lang} writer prompt contains ${other} prose`);
+    }
+    for (const fact of post.sourceFacts) assert(prompt.includes(fact.replace(/[—–]/g, '-')), `${lang} writer misses a brief fact`);
+    assert(!/undefined|\[object Object\]/.test(prompt));
+  }
+  assert(prompts.ru.includes('Anaphora chains') && prompts.ru.includes('«не X, а Y»'), 'the Russian contract travels with the Russian writer');
 });
