@@ -516,7 +516,7 @@ function HeroVariantC({ scrapOn }) {
             <span className="l l3 r">CREATE.</span>
           </h1>
           <p className="hero-c-blurb">
-            Specialty coffee, pizza, pasta &amp; all-day breakfast in the heart of Nusa Dua.
+            Coffee, pizza, pasta &amp; all-day breakfast in the heart of Nusa Dua.
             Eat, meet, create — all in one place.
           </p>
         </div>

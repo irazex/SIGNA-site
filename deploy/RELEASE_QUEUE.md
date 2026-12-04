@@ -1,5 +1,9 @@
 # Signa Cafe release queue
 
+## signa-home-coffee-20261204
+
+- В очереди. На главной SIGNA слово «Coffee» открывает перечень кухни и напитков. Та же формулировка используется в описаниях главной и в версии без JavaScript.
+
 ## signa-place-pinterest-20261204
 
 - **DONE**, 4 декабря 2026, 23:02 WITA. В галерее Inside SIGNA опубликованы кадры № 12, 06, 14, 31, 24, 47, 21 и 52 из декабрьской подборки Pinterest. [Галерея на сайте](https://signa.cafe/about.html#experience) · [PR #27](https://github.com/irazex/SIGNA-site/pull/27).

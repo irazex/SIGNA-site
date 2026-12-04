@@ -56,7 +56,7 @@ const faqItems = c.faq.map((f) => `<b>${esc(f.q)}</b> ${esc(f.a)}`);
 
 const PAGES = {
   "index.html": `  <p>
-    Family-run since ${s.since}. Specialty coffee, pizza, fresh pasta, all-day breakfast
+    Family-run since ${s.since}. Coffee, pizza, fresh pasta, all-day breakfast
     and an in-house bakery on Jl. Raya Kampial in Benoa, Nusa Dua — the Bukit peninsula,
     minutes from Ungasan, Jimbaran and Tanjung Benoa. Work-friendly tables, free fast WiFi,
     free parking. Eat. Meet. Create.
