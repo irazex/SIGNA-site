@@ -38,7 +38,7 @@ const STRINGS = {
     hero_note_tap: "tap any  ↓",
     hero_c_blurb: "Coffee, pizza, pasta & all-day breakfast in the heart of Nusa Dua. Eat, meet, create — all in one place.",
     hero_c_order: "ORDER", hero_c_contact: "CONTACT", hero_c_scroll: "Scroll",
-    hero_c_google: " on Google", hero_c_reviews: "1,426+ reviews",
+    hero_c_google: " on Google", hero_c_reviews: "reviews",
     open_now: "OPEN", closed_now: "CLOSED",
     menu_hero: {
       ix: "MENU", kicker: "A taste of today's menu", titleA: "EAT,", titleB: "TODAY.",
@@ -143,7 +143,7 @@ const STRINGS = {
     hero_note_tap: "нажми  ↓",
     hero_c_blurb: "Кофе, пицца, паста и завтраки весь день в самом сердце Нуса Дуа. Заходите поесть, встретиться с друзьями или поработать.",
     hero_c_order: "ЗАКАЗАТЬ", hero_c_contact: "КОНТАКТЫ", hero_c_scroll: "Листайте",
-    hero_c_google: " в Google", hero_c_reviews: "1 426+ отзывов",
+    hero_c_google: " в Google", hero_c_reviews: "отзывов",
     open_now: "ОТКРЫТО", closed_now: "ЗАКРЫТО",
     menu_hero: {
       ix: "МЕНЮ", kicker: "Что попробовать", titleA: "В МЕНЮ", titleB: "СЕГОДНЯ.",
@@ -246,7 +246,7 @@ const STRINGS = {
     hero_note_tap: "ketuk apa saja  ↓",
     hero_c_blurb: "Kopi, pizza, pasta, dan sarapan sepanjang hari di Nusa Dua. Mampir untuk makan, bertemu teman, atau bekerja.",
     hero_c_order: "PESAN", hero_c_contact: "KONTAK", hero_c_scroll: "Gulir",
-    hero_c_google: " di Google", hero_c_reviews: "1.426+ ulasan",
+    hero_c_google: " di Google", hero_c_reviews: "ulasan",
     open_now: "BUKA", closed_now: "TUTUP",
     menu_hero: {
       ix: "MENU", kicker: "Pilihan hari ini", titleA: "MAKAN APA", titleB: "HARI INI?",
@@ -621,6 +621,8 @@ function HeroVariantC({ scrapOn, lang }) {
   const ref = window.useReveal();
   const bgRef = React.useRef(null);
   const t = T(lang);
+  const site = _content().site || {};
+  const reviewCount = new Intl.NumberFormat(lang).format(Number(site.reviewCount) || 1426);
 
   // Flag body so the floating header timer hides (variant C has its own)
   React.useEffect(() => {
@@ -699,9 +701,9 @@ function HeroVariantC({ scrapOn, lang }) {
       {/* Reviews strip pinned to bottom of hero (full-bleed black bar) */}
       <a className="hero-c-reviews" href="https://g.page/r/CZpcFedoGOxKEAE/review" target="_blank" rel="noreferrer">
         <span className="rev-stars" aria-hidden="true">★★★★★</span>
-        <b>4.7</b>
+        <b>{site.rating || "4.7"}</b>
         <span className="rev-on">{t("hero_c_google")}</span>
-        <span className="rev-count">{t("hero_c_reviews")}</span>
+        <span className="rev-count">{reviewCount}+ {t("hero_c_reviews")}</span>
         <span className="rev-arr" aria-hidden="true">↗</span>
       </a>
     </section>

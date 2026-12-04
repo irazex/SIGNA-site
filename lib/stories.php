@@ -81,8 +81,13 @@ function st_find_alias(array $posts, string $slug): ?array {
 function st_content(): array {
     static $content = null;
     if ($content !== null) return $content;
-    $path = __DIR__ . '/../content.json';
-    $data = is_readable($path) ? json_decode(file_get_contents($path), true) : null;
+    $raw = @file_get_contents(__DIR__ . '/../content.json');
+    if ($raw === false) {
+        error_log('SIGNA: could not read content.json');
+        return $content = [];
+    }
+    $data = json_decode($raw, true);
+    if (!is_array($data)) error_log('SIGNA: invalid content.json');
     return $content = is_array($data) ? $data : [];
 }
 
