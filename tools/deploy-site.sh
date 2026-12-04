@@ -41,6 +41,13 @@ up() {
 code() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$1" || echo 000; }
 
 echo "deploying site to signa.cafe"
+for photo in assets/place/*.webp; do
+  up "$photo"
+  if ! curl -fsS --max-time 60 "$SITE/$photo" | cmp -s "$photo" -; then
+    echo "  $photo: live photo differs from the release" >&2
+    exit 1
+  fi
+done
 for f in js/*.js; do up "$f"; done
 
 BACKUP="$(mktemp -d)/htaccess.prod"

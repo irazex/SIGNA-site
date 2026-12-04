@@ -1,5 +1,10 @@
 # Signa Cafe release queue
 
+## signa-place-pinterest-20261204
+
+- В очереди. Восемь плиток галереи Inside SIGNA на странице Place получили кадры № 12, 06, 14, 31, 24, 47, 21 и 52 из декабрьской подборки Pinterest.
+- Фотографии лежат в `assets/place/`. Перед переключением страниц нужно сверить все восемь файлов с публичными копиями. Для отката достаточно вернуть предыдущий `js/core.js` и четыре HTML-страницы.
+
 ## signa-stories-native-languages-20261204
 
 - **DONE**, 4 декабря 2026 WITA. [PR #24](https://github.com/irazex/SIGNA-site/pull/24), проверенная ревизия `ae6ac7c2352c`, слияние в main `77e2c3d33dc3`. Независимое ревью INT, LOGIC, MONEY и SEC: ИТОГ PASS, находок нет.
