@@ -5,6 +5,8 @@
 
 ## 🟡 В работе
 
+- [x] **04.12.2026 — фотографии в Inside SIGNA.** В галерее на странице Place опубликованы восемь обработанных кадров из декабрьской подборки Pinterest. На настольной и мобильной ширине все фотографии загружаются. [PR #27](https://github.com/irazex/SIGNA-site/pull/27) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-place-pinterest-20261204).
+
 - [x] **30.11.2026 — H1 на главной SIGNA.** Заголовок доступен в исходном HTML. Chrome подтвердил один видимый H1 с JavaScript и без него. Главная опубликована, IndexNow принял её URL с HTTP 200. [PR #20](https://github.com/irazex/SIGNA-site/pull/20) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-homepage-h1-20261130).
 
 - [x] **26.11.2026 - Stories человеческим языком.** Владелец попросил переписать посты и исправить промт, как у Ijen Spa. [PR #6](https://github.com/irazex/SIGNA-site/pull/6), слияние `0c2b4f39`, выпущено 26.11 около 03:50 WITA через `tools/deploy-stories.sh`.
