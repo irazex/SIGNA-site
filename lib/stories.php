@@ -186,7 +186,7 @@ function st_date(string $iso, string $lang): string {
 function st_t(string $key, string $lang): string {
     static $S = [
         'en' => [
-            'nav_home' => 'Home', 'nav_menu' => 'Menu', 'nav_about' => 'Place',
+            'nav_home' => 'Home', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Place',
             'nav_visit' => 'Visit', 'nav_stories' => 'Stories',
             'cta_order' => 'Order →',
             'section' => 'Stories', 'kicker' => 'One dish, one story, every week',
@@ -204,7 +204,7 @@ function st_t(string $key, string $lang): string {
             'lang_label' => 'English', 'on_menu' => 'on the menu', 'other_lang' => 'Read in another language',
         ],
         'ru' => [
-            'nav_home' => 'Главная', 'nav_menu' => 'Меню', 'nav_about' => 'О нас',
+            'nav_home' => 'Главная', 'nav_menu' => 'Меню', 'nav_pizza' => 'Пицца', 'nav_about' => 'О нас',
             'nav_visit' => 'Визит', 'nav_stories' => 'Истории',
             'cta_order' => 'Заказать →',
             'section' => 'Истории', 'kicker' => 'Одно блюдо, одна история, каждую неделю',
@@ -222,7 +222,7 @@ function st_t(string $key, string $lang): string {
             'lang_label' => 'Русский', 'on_menu' => 'в меню', 'other_lang' => 'Читать на другом языке',
         ],
         'id' => [
-            'nav_home' => 'Beranda', 'nav_menu' => 'Menu', 'nav_about' => 'Tentang',
+            'nav_home' => 'Beranda', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Tentang',
             'nav_visit' => 'Kunjungi', 'nav_stories' => 'Cerita',
             'cta_order' => 'Pesan →',
             'section' => 'Cerita', 'kicker' => 'Satu hidangan, satu cerita, setiap minggu',
@@ -332,13 +332,28 @@ function st_head(array $o): void {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/styles.css?v=20260905b" />
+<link rel="stylesheet" href="/src/styles.css?v=20261210a" />
 </head>
 <?php
 }
 
+/** Header links, in the same order as PAGE_NAV in src/site.jsx. $current gets the underline. */
+function st_nav_links(string $lang, string $current): void {
+    $links = [
+        'home' => [st_page_url('/', $lang), 'nav_home'],
+        'menu' => [st_page_url('/menu.html', $lang), 'nav_menu'],
+        'pizza' => [st_page_url('/pizza', $lang), 'nav_pizza'],
+        'stories' => [st_url(null, $lang, false), 'nav_stories'],
+        'about' => [st_page_url('/about.html', $lang), 'nav_about'],
+        'visit' => [st_page_url('/visit.html', $lang), 'nav_visit'],
+    ];
+    foreach ($links as $id => [$href, $key]) {
+        echo '      <a href="' . e($href) . '"' . ($id === $current ? ' class="is-current"' : '') . '>' . e(st_t($key, $lang)) . "</a>\n";
+    }
+}
+
 /** Same markup and classes as the React PageHeader — but plain HTML, no JS needed. */
-function st_header(string $lang, array $alts = []): void {
+function st_header(string $lang, array $alts = [], string $current = 'stories'): void {
     $site = st_site();
     ?>
 <header class="signa-header">
@@ -351,11 +366,7 @@ function st_header(string $lang, array $alts = []): void {
       <span class="name">Signa<span style="color:var(--red)">.</span></span>
     </a>
     <nav>
-      <a href="<?= e(st_page_url('/', $lang)) ?>"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/menu.html', $lang)) ?>"><?= e(st_t('nav_menu', $lang)) ?></a>
-      <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/about.html', $lang)) ?>"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('nav_visit', $lang)) ?></a>
+<?php st_nav_links($lang, $current); ?>
     </nav>
     <?php if ($alts): ?>
     <div class="lang-toggle">
@@ -372,11 +383,7 @@ function st_header(string $lang, array $alts = []): void {
 
   <div class="mobile-nav" id="mobile-nav" hidden>
     <nav>
-      <a href="<?= e(st_page_url('/', $lang)) ?>"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/menu.html', $lang)) ?>"><?= e(st_t('nav_menu', $lang)) ?></a>
-      <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/about.html', $lang)) ?>"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('nav_visit', $lang)) ?></a>
+<?php st_nav_links($lang, $current); ?>
     </nav>
     <a class="mobile-nav-cta" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer"><?= e(st_t('cta_order', $lang)) ?></a>
   </div>

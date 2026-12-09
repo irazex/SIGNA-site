@@ -3,8 +3,8 @@
   "private": true,
   "description": "Build tooling for signa.cafe. The site itself has no runtime dependencies.",
   "scripts": {
-    "build": "node tools/build-js.mjs",
-    "build:check": "node tools/build-js.mjs --check"
+    "build": "node tools/build-js.mjs && node tools/build-pizza.mjs",
+    "build:check": "node tools/build-js.mjs --check && node tools/build-pizza.mjs --check"
   },
   "devDependencies": {
     "@babel/standalone": "7.29.0",

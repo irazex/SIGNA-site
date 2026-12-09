@@ -83,7 +83,7 @@ $faq = $content['faq'] ?? [];
 $phone = preg_replace('/\D/', '', $site['phone']);
 $map = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode('Signa Cafe, ' . $site['addressFull']);
 $restaurantId = ST_BASE . '/#restaurant';
-$nav = ['/' => 'nav_home', '/menu.html' => 'nav_menu', '/about.html' => 'nav_about', '/visit.html' => 'nav_visit'];
+$nav = ['/' => 'nav_home', '/menu.html' => 'nav_menu', '/pizza' => 'nav_pizza', '/about.html' => 'nav_about', '/visit.html' => 'nav_visit'];
 
 $schema = [
     '@context' => 'https://schema.org',

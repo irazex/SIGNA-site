@@ -45,6 +45,7 @@ window.hydrateContent = hydrateContent;
 const PAGE_NAV = [
   { id: "home",    href: "/",          key: "nav_home" },
   { id: "menu",    href: "/menu.html", key: "nav_menu" },
+  { id: "pizza",   href: "/pizza",     key: "nav_pizza" },
   { id: "stories", href: "/stories",   key: "nav_stories" },
   { id: "about",   href: "/about.html", key: "nav_about" },
   { id: "visit",   href: "/visit.html", key: "nav_visit" },
@@ -235,6 +236,7 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
       if (/^\/?about\.html?(\?|#|$)/.test(href)) return "page_about";
       if (/^\/?visit\.html?(\?|#|$)/.test(href)) return "page_visit";
       if (/^\/stories(\/|\?|#|$)/.test(href))   return "page_stories";
+      if (/^\/pizza(\?|#|$)/.test(href))         return "page_pizza";
       if (href.includes("signa.dishi.rest")) return "menu_dishi";
       if (href.includes("gofood.link")) return "gofood";
       if (href.includes("food.grab.com")) return "grabfood";

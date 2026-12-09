@@ -85,6 +85,7 @@ AddType model/mtl .mtl
   RewriteRule ^(?!\.well-known/acme-challenge/) https://signa.cafe%{REQUEST_URI} [R=301,L,NE]
 
   RewriteRule ^(index\.html|menu\.html|about\.html|visit\.html)?$ main-page.php [L]
+  RewriteRule ^pizza/?$     pizza.php [L,QSA]
   RewriteRule ^admin/?$     admin.php [L,QSA]
   RewriteRule ^admin\.html$ admin.php [L,QSA]
 

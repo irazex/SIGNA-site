@@ -32,6 +32,13 @@ foreach (ST_MAIN_PAGES as $path => $template) {
     foreach (ST_LANGS as $lang) sitemap_entry($alts[$lang], $alts, $updated);
 }
 
+// /pizza is its own PHP page (pizza.php), built from src/pizza/ into lib/pizza/.
+$alts = [];
+foreach (ST_LANGS as $lang) $alts[$lang] = st_page_url('/pizza', $lang, true);
+$alts['x-default'] = $alts['en'];
+$updated = gmdate(DATE_W3C, max(filemtime(__DIR__ . '/pizza.php'), filemtime(__DIR__ . '/lib/pizza/meta.json')));
+foreach (ST_LANGS as $lang) sitemap_entry($alts[$lang], $alts, $updated);
+
 $indexAlts = [];
 foreach (ST_LANGS as $lang) $indexAlts[$lang] = st_url(null, $lang);
 $indexAlts['x-default'] = $indexAlts['en'];
