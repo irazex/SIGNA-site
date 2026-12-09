@@ -228,7 +228,7 @@ export function pageMarkup(img, S, links) {
     const text = center ? 'flex: 0 0 auto; max-width: calc(880px * var(--k, 1)); text-align: center' : 'flex: 1 1 calc(340px * var(--k, 1)); max-width: calc(620px * var(--k, 1))';
     const still = center ? 'flex: 0 0 auto; width: 100%' : 'flex: 1 1 calc(340px * var(--k, 1))';
     return `
-<section data-pz-chapter style="position: relative; box-sizing: border-box; min-height: calc(var(--vh, 0px) * ${h}); padding: ${pin} ${PADX} 88px; display: flex; ${flow}; gap: 32px; ${bg}; color: ${color}">
+<section data-pz-chapter style="position: relative; box-sizing: border-box; min-height: calc(var(--vh, 0px) * ${h}); padding: ${pin} ${PADX} ${i === 4 ? 'var(--end-pad, 88px)' : '88px'}; display: flex; ${flow}; gap: 32px; ${bg}; color: ${color}">
 <div data-pz-text style="${text}; position: sticky; top: ${pin}; z-index: 3; opacity: var(--o, 1); transform: translateY(calc((1 - var(--o, 1)) * 26px))"><div style="zoom: var(--k, 1)">
 ${body}
 </div></div>
@@ -311,7 +311,7 @@ export const PAGE_JS = `function pzPage(page, apply, getLive) {
   // Reduced motion: the pizza still follows the scroll, but does not bob or keep turning on its own.
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var st = { live: false, narrow: false, c: -1, raf: 0, t0: Date.now(), P: [], B: 480, vw: 0, vh: 0, cx: -1e5, cy: -1e5, R: 0, spin: 0, tl: 0 };
-  var vars = ['--k', '--vh', '--pin', '--pin-c', '--live-vis', '--live-size', '--static-vis', '--static-disp'];
+  var vars = ['--k', '--vh', '--pin', '--pin-c', '--live-vis', '--live-size', '--static-vis', '--static-disp', '--end-pad'];
   var TR = [[0.58, 1.05, 0.1], [1.6, 2.04, 0.05], [2.78, 3.1, 0.03], [3.6, 3.95, 0.06]];
   function layout() {
     var vh = window.innerHeight, vw = page.clientWidth || window.innerWidth;
@@ -360,6 +360,10 @@ export const PAGE_JS = `function pzPage(page, apply, getLive) {
       var disc = Math.max(B * 0.8, Math.min(fw * 0.74, (vh - hh) * 0.66));
       P[4] = { x: r4 + fw / 2, y: hh + (vh - hh) * 0.5, d: disc / 0.8 };
     }
+    // The pizza lets go of the screen when the story ends (the bottom of the last chapter reaches the
+    // bottom of the screen); the last text must let go at the same moment, or the pizza scrolls up into
+    // it while it is still pinned. The padding under the text makes the two moments meet.
+    set('--end-pad', Math.max(88, Math.round(vh - pin - hgt(4))) + 'px');
     st.P = P;
     st.B = B;
     st.c = -1;
