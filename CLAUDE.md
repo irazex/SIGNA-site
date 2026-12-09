@@ -21,6 +21,7 @@
 | Документ | Что внутри | Когда открывать |
 |---|---|---|
 | `docs/agents/stories.md` | Stories: еженедельные SEO-посты - устройство, крон, генератор и промты, три пути публикации, учёт расхода на OpenAI, инварианты | Перед ЛЮБОЙ правкой раздела историй: `stories.php`, `story.php`, генерации и промтов, недельного крона, RSS, sitemap, `llms.php`, IndexNow, анонса в Telegram. Сначала его раздел про инварианты |
+| `docs/agents/pizza.md` | Страница `/pizza`: анимация «из шара теста в Маргариту», слои-фото, сборка `tools/build-pizza.mjs`, факты и инварианты скорости | Перед правкой `pizza.php`, `src/pizza/`, слоёв `assets/pizza/` или пункта «Пицца» в шапке |
 | `docs/agents/history-and-todo.md` | Что вошло в v2 (май 2026) и список несделанных доработок прода | Когда нужно понять историю версии или выбрать доработку прода |
 
 - Новая механика, инвариант или грабля - в документ темы, отдельным разделом с датой сразу под его шапкой. Темы нет в таблице - новый файл в `docs/agents/` с такой же шапкой и строка в таблице.
@@ -69,6 +70,7 @@ signa-cafe-repo/
 ├── data/stories.json       # посты раздела Stories (EN+RU) — см. раздел выше
 ├── lib/stories.php         # рендер-хелперы Stories
 ├── story.php · stories.php · feed.php · sitemap.php · llms.php   # server-side рендер
+├── pizza.php · src/pizza/ · lib/pizza/ · assets/pizza/        # страница /pizza (docs/agents/pizza.md)
 ├── tools/                  # build-js.mjs · deploy-site.sh · new-story.mjs · build-noscript.mjs · dev-router.php
 ├── tablesnew.html          # PWA-обёртка → редирект на dishi.rest/m/signa/table-map (inline manifest)
 ├── tables/tablesnew.html   # Мирор того же PWA (по реальному URL который сохранён на iPad/iPhone)

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Publishes the four React pages (index/menu/about/visit), their compiled
 # bundles in js/, content.json, the PHP renderer, the shared Stories head/footer,
+# the pizza page (pizza.php, lib/pizza/, assets/pizza/), src/styles.css,
 # the discovery files and .htaccess to signa.cafe, then reads everything back.
 # Story posts have their own script: tools/deploy-stories.sh.
 #
@@ -28,6 +29,7 @@ FTP_CRED="$FTP_USER:$(cat "$CRED_FILE")"
 git fetch -q origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "HEAD is not origin/main - push or pull first" >&2; exit 1; }
 node tools/build-js.mjs --check
+node tools/build-pizza.mjs --check
 
 up() {
   local local_path="$1" remote_path="${2:-$1}"
@@ -48,18 +50,25 @@ for photo in assets/place/*.webp; do
   fi
 done
 for f in js/*.js; do up "$f"; done
+# Pizza layers: 37 files, 1.5 MB. Send only what differs from the live copy.
+for f in assets/pizza/*.webp assets/og/pizza.jpg; do
+  curl -fsS --max-time 60 "$SITE/$f" 2>/dev/null | cmp -s "$f" - || up "$f"
+done
 
 BACKUP="$(mktemp -d)/htaccess.prod"
 curl -4 -sS --max-time 60 --retry 3 --retry-all-errors "$FTP_HOST/.htaccess" --user "$FTP_CRED" -o "$BACKUP"
 up content.json
 for p in "${PAGES[@]}"; do up "$p"; done
 up src/site.jsx
+up src/styles.css
+for f in lib/pizza/*; do up "$f"; done
+up pizza.php
 up lib/stories.php
 up main-page.php
 up sitemap.php
 up llms.php
 up .htaccess
-for u in / '/?lang=ru' '/menu.html?lang=id' /stories /admin /sitemap.xml /llms.txt /js/core.js; do
+for u in / '/?lang=ru' '/menu.html?lang=id' /stories /pizza '/pizza?lang=id' /admin /sitemap.xml /llms.txt /js/core.js; do
   c=$(code "$SITE$u")
   case "$c" in
     2*|3*) ;;
@@ -84,6 +93,16 @@ for p in "${PAGES[@]}"; do
     [[ "$localized" == *"rel=\"canonical\" href=\"$SITE$path?lang=$lang\""* ]] || { echo "  $path: $lang canonical missing" >&2; fail=1; }
   done
 done
+for lang in en ru id; do
+  url="$SITE/pizza"; [ "$lang" = en ] || url="$url?lang=$lang"
+  live=$(curl -fsS --max-time 30 "$url")
+  [[ "$live" == *"<html lang=\"$lang\">"* ]] || { echo "  /pizza: $lang HTML missing" >&2; fail=1; }
+  [[ "$live" == *"rel=\"canonical\" href=\"$url\""* ]] || { echo "  /pizza: $lang canonical missing" >&2; fail=1; }
+  v=$(grep -o '/js/pizza.js?v=[0-9a-f]*' lib/pizza/meta.json)
+  [[ "$live" == *"$v"* ]] || { echo "  /pizza: $lang page does not link $v" >&2; fail=1; }
+done
+remote=$(curl -sS --compressed --max-time 60 "$SITE/src/styles.css" | shasum | cut -c1-40)
+[ "$remote" = "$(shasum < src/styles.css | cut -c1-40)" ] || { echo "  src/styles.css: live copy differs" >&2; fail=1; }
 for u in /stories /stories/ru; do
   c=$(code "$SITE$u"); [ "$c" = 200 ] || { echo "  $u answered $c after lib/stories.php" >&2; fail=1; }
 done

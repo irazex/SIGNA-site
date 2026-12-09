@@ -57,7 +57,7 @@ header('Cache-Control: public, max-age=3600');
 
 ## Pages
 
-<?php foreach (['/' => 'nav_home', '/menu.html' => 'nav_menu', '/about.html' => 'nav_about', '/visit.html' => 'nav_visit'] as $path => $label): ?>
+<?php foreach (['/' => 'nav_home', '/menu.html' => 'nav_menu', '/pizza' => 'nav_pizza', '/about.html' => 'nav_about', '/visit.html' => 'nav_visit'] as $path => $label): ?>
 - [<?= st_t($label, 'en') ?>](<?= st_page_url($path, 'en', true) ?>) · [<?= st_t($label, 'ru') ?>](<?= st_page_url($path, 'ru', true) ?>) · [<?= st_t($label, 'id') ?>](<?= st_page_url($path, 'id', true) ?>)
 <?php endforeach; ?>
 - <?= st_url(null, 'en') ?> — Stories: one dish, one story, every week

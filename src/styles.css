@@ -214,6 +214,11 @@ button{ font: inherit; color: inherit; cursor: pointer;}
   }
 }
 .signa-header .desk-cta{ display: none;}
+/* Six header links since the pizza page (10.12.2026): on 900-1099 px the Indonesian
+   labels left 3 px between the logo and the menu, so the gaps shrink until there is room. */
+@media (min-width: 900px) and (max-width: 1099px){
+  .signa-header nav{ gap: 16px;}
+}
 
 /* Language toggle */
 .lang-toggle{

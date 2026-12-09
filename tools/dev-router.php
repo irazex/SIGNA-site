@@ -21,6 +21,7 @@ $map = [
     '#^/feed\.xml$#'                 => ['feed.php',    []],
     '#^/sitemap\.xml$#'              => ['sitemap.php', []],
     '#^/llms\.txt$#'                 => ['llms.php',    []],
+    '#^/pizza/?$#'                   => ['pizza.php',   []],
     '#^/admin/?$#'                   => ['admin.php',   []],
     '#^/admin\.html$#'               => ['admin.php',   []],
 ];

@@ -1,0 +1,27 @@
+{
+  "js": "/js/pizza.js?v=4580afc5d8",
+  "image": "/assets/og/pizza.jpg",
+  "langs": {
+    "en": {
+      "title": "Pizza at Signa Cafe, Nusa Dua | How We Make Our Margherita",
+      "description": "We make our own pizza dough with Italian flour. Scroll to watch a ball of dough become a Margherita. Pizza is served daily from 14:00 to 23:00.",
+      "dish": "Margherita pizza",
+      "dishText": "Tomato sauce, mozzarella, basil and olive oil on house-made dough.",
+      "price": "65000"
+    },
+    "ru": {
+      "title": "Пицца в Signa Cafe, Нуса Дуа | Как мы готовим «Маргариту»",
+      "description": "Тесто делаем сами на итальянской муке. Листайте страницу и смотрите, как шар теста становится «Маргаритой». Пиццу печём каждый день с 14:00 до 23:00.",
+      "dish": "Пицца «Маргарита»",
+      "dishText": "Томатный соус, моцарелла, базилик и оливковое масло на тесте нашего замеса.",
+      "price": "65000"
+    },
+    "id": {
+      "title": "Pizza di Signa Cafe Nusa Dua | Cara Kami Membuat Margherita",
+      "description": "Adonan pizza kami buat sendiri dari tepung Italia. Gulir halaman ini untuk melihat satu bola adonan menjadi Margherita. Pizza tersedia setiap hari pukul 14.00–23.00.",
+      "dish": "Pizza Margherita",
+      "dishText": "Saus tomat, mozzarella, daun basil, dan minyak zaitun di atas adonan buatan sendiri.",
+      "price": "65000"
+    }
+  }
+}
