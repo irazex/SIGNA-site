@@ -421,6 +421,45 @@ function st_footer(string $lang): void {
 <?php
 }
 
+/**
+ * Visitor counter for the PHP pages (Stories, posts, /pizza), the same events the React pages send
+ * from src/site.jsx: a page view, then the share of the page scrolled (25, 50, 75, 100 %) once each,
+ * and clicks on order, menu and contact links. Goes to /track.php, read in the admin's Analytics tab.
+ * Same per-tab session id as the React pages (sessionStorage "signa.sid"), no cookies.
+ */
+function st_track(string $page, string $lang): void {
+    $cfg = json_encode(['page' => $page, 'lang' => $lang], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    ?>
+<script>(function (c) {
+  var sid = '', q = [], tm = 0, hit = {}, raf = 0;
+  try { sid = sessionStorage.getItem('signa.sid') || ''; if (!sid) { sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); sessionStorage.setItem('signa.sid', sid); } } catch (e) { sid = Math.random().toString(36).slice(2, 12); }
+  function flush(beacon) {
+    if (!q.length) return;
+    var body = JSON.stringify({ events: q }); q = [];
+    try {
+      if (beacon && navigator.sendBeacon) navigator.sendBeacon('/track.php', new Blob([body], { type: 'application/json' }));
+      else fetch('/track.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function add(ev) { ev.sid = sid; ev.page = c.page; q.push(ev); clearTimeout(tm); if (q.length >= 10) flush(); else tm = setTimeout(flush, 2500); }
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  add({ t: 'pv', v: 2, lang: c.lang, ref: document.referrer || '', vw: window.innerWidth, vh: window.innerHeight, tz: tz, path: location.pathname });
+  function depth() {
+    var h = document.documentElement.scrollHeight, f = h > 0 ? (window.pageYOffset + window.innerHeight) / h : 1;
+    [25, 50, 75, 100].forEach(function (p) { if (!hit[p] && f >= (p === 100 ? 0.98 : p / 100)) { hit[p] = 1; add({ t: 'depth', pct: p }); } });
+  }
+  window.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(depth); }, { passive: true });
+  if (document.readyState === 'complete') depth(); else window.addEventListener('load', depth);
+  var LINKS = [[/signa\.dishi\.rest/, 'menu_dishi'], [/^\/menu\.html/, 'page_menu'], [/^\/stories/, 'page_stories'], [/^\/pizza/, 'page_pizza'], [/^\/visit\.html/, 'page_visit'], [/wa\.me/, 'whatsapp_main'], [/instagram\.com/, 'instagram'], [/^mailto:/, 'email']];
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null, h = a ? a.getAttribute('href') : '';
+    for (var i = 0; h && i < LINKS.length; i++) if (LINKS[i][0].test(h)) { add({ t: 'click', target: LINKS[i][1] }); return; }
+  }, true);
+  window.addEventListener('pagehide', function () { flush(true); });
+})(<?= $cfg ?>);</script>
+<?php
+}
+
 /** Closing block on every story: where to eat it, how to order it. Internal links matter for SEO. */
 function st_cta(string $lang): void {
     $site = st_site();

@@ -637,6 +637,49 @@ function StatBar({ label, value, max, suffix = "", fmt = fmtCount }) {
   );
 }
 
+// Names for the page keys the trackers send (src/site.jsx, st_track in lib/stories.php).
+const PAGE_NAMES = { home: "Home", menu: "Menu", about: "Place", visit: "Visit", pizza: "Pizza", stories: "Stories (list)" };
+const pageName = (key) => PAGE_NAMES[key] || (key.startsWith("story/") ? "Story · " + key.slice(6).replace(/-/g, " ") : key);
+
+// One row per page: views, sessions and how far down people read it.
+function PageStatsTable({ rows }) {
+  const th = { padding: "4px 10px 8px 0", whiteSpace: "nowrap" };
+  const td = { padding: "6px 10px 6px 0", whiteSpace: "nowrap" };
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+        <thead>
+          <tr style={{ textAlign: "left", color: "rgba(0,0,0,.5)", fontSize: 12, textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <th style={th}>Page</th>
+            <th style={th}>Views</th>
+            <th style={th}>Sessions</th>
+            <th style={th} title="Share of sessions that scrolled at least this far down the page">25%</th>
+            <th style={th}>50%</th>
+            <th style={th}>75%</th>
+            <th style={th}>100%</th>
+            <th style={th} title="Average of the deepest mark each session reached (0 = first screen only)">Avg depth</th>
+            <th style={th}>Languages</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.page} style={{ borderTop: "1px solid rgba(0,0,0,.08)" }}>
+              <td style={{ ...td, whiteSpace: "normal", fontWeight: 600 }}>{pageName(r.page)}</td>
+              <td style={td}>{fmtCount(r.views)}</td>
+              <td style={td}>{fmtCount(r.sessions)}</td>
+              {[25, 50, 75, 100].map((p) => (
+                <td key={p} style={td}>{r.depth_sessions ? pct(r.reach[p], r.depth_sessions) + "%" : "—"}</td>
+              ))}
+              <td style={{ ...td, fontWeight: 600 }}>{r.avg_depth === null ? "—" : r.avg_depth + "%"}</td>
+              <td style={{ ...td, color: "rgba(0,0,0,.6)" }}>{Object.entries(r.langs).map(([l, n]) => `${l.toUpperCase()} ${n}`).join(" · ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function AnalyticsTab() {
   const [days, setDays] = useState(7);
   const [bots, setBots] = useState(false);
@@ -712,6 +755,18 @@ function AnalyticsTab() {
         <div className="kpi-card">
           <div className="kpi-label">Total events</div>
           <div className="kpi-value">{fmtCount(data.total_events)}</div>
+        </div>
+      </div>
+
+      {/* Per page */}
+      <h3 className="analytics-h3">Pages — views and read depth</h3>
+      <div className="card">
+        {!data.page_stats || data.page_stats.length === 0
+          ? <div style={{ color: "rgba(0,0,0,.5)" }}>No page views yet.</div>
+          : <PageStatsTable rows={data.page_stats}/>
+        }
+        <div style={{ marginTop: 10, fontSize: 12, color: "rgba(0,0,0,.5)" }}>
+          Depth: share of sessions that scrolled at least 25, 50, 75 or 100% of the page. Counted on every page since 10 Dec 2026; earlier views show in Views only.
         </div>
       </div>
 

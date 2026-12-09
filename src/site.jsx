@@ -194,9 +194,9 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
       queue = [];
       try {
         if (useBeacon && navigator.sendBeacon) {
-          navigator.sendBeacon("track.php", new Blob([payload], { type: "application/json" }));
+          navigator.sendBeacon("/track.php", new Blob([payload], { type: "application/json" }));
         } else {
-          fetch("track.php", {
+          fetch("/track.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: payload, keepalive: true,
@@ -216,6 +216,7 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
     enqueue({
       t: "pv",
+      v: 2,   // 2: this page view also reports depth in % (t: "depth"); older ones did not
       page,
       lang,
       ref: document.referrer || "",
@@ -284,10 +285,22 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
         }
       });
     };
+    // Share of the page scrolled, the same marks the PHP pages send (st_track in lib/stories.php),
+    // so the admin can compare depth across every page: 25, 50, 75 and 100 %, once each.
+    const marks = new Set();
+    const onDepth = () => {
+      const h = document.documentElement.scrollHeight;
+      const f = h > 0 ? (window.pageYOffset + window.innerHeight) / h : 1;
+      [25, 50, 75, 100].forEach((p) => {
+        if (!marks.has(p) && f >= (p === 100 ? 0.98 : p / 100)) { marks.add(p); enqueue({ t: "depth", page, pct: p }); }
+      });
+    };
     let scrollRaf;
-    const scrollHandler = () => { cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(onScrollDepth); };
+    const scrollHandler = () => { cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(() => { onScrollDepth(); onDepth(); }); };
     window.addEventListener("scroll", scrollHandler, { passive: true });
     onScrollDepth();
+    // The page grows as React renders and photos load: check the first screen once everything is in.
+    if (document.readyState === "complete") onDepth(); else window.addEventListener("load", onDepth, { once: true });
 
     const onHide = () => flush(true);
     window.addEventListener("pagehide", onHide);

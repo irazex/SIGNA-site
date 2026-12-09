@@ -289,6 +289,7 @@ st_head([
 </main>
 
 <?php st_footer($lang); ?>
+<?php st_track('story/' . $post['slug'], $lang); ?>
 </div>
 </body>
 </html>

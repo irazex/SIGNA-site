@@ -113,6 +113,7 @@ st_head([
 </main>
 
 <?php st_footer($lang); ?>
+<?php st_track('stories', $lang); ?>
 </div>
 </body>
 </html>

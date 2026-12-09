@@ -72,6 +72,7 @@ st_head([
 <?php st_header($lang, $alts, 'pizza'); ?>
 <?= $body ?>
 <?php st_footer($lang); ?>
+<?php st_track('pizza', $lang); ?>
 <script src="<?= e($meta['js']) ?>" defer></script>
 </body>
 </html>

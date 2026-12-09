@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Publishes the four React pages (index/menu/about/visit), their compiled
 # bundles in js/, content.json, the PHP renderer, the shared Stories head/footer,
-# the pizza page (pizza.php, lib/pizza/, assets/pizza/), src/styles.css,
-# the discovery files and .htaccess to signa.cafe, then reads everything back.
+# the Stories list and post pages, the pizza page (pizza.php, lib/pizza/,
+# assets/pizza/), src/styles.css, the admin with its analytics endpoint, the
+# discovery files and .htaccess to signa.cafe, then reads everything back.
 # Story posts have their own script: tools/deploy-stories.sh.
 #
 #   tools/deploy-site.sh
@@ -62,11 +63,18 @@ for p in "${PAGES[@]}"; do up "$p"; done
 up src/site.jsx
 up src/styles.css
 for f in lib/pizza/*; do up "$f"; done
-up pizza.php
+# Helpers first: pizza.php, stories.php and story.php call functions defined in lib/stories.php.
 up lib/stories.php
+up pizza.php
+up stories.php
+up story.php
 up main-page.php
 up sitemap.php
 up llms.php
+# Admin: the endpoint before the screen that reads it, admin.php last (it links the JSX by ?v=).
+up analytics.php
+up src/admin.jsx
+up admin.php
 up .htaccess
 for u in / '/?lang=ru' '/menu.html?lang=id' /stories /pizza '/pizza?lang=id' /admin /sitemap.xml /llms.txt /js/core.js; do
   c=$(code "$SITE$u")
@@ -103,8 +111,19 @@ for lang in en ru id; do
 done
 remote=$(curl -sS --compressed --max-time 60 "$SITE/src/styles.css" | shasum | cut -c1-40)
 [ "$remote" = "$(shasum < src/styles.css | cut -c1-40)" ] || { echo "  src/styles.css: live copy differs" >&2; fail=1; }
-for u in /stories /stories/ru; do
+POST=$(node -e 'const s = require("./data/stories.json"); const t = new Date().toISOString().slice(0, 10); const p = s.posts.find((p) => p.date <= t && p.en); console.log(p ? p.slug : "")')
+for u in /stories /stories/ru ${POST:+/stories/$POST}; do
   c=$(code "$SITE$u"); [ "$c" = 200 ] || { echo "  $u answered $c after lib/stories.php" >&2; fail=1; }
+done
+# The visitor counter (st_track) must be on every PHP page, or the admin loses them.
+for u in /pizza /stories ${POST:+/stories/$POST}; do
+  live=$(curl -fsS --max-time 30 "$SITE$u" || true)
+  [[ "$live" == *"'/track.php'"* ]] || { echo "  $u: visitor counter missing" >&2; fail=1; }
+done
+# PHP sources and the admin JSX are not served as text: compare them over FTP.
+for f in lib/stories.php pizza.php stories.php story.php analytics.php src/admin.jsx admin.php; do
+  curl -4 -sS --max-time 60 --retry 3 --retry-all-errors "$FTP_HOST/$f" --user "$FTP_CRED" | cmp -s "$f" - \
+    || { echo "  $f: host copy differs" >&2; fail=1; }
 done
 for f in js/*.js content.json; do
   remote=$(curl -sS --compressed --max-time 60 "$SITE/$f" | shasum | cut -c1-40)

@@ -487,6 +487,6 @@ auth_require_page();
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel" src="admin.php?asset=jsx&amp;v=20260905a"></script>
+<script type="text/babel" src="admin.php?asset=jsx&amp;v=20261210a"></script>
 </body>
 </html>
