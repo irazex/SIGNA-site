@@ -13,6 +13,7 @@
  *   top_clicks: { target: count, ... },
  *   lang_split, devices, top_referrers, top_pages,
  *   scroll_depth: { sectionIdx: sessionCount, ... },
+ *   page_stats: [{ page, views, sessions, langs, depth_sessions, reach: {25,50,75,100}, avg_depth }, ...],
  *   sample: [...recent events for sanity check...]
  * }
  */
@@ -64,6 +65,11 @@ $pages = [];         // path -> count
 $page_views_by_page = []; // logical page name -> count
 $tz_counts = [];     // timezone -> count
 $scroll_max_per_sid_page = []; // "$sid|$page" -> max section idx
+// Per page: views, sessions and how far down people scrolled. Depth comes from "depth" events
+// (25/50/75/100 % of the page, every page since 10.12.2026); only page views marked v >= 2 were
+// sent by a counter that reports depth, so only those sessions count towards the reach shares.
+$pstat = [];                   // page -> ['views', 'sids' => set, 'dsids' => set, 'langs' => [lang -> n]]
+$depth_max = [];               // page -> [sid -> max %]
 
 foreach ($events as $r) {
     $t = $r['t'] ?? '';
@@ -104,9 +110,17 @@ foreach ($events as $r) {
         if (!$page) {
             if ($path === '/' || $path === '' || $path === '/index.html') $page = 'home';
             elseif (preg_match('~/(menu|about|visit)\.html~', $path, $mm)) $page = $mm[1];
+            elseif (preg_match('~^/pizza~', $path)) $page = 'pizza';
+            elseif (preg_match('~^/stories~', $path)) $page = 'stories';
             else $page = 'unknown';
         }
         $page_views_by_page[$page] = ($page_views_by_page[$page] ?? 0) + 1;
+        $ps = &$pstat[$page];
+        $ps['views'] = ($ps['views'] ?? 0) + 1;
+        $ps['sids'][$sid] = true;
+        if (intval($d['v'] ?? 0) >= 2) $ps['dsids'][$sid] = true;
+        $ps['langs'][$lang] = ($ps['langs'][$lang] ?? 0) + 1;
+        unset($ps);
 
         $tz = (string)($d['tz'] ?? '');
         if ($tz) $tz_counts[$tz] = ($tz_counts[$tz] ?? 0) + 1;
@@ -116,6 +130,10 @@ foreach ($events as $r) {
         $page = (string)($d['page'] ?? 'unknown');
         if (!isset($clicks_by_page[$page])) $clicks_by_page[$page] = [];
         $clicks_by_page[$page][$target] = ($clicks_by_page[$page][$target] ?? 0) + 1;
+    } elseif ($t === 'depth') {
+        $page = (string)($d['page'] ?? 'unknown');
+        $p = intval($d['pct'] ?? 0);
+        if (in_array($p, [25, 50, 75, 100], true) && $p > ($depth_max[$page][$sid] ?? 0)) $depth_max[$page][$sid] = $p;
     } elseif ($t === 'scroll') {
         $section = (string)($d['section'] ?? '');
         $page = (string)($d['page'] ?? 'unknown');
@@ -159,6 +177,30 @@ for ($i = 0; $i <= $max_section_idx; $i++) {
     $scroll_funnel[$i] = $count;
 }
 
+$page_stats = [];
+foreach ($pstat as $page => $ps) {
+    $dsids = array_keys($ps['dsids'] ?? []);
+    $n = count($dsids);
+    $reach = [25 => 0, 50 => 0, 75 => 0, 100 => 0];
+    $sum = 0;
+    foreach ($dsids as $sid) {
+        $m = $depth_max[$page][$sid] ?? 0;   // never reached 25 %: saw the first screen only
+        $sum += $m;
+        foreach ($reach as $p => $_) if ($m >= $p) $reach[$p]++;
+    }
+    arsort($ps['langs']);
+    $page_stats[] = [
+        'page'           => (string)$page,
+        'views'          => $ps['views'],
+        'sessions'       => count($ps['sids']),
+        'langs'          => $ps['langs'],
+        'depth_sessions' => $n,
+        'reach'          => $reach,
+        'avg_depth'      => $n ? round($sum / $n) : null,
+    ];
+}
+usort($page_stats, fn($a, $b) => $b['views'] <=> $a['views']);
+
 // Sort
 ksort($by_day);
 arsort($clicks);
@@ -192,5 +234,6 @@ echo json_encode([
     'top_timezones'    => array_slice($tz_counts, 0, 10, true),
     'scroll_funnel'    => $scroll_funnel,
     'scroll_funnel_by_page' => $scroll_funnel_by_page,
+    'page_stats'       => $page_stats,
     'sample'           => $sample,
 ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
