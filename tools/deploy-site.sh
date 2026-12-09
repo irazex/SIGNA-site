@@ -117,7 +117,8 @@ for u in /stories /stories/ru ${POST:+/stories/$POST}; do
 done
 # The visitor counter (st_track) must be on every PHP page, or the admin loses them.
 for u in /pizza /stories ${POST:+/stories/$POST}; do
-  curl -fsS --max-time 30 "$SITE$u" | grep -q "'/track.php'" || { echo "  $u: visitor counter missing" >&2; fail=1; }
+  live=$(curl -fsS --max-time 30 "$SITE$u" || true)
+  [[ "$live" == *"'/track.php'"* ]] || { echo "  $u: visitor counter missing" >&2; fail=1; }
 done
 # PHP sources and the admin JSX are not served as text: compare them over FTP.
 for f in lib/stories.php pizza.php stories.php story.php analytics.php src/admin.jsx admin.php; do
