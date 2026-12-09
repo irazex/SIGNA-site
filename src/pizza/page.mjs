@@ -51,7 +51,7 @@ const DECO = [
 // Last chapter: the baked pizza is cut into six slices and one slides out a little.
 // Angles are clockwise from 3 o'clock in the frame. The pizza has turned 415° by the time it
 // lands (see --rot), so the slice with its middle at 80° points down-left, towards the buttons.
-const CUT0 = 50, PULLED = 0, CUT_GAP = 0.5, PULL_OUT = 6;
+const CUT0 = 50, PULLED = 0, CUT_GAP = 0.4, PULL_OUT = 6;
 const rad = (deg) => (deg * Math.PI) / 180;
 const pt = (deg, r) => `${(PC.x / 10 + r * Math.cos(rad(deg))).toFixed(2)}% ${(PC.y / 10 + r * Math.sin(rad(deg))).toFixed(2)}%`;
 
@@ -88,7 +88,11 @@ export function pizzaMarkup(img, S) {
   // Dough frames morph into each other: ball, pressed ball, base tilted 60°, tilted 30°, flat base.
   const dough = DOUGH.map((d) => layer(d.name, `opacity: var(--o-${d.name}, ${d.name === 'ball' ? 1 : 0}); transform-origin: 50% ${(d.cy * 100).toFixed(1)}%; transform: translateY(calc(var(--ty-${d.name}, 0) * 1%)) rotate(calc(var(--r-${d.name}, 0) * 1deg)) scale(var(--sx-${d.name}, 1), var(--sy-${d.name}, 1))`)).join('\n');
   const origin = `${PC.x / 10}% ${PC.y / 10}%`;
-  // Under the wedges lies a darkened copy of the pizza, so the cuts read as dark lines of sauce.
+  // Under the wedges lies what a knife opens: sauce in the middle, pale crumb in the rim.
+  // Radii are in % of the frame: sauce edge ~34%, rim 38.5-41.5% (the pizza is not a perfect circle).
+  // The crumb stops at 38.5%, so it never shows past the rim; the outermost bit of a cut is a notch.
+  // The 50% ellipse makes the stops 2 × radius.
+  const seam = `radial-gradient(ellipse 50% 50% at ${origin}, #9c2a15 0 67%, #d29a5e 71% 76.6%, transparent 77.6%)`;
   // Six wedges of the baked photo. Each moves out along its middle by --cut (thin cut lines),
   // the pulled one also by --pull and gets its own shadow.
   const slices = [0, 1, 2, 3, 4, 5].map((i) => {
@@ -125,7 +129,7 @@ ${layer('basil', 'opacity: var(--oil, 0)')}
 </div>
 ${layer('baked', 'opacity: calc(var(--bake, 0) * (1 - var(--sliced, 0)))')}
 <div style="${A}; opacity: var(--sliced, 0)">
-<img ${src('baked', 'src')} alt="" draggable="false" style="${A}; max-width: none; filter: brightness(0.32) saturate(1.3); -webkit-mask-image: ${hole}; mask-image: ${hole}">
+<div style="${A}; background: ${seam}; -webkit-mask-image: ${hole}; mask-image: ${hole}"></div>
 ${slices}
 </div>
 </div>
