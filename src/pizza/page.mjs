@@ -5,6 +5,7 @@
 // Pictures are photo frames drawn by Codex and cut by tools/pizza-prep.py (boxes in photo.mjs).
 import { SPIRAL } from './geom.mjs';
 import { DOUGH, MOZZ, LEAVES, OIL_AT, FLY_LEAF, FLY_MOZZ } from './photo.mjs';
+import { SLICE } from './slice.mjs';
 
 const FD = "'Anton', 'Helvetica Neue Condensed', Impact, sans-serif";
 const FS = "'Onest', -apple-system, 'Helvetica Neue', system-ui, sans-serif";
@@ -48,12 +49,16 @@ const DECO = [
   { src: 'fleaf-3', dx: 430, y: -70, rot: 74, h: 170, par: -300, spin: 180 },
 ];
 
-// Last chapter: the baked pizza is cut into six slices and one slides out a little.
-// Angles are clockwise from 3 o'clock in the frame. The pizza has turned 415° by the time it
-// lands (see --rot), so the slice with its middle at 80° points down-left, towards the buttons.
-const CUT0 = 50, PULLED = 0, CUT_GAP = 0.4, PULL_OUT = 6;
-const rad = (deg) => (deg * Math.PI) / 180;
-const pt = (deg, r) => `${(PC.x / 10 + r * Math.cos(rad(deg))).toFixed(2)}% ${(PC.y / 10 + r * Math.sin(rad(deg))).toFixed(2)}%`;
+// Last chapter: the pizza comes out of the oven cut into six (Codex frame 11-sliced, split by
+// tools/pizza-slice.py) and one slice slides out. The pizza has turned 415° by the time it lands
+// (see --rot); TURN rotates the sliced photo so the pulled slice then points down-left (135°),
+// towards the buttons. Angles are clockwise from 3 o'clock.
+const TURN = Math.round(135 - 55 - SLICE.ang);
+const PULLED_AT = SLICE.ang + TURN;
+// The slice ends up about 4% of the frame out of the pizza: what the frame already shows plus the rest.
+const OUT_EXTRA = Math.max(0, 4 - Math.hypot(SLICE.dx, SLICE.dy));
+const PULL_X = OUT_EXTRA * Math.cos((SLICE.ang * Math.PI) / 180) - SLICE.dx;
+const PULL_Y = OUT_EXTRA * Math.sin((SLICE.ang * Math.PI) / 180) - SLICE.dy;
 
 // The first screen needs only the dough ball. Every other layer waits in data-src / data-href
 // until the page has loaded (js/pizza.js), so 1.5 MB of photos do not hold up the first paint.
@@ -88,31 +93,25 @@ export function pizzaMarkup(img, S) {
   // Dough frames morph into each other: ball, pressed ball, base tilted 60°, tilted 30°, flat base.
   const dough = DOUGH.map((d) => layer(d.name, `opacity: var(--o-${d.name}, ${d.name === 'ball' ? 1 : 0}); transform-origin: 50% ${(d.cy * 100).toFixed(1)}%; transform: translateY(calc(var(--ty-${d.name}, 0) * 1%)) rotate(calc(var(--r-${d.name}, 0) * 1deg)) scale(var(--sx-${d.name}, 1), var(--sy-${d.name}, 1))`)).join('\n');
   const origin = `${PC.x / 10}% ${PC.y / 10}%`;
-  // Under the wedges lies what a knife opens: sauce in the middle, pale crumb in the rim.
-  // Radii are in % of the frame: sauce edge ~34%, rim 38.5-41.5% (the pizza is not a perfect circle).
-  // The crumb stops at 38.5%, so it never shows past the rim; the outermost bit of a cut is a notch.
-  // The 50% ellipse makes the stops 2 × radius.
-  const seam = `radial-gradient(ellipse 50% 50% at ${origin}, #9c2a15 0 67%, #d29a5e 71% 76.6%, transparent 77.6%)`;
-  // Six wedges of the baked photo. Each moves out along its middle by --cut (thin cut lines),
-  // the pulled one also by --pull and gets its own shadow.
-  const slices = [0, 1, 2, 3, 4, 5].map((i) => {
-    const a0 = CUT0 + i * 60, mid = a0 + 30;
-    const poly = `polygon(${origin}, ${pt(a0, 75)}, ${pt(mid, 75)}, ${pt(a0 + 60, 75)})`;
-    const move = i === PULLED ? `(var(--cut, 0) * ${CUT_GAP} + var(--pull, 0) * ${PULL_OUT})` : `var(--cut, 0) * ${CUT_GAP}`;
-    const shift = `transform: translate(calc(${move} * ${Math.cos(rad(mid)).toFixed(3)}%), calc(${move} * ${Math.sin(rad(mid)).toFixed(3)}%))`;
-    const shade = i === PULLED ? '; filter: drop-shadow(6px 12px 10px rgba(0, 0, 0, calc(0.42 * var(--pull, 0))))' : '';
-    return `<div style="${A}; ${shift}${shade}"><img ${src('baked', 'src')} alt="" draggable="false" style="${A}; max-width: none; -webkit-clip-path: ${poly}; clip-path: ${poly}"></div>`;
-  }).join('\n');
   // The table shadow loses the pulled slice's sector (soft edges), the slice brings its own.
+  // conic-gradient counts from 12 o'clock, so the sector starts at PULLED_AT - 30 + 90.
   const gap = `rgba(0, 0, 0, calc(1 - var(--pull, 0)))`;
-  const hole = `conic-gradient(from ${CUT0 + PULLED * 60 + 90}deg at ${origin}, ${gap} 0deg 60deg, #000 74deg 346deg, ${gap} 360deg)`;
+  const hole = `conic-gradient(from ${PULLED_AT + 60}deg at ${origin}, ${gap} 0deg 60deg, #000 74deg 346deg, ${gap} 360deg)`;
+  // The sliced photo is moved and scaled onto the baked one, then turned by TURN. The pulled slice
+  // starts inside the pizza (shifted back by dx, dy) and slides out with --pull.
+  const sliced = `<div style="${A}; opacity: var(--sliced, 0); transform-origin: ${SLICE.cx}% ${SLICE.cy}%; transform: translate(${SLICE.ox}%, ${SLICE.oy}%) rotate(${TURN}deg) scale(${SLICE.s})">
+${layer('sliced', '')}
+<div style="${A}; transform: translate(calc(${SLICE.dx}% + var(--pull, 0) * ${PULL_X.toFixed(2)}%), calc(${SLICE.dy}% + var(--pull, 0) * ${PULL_Y.toFixed(2)}%)); filter: drop-shadow(0 0 12px rgba(0, 0, 0, calc(0.3 * var(--pull, 0))))">
+${layer('slice', '')}
+</div>
+</div>`;
 
   return `<div data-pz-root style="position: relative; width: 100%; aspect-ratio: 1 / 1; user-select: none">
 <div style="position: absolute; inset: -24%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 158, 48, 0.9), rgba(235, 51, 0, 0.5) 52%, rgba(235, 51, 0, 0) 100%); opacity: var(--heat, 0); transform: scale(calc(0.86 + 0.14 * var(--heat, 0))); pointer-events: none"></div>
 <div style="position: absolute; left: 22%; right: 22%; top: 70%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0)); opacity: var(--shb, 1); transform: scale(calc(var(--shs, 0.82) - 0.08 * var(--bob, 0)))"></div>
 ${layer('shadow', `opacity: var(--shd, 0); -webkit-mask-image: ${hole}; mask-image: ${hole}; transform-origin: ${origin}; transform: translate(0.8%, 2.8%) rotate(calc(var(--rot, 0) * 1deg)) scale(calc(var(--grow, 1) * var(--dough-s, 0.72)))`)}
 <div style="${A}; transform-origin: ${origin}; transform: rotate(calc(var(--rot, 0) * 1deg)) scale(calc(var(--grow, 1) * var(--dough-s, 0.72)))">
-<div style="${A}; opacity: calc(1 - var(--sliced, 0))">
+<div style="${A}; opacity: calc(1 - var(--sliced-on, 0))">
 <div style="${A}; transform: translateY(calc((var(--ball-y, -4) - 2.2 * var(--bob, 0)) * 1%))">
 ${dough}
 </div>
@@ -127,11 +126,8 @@ ${basil}
 </svg>
 ${layer('basil', 'opacity: var(--oil, 0)')}
 </div>
-${layer('baked', 'opacity: calc(var(--bake, 0) * (1 - var(--sliced, 0)))')}
-<div style="${A}; opacity: var(--sliced, 0)">
-<div style="${A}; background: ${seam}; -webkit-mask-image: ${hole}; mask-image: ${hole}"></div>
-${slices}
-</div>
+${layer('baked', 'opacity: calc(var(--bake, 0) * (1 - var(--sliced-on, 0)))')}
+${sliced}
 </div>
 <svg viewBox="0 0 1000 1000" aria-hidden="true" style="${A}; overflow: visible; pointer-events: none">
 ${deco}
@@ -206,10 +202,13 @@ export const PZ_APPLY = `function pzApply(root, c, bob, spin) {
   set('--bake', ease(seg(3.1, 3.6)));
   set('--note', 1 - seg(0.1, 0.24));
   set('--price', out(seg(3.86, 3.98)));
-  // Cut into six, then one slice slides out. The whole photo swaps for the six wedges as the cut starts.
-  set('--sliced', c >= 3.9 ? 1 : 0);
-  set('--cut', ease(seg(3.9, 3.95)));
-  set('--pull', ease(seg(3.93, 4)));
+  // The sliced photo shows a different Margherita from the baked one, so it fades in while the pizza
+  // flies out of the oven (3.6-3.95), where the swap is hard to notice. The whole pizza stays under it
+  // until the fade ends (two half-transparent photos would look see-through), then the cuts show paper.
+  var sliced = ease(seg(3.64, 3.78));
+  set('--sliced', sliced);
+  set('--sliced-on', sliced >= 1 ? 1 : 0);
+  set('--pull', ease(seg(3.92, 4)));
   set('--rot', 360 * ease(seg(0.62, 2.04)) + 55 * ease(seg(2.98, 4)) + (spin || 0));
   set('--grow', 1 + 0.04 * seg(3.6, 4));
 }`;
