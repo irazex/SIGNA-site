@@ -19,6 +19,12 @@ if (!defined('SIGNA_STORIES')) define('SIGNA_STORIES', 1);
 
 const ST_BASE   = 'https://signa.cafe';
 const ST_LANGS  = ['en', 'ru', 'id'];
+const ST_MAIN_PAGES = [
+    '/' => 'index.html',
+    '/menu.html' => 'menu.html',
+    '/about.html' => 'about.html',
+    '/visit.html' => 'visit.html',
+];
 const ST_WPM    = 180; // reading speed used for the "N min read" label
 const ST_GTM    = 'GTM-WN7NK7GD'; // Google Tag Manager container (GA4 lives inside it)
 
@@ -44,6 +50,15 @@ function st_load(): array {
     return $data;
 }
 
+function st_feed_url(string $lang): string {
+    return ST_BASE . '/feed.xml' . ($lang === 'en' ? '' : '?lang=' . $lang);
+}
+
+/** BCP 47 language tags for RSS. Open Graph uses an underscore instead. */
+function st_locale(string $lang): string {
+    return ['en' => 'en-US', 'ru' => 'ru-RU', 'id' => 'id-ID'][$lang];
+}
+
 function st_find(array $posts, string $slug): ?array {
     foreach ($posts as $p) if ($p['slug'] === $slug) return $p;
     return null;
@@ -62,6 +77,20 @@ function st_find_alias(array $posts, string $slug): ?array {
     return null;
 }
 
+/** The public content shared with the React pages. */
+function st_content(): array {
+    static $content = null;
+    if ($content !== null) return $content;
+    $raw = @file_get_contents(__DIR__ . '/../content.json');
+    if ($raw === false) {
+        error_log('SIGNA: could not read content.json');
+        return $content = [];
+    }
+    $data = json_decode($raw, true);
+    if (!is_array($data)) error_log('SIGNA: invalid content.json');
+    return $content = is_array($data) ? $data : [];
+}
+
 /** Site-wide facts (phone, hours, address) reused from the React site's content.json. */
 function st_site(): array {
     static $site = null;
@@ -70,16 +99,13 @@ function st_site(): array {
         'phone' => '+62 896 540 27190', 'email' => 'mail@signa.cafe',
         'addressFull' => 'Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361',
         'hoursOpen' => '08:00', 'hoursClose' => '23:00',
+        'lastOrder' => '22:30', 'pizzaFrom' => '14:00',
         'orderUrl' => 'https://signa.dishi.rest/',
         'instagramUrl' => 'https://www.instagram.com/signa.cafe/',
         'rating' => '4.7', 'reviewCount' => '1426',
     ];
-    $path = __DIR__ . '/../content.json';
-    if (is_readable($path)) {
-        $c = json_decode(file_get_contents($path), true);
-        if (!empty($c['site']) && is_array($c['site'])) return $site = array_merge($defaults, $c['site']);
-    }
-    return $site = $defaults;
+    $facts = st_content()['site'] ?? [];
+    return $site = is_array($facts) ? array_merge($defaults, $facts) : $defaults;
 }
 
 // ---------- language ----------
@@ -104,6 +130,10 @@ function st_has(array $post, string $lang): bool {
 function st_url(?string $slug = null, string $lang = 'en', bool $absolute = true): string {
     $p = '/stories' . ($lang !== 'en' && in_array($lang, ST_LANGS, true) ? '/' . $lang : '') . ($slug ? '/' . $slug : '');
     return $absolute ? ST_BASE . $p : $p;
+}
+
+function st_page_url(string $path, string $lang, bool $absolute = false): string {
+    return ($absolute ? ST_BASE : '') . $path . ($lang === 'en' ? '' : '?lang=' . $lang);
 }
 
 // ---------- text ----------
@@ -156,7 +186,7 @@ function st_date(string $iso, string $lang): string {
 function st_t(string $key, string $lang): string {
     static $S = [
         'en' => [
-            'nav_home' => 'Home', 'nav_menu' => 'Menu', 'nav_about' => 'Place',
+            'nav_home' => 'Home', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Place',
             'nav_visit' => 'Visit', 'nav_stories' => 'Stories',
             'cta_order' => 'Order →',
             'section' => 'Stories', 'kicker' => 'One dish, one story, every week',
@@ -174,7 +204,7 @@ function st_t(string $key, string $lang): string {
             'lang_label' => 'English', 'on_menu' => 'on the menu', 'other_lang' => 'Read in another language',
         ],
         'ru' => [
-            'nav_home' => 'Главная', 'nav_menu' => 'Меню', 'nav_about' => 'О нас',
+            'nav_home' => 'Главная', 'nav_menu' => 'Меню', 'nav_pizza' => 'Пицца', 'nav_about' => 'О нас',
             'nav_visit' => 'Визит', 'nav_stories' => 'Истории',
             'cta_order' => 'Заказать →',
             'section' => 'Истории', 'kicker' => 'Одно блюдо, одна история, каждую неделю',
@@ -192,7 +222,7 @@ function st_t(string $key, string $lang): string {
             'lang_label' => 'Русский', 'on_menu' => 'в меню', 'other_lang' => 'Читать на другом языке',
         ],
         'id' => [
-            'nav_home' => 'Beranda', 'nav_menu' => 'Menu', 'nav_about' => 'Tentang',
+            'nav_home' => 'Beranda', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Tentang',
             'nav_visit' => 'Kunjungi', 'nav_stories' => 'Cerita',
             'cta_order' => 'Pesan →',
             'section' => 'Cerita', 'kicker' => 'Satu hidangan, satu cerita, setiap minggu',
@@ -273,7 +303,7 @@ function st_head(array $o): void {
 <link rel="canonical" href="<?= e($o['canonical']) ?>" />
 <link rel="icon" href="/assets/star.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/star.png" />
-<link rel="alternate" type="application/rss+xml" title="Signa Cafe - Stories" href="<?= ST_BASE ?>/feed.xml" />
+<link rel="alternate" type="application/rss+xml" title="Signa Cafe - Stories" href="<?= e(st_feed_url($lang)) ?>" />
 <link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e($o['canonical']) ?>" />
 <?php foreach ($alts as $l => $u): if ($l === $lang) continue; ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e($u) ?>" />
@@ -287,7 +317,7 @@ function st_head(array $o): void {
 <meta property="og:image" content="<?= e(st_og($o['image'] ?? ST_BASE . '/assets/photo-breakfast.webp')) ?>" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:locale" content="<?= $lang === 'ru' ? 'ru_RU' : 'en_US' ?>" />
+<meta property="og:locale" content="<?= e(str_replace('-', '_', st_locale($lang))) ?>" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="<?= e($o['title']) ?>" />
 <meta name="twitter:description" content="<?= e($o['description']) ?>" />
@@ -302,13 +332,28 @@ function st_head(array $o): void {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/styles.css?v=20260905b" />
+<link rel="stylesheet" href="/src/styles.css?v=20261210a" />
 </head>
 <?php
 }
 
+/** Header links, in the same order as PAGE_NAV in src/site.jsx. $current gets the underline. */
+function st_nav_links(string $lang, string $current): void {
+    $links = [
+        'home' => [st_page_url('/', $lang), 'nav_home'],
+        'menu' => [st_page_url('/menu.html', $lang), 'nav_menu'],
+        'pizza' => [st_page_url('/pizza', $lang), 'nav_pizza'],
+        'stories' => [st_url(null, $lang, false), 'nav_stories'],
+        'about' => [st_page_url('/about.html', $lang), 'nav_about'],
+        'visit' => [st_page_url('/visit.html', $lang), 'nav_visit'],
+    ];
+    foreach ($links as $id => [$href, $key]) {
+        echo '      <a href="' . e($href) . '"' . ($id === $current ? ' class="is-current"' : '') . '>' . e(st_t($key, $lang)) . "</a>\n";
+    }
+}
+
 /** Same markup and classes as the React PageHeader — but plain HTML, no JS needed. */
-function st_header(string $lang, array $alts = []): void {
+function st_header(string $lang, array $alts = [], string $current = 'stories'): void {
     $site = st_site();
     ?>
 <header class="signa-header">
@@ -316,16 +361,12 @@ function st_header(string $lang, array $alts = []): void {
            which is the entire point of rendering them on the server. */ ?>
   <input type="checkbox" id="mnav-toggle" class="mnav-toggle" aria-hidden="true" tabindex="-1">
   <div class="signa-header-row">
-    <a class="signa-mark" href="/index.html">
+    <a class="signa-mark" href="<?= e(st_page_url('/', $lang)) ?>">
       <span class="star" aria-hidden="true"></span>
       <span class="name">Signa<span style="color:var(--red)">.</span></span>
     </a>
     <nav>
-      <a href="/index.html"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="/menu.html"><?= e(st_t('nav_menu', $lang)) ?></a>
-      <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="/about.html"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="/visit.html"><?= e(st_t('nav_visit', $lang)) ?></a>
+<?php st_nav_links($lang, $current); ?>
     </nav>
     <?php if ($alts): ?>
     <div class="lang-toggle">
@@ -342,11 +383,7 @@ function st_header(string $lang, array $alts = []): void {
 
   <div class="mobile-nav" id="mobile-nav" hidden>
     <nav>
-      <a href="/index.html"><?= e(st_t('nav_home', $lang)) ?></a>
-      <a href="/menu.html"><?= e(st_t('nav_menu', $lang)) ?></a>
-      <a href="<?= e(st_url(null, $lang, false)) ?>" class="is-current"><?= e(st_t('nav_stories', $lang)) ?></a>
-      <a href="/about.html"><?= e(st_t('nav_about', $lang)) ?></a>
-      <a href="/visit.html"><?= e(st_t('nav_visit', $lang)) ?></a>
+<?php st_nav_links($lang, $current); ?>
     </nav>
     <a class="mobile-nav-cta" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer"><?= e(st_t('cta_order', $lang)) ?></a>
   </div>
@@ -368,12 +405,12 @@ function st_footer(string $lang): void {
       <span class="lbl">Email</span><span class="val"><?= e($site['email']) ?></span></a>
     <a class="foot-row" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer">
       <span class="lbl"><?= $lang === 'ru' ? 'Заказать' : 'Order online' ?></span><span class="val">signa.dishi.rest ↗</span></a>
-    <a class="foot-row" href="/visit.html">
+    <a class="foot-row" href="<?= e(st_page_url('/visit.html', $lang)) ?>">
       <span class="lbl"><?= $lang === 'ru' ? 'Адрес' : 'Address' ?></span><span class="val"><?= e($site['addressFull']) ?></span></a>
     <div class="foot-row">
       <span class="lbl"><?= $lang === 'ru' ? 'Часы' : 'Hours' ?></span>
       <span class="val"><?= e($site['hoursOpen']) ?> — <?= e($site['hoursClose']) ?></span></div>
-    <a class="foot-row" href="<?= ST_BASE ?>/feed.xml">
+    <a class="foot-row" href="<?= e(st_feed_url($lang)) ?>">
       <span class="lbl">RSS</span><span class="val">feed.xml ↗</span></a>
   </div>
   <div class="foot-bottom">
@@ -381,6 +418,45 @@ function st_footer(string $lang): void {
     <span>Eat. Meet. Create.</span>
   </div>
 </section>
+<?php
+}
+
+/**
+ * Visitor counter for the PHP pages (Stories, posts, /pizza), the same events the React pages send
+ * from src/site.jsx: a page view, then the share of the page scrolled (25, 50, 75, 100 %) once each,
+ * and clicks on order, menu and contact links. Goes to /track.php, read in the admin's Analytics tab.
+ * Same per-tab session id as the React pages (sessionStorage "signa.sid"), no cookies.
+ */
+function st_track(string $page, string $lang): void {
+    $cfg = json_encode(['page' => $page, 'lang' => $lang], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    ?>
+<script>(function (c) {
+  var sid = '', q = [], tm = 0, hit = {}, raf = 0;
+  try { sid = sessionStorage.getItem('signa.sid') || ''; if (!sid) { sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); sessionStorage.setItem('signa.sid', sid); } } catch (e) { sid = Math.random().toString(36).slice(2, 12); }
+  function flush(beacon) {
+    if (!q.length) return;
+    var body = JSON.stringify({ events: q }); q = [];
+    try {
+      if (beacon && navigator.sendBeacon) navigator.sendBeacon('/track.php', new Blob([body], { type: 'application/json' }));
+      else fetch('/track.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function add(ev) { ev.sid = sid; ev.page = c.page; q.push(ev); clearTimeout(tm); if (q.length >= 10) flush(); else tm = setTimeout(flush, 2500); }
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  add({ t: 'pv', v: 2, lang: c.lang, ref: document.referrer || '', vw: window.innerWidth, vh: window.innerHeight, tz: tz, path: location.pathname });
+  function depth() {
+    var h = document.documentElement.scrollHeight, f = h > 0 ? (window.pageYOffset + window.innerHeight) / h : 1;
+    [25, 50, 75, 100].forEach(function (p) { if (!hit[p] && f >= (p === 100 ? 0.98 : p / 100)) { hit[p] = 1; add({ t: 'depth', pct: p }); } });
+  }
+  window.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(depth); }, { passive: true });
+  if (document.readyState === 'complete') depth(); else window.addEventListener('load', depth);
+  var LINKS = [[/signa\.dishi\.rest/, 'menu_dishi'], [/^\/menu\.html/, 'page_menu'], [/^\/stories/, 'page_stories'], [/^\/pizza/, 'page_pizza'], [/^\/visit\.html/, 'page_visit'], [/wa\.me/, 'whatsapp_main'], [/instagram\.com/, 'instagram'], [/^mailto:/, 'email']];
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null, h = a ? a.getAttribute('href') : '';
+    for (var i = 0; h && i < LINKS.length; i++) if (LINKS[i][0].test(h)) { add({ t: 'click', target: LINKS[i][1] }); return; }
+  }, true);
+  window.addEventListener('pagehide', function () { flush(true); });
+})(<?= $cfg ?>);</script>
 <?php
 }
 
@@ -393,7 +469,7 @@ function st_cta(string $lang): void {
   <p><?= e(st_t('order_p', $lang)) ?></p>
   <div class="story-cta-row">
     <a class="h-btn red" href="<?= e($site['orderUrl']) ?>" target="_blank" rel="noreferrer"><?= e(st_t('order_cta', $lang)) ?></a>
-    <a class="h-btn outline" href="/visit.html"><?= e(st_t('visit_cta', $lang)) ?></a>
+    <a class="h-btn outline" href="<?= e(st_page_url('/visit.html', $lang)) ?>"><?= e(st_t('visit_cta', $lang)) ?></a>
   </div>
 </section>
 <?php

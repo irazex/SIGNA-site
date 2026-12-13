@@ -3677,7 +3677,85 @@
         "Who it suits: Guests wanting a gentle main, families, and salmon lovers",
         "Address: Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-05",
+      "id": {
+        "title": "Sup salmon Norwegia untuk makan siang di Nusa Dua",
+        "seoTitle": "Sup salmon Norwegia di Nusa Dua | Signa Cafe",
+        "description": "Di Signa Cafe, potongan salmon, kentang, dan wortel masuk ke dalam kuah kaldu ikan berkrim. Sup hangat ini disajikan dengan roti panggang renyah seharga Rp70.000.",
+        "keywords": [
+          "sup salmon Norwegia",
+          "sup ikan berkrim",
+          "makan siang di Nusa Dua",
+          "brunch di Bukit",
+          "kafe keluarga",
+          "sup salmon Bali"
+        ],
+        "category": "Hidangan utama",
+        "coverAlt": "Potongan salmon, wortel, kentang, dan roti panggang dalam kuah sup berkrim",
+        "lead": "Di daftar menu Signa Cafe di Nusa Dua, namanya Norwegian salmon soup. Semangkuk sup seharga Rp70.000 ini berisi potongan salmon, kentang, dan wortel dalam kaldu ikan dengan krim. Roti panggang yang dipotong kecil memberi sedikit bunyi renyah di sela suapan.",
+        "blocks": [
+          {
+            "h": "Kuah ikan dari pesisir Norwegia",
+            "p": [
+              "Di dapur pesisir Norwegia, bahan sup ikan dulu mengikuti hasil tangkapan. Ikan yang dibawa pulang hari itu bisa berbeda dari tangkapan kemarin. Kentang dan sayuran umbi dari kebun masuk ke panci yang sama. Ada keluarga yang menambahkan susu, ada pula yang menuangkan krim. Karena itu, orang bisa sepakat menyebut hidangannya fiskesuppe, tetapi belum tentu sepakat soal ikan apa yang harus dipakai.",
+              "Salmon baru lebih sering masuk ke panci setelah budi daya salmon Atlantik berkembang di Norwegia pada 1970-an. Sejak itu orang bisa memasak sup dengan ikan yang sama sepanjang tahun. Kalau bayangan pertama yang terlintas saat mendengar sup ikan Norwegia adalah kuah pucat dengan potongan salmon merah muda, ada sejarahnya. Jauh sebelum salmon mudah dibeli, ikan lain sudah biasa dimasak dengan cara serupa."
+            ]
+          },
+          {
+            "h": "Mengapa kentang masuk lebih dulu",
+            "p": [
+              "Kalau memasak sup seperti ini di rumah, coba perhatikan kentangnya. Potongan kentang yang masih keras perlu waktu di dalam kaldu. Saat mulai empuk, sedikit patinya ikut larut dan membuat kuah terasa lebih berisi. Wortel memberi rasa manis yang tetap terasa meskipun kuahnya sudah diberi krim.",
+              "Salmon jauh lebih cepat matang. Kalau kentang dan ikan masuk bersamaan, daging ikan bisa kering sebelum kentangnya bisa dipotong dengan sendok. Masukkan salmon mendekati akhir dan jaga api tetap kecil. Kaldu yang mendidih bergolak juga bisa membuat krim pecah. Begitu disendok, ikan yang matang pas terbelah menjadi kepingan lembut. Rasa kaldu masih terasa di balik krim."
+            ]
+          },
+          {
+            "h": "Yang tersaji di Signa",
+            "p": [
+              "Di Signa, sup ini tercantum di bagian hidangan utama. Satu sendok berisi kentang dan wortel rasanya berbeda dari suapan yang ikut mengangkat sepotong salmon. Kentangnya lembut, wortelnya sedikit manis, dan ikan memberi rasa gurih pada kuah. Ada crouton, potongan kecil roti panggang, untuk disantap bersama sup. Kalau suka yang masih renyah, makan selagi kuah baru menyentuh rotinya. Kalau ingin rotinya lunak, biarkan sebentar di dalam mangkuk.",
+              "Untuk makan siang setelah berenang atau brunch menjelang siang, satu mangkuk sudah berisi ikan dan kentang. Kalau datang untuk sarapan dan biasanya memilih yang manis, sup ini juga bisa jadi pilihan gurih. Kopi enak diminum sesudahnya, waktu rasa kaldu di mulut mulai reda."
+            ]
+          },
+          {
+            "h": "Mampir bersama keluarga",
+            "p": [
+              "Signa Cafe adalah kafe keluarga di Jalan Dharmawangsa, Benoa, di kawasan Nusa Dua. Dari Ungasan, cari lokasinya di Jalan Raya Kampial saat melintas di semenanjung Bukit. Kalau duduk bersama anak, kuah berkrim dan kentang yang mudah diambil dengan sendok cukup akrab rasanya. Menu ramah anak tetap soal selera masing-masing. Anak yang sudah suka ikan biasanya lebih tertarik mencoba salmon di mangkuk orang tuanya.",
+              "Di menu daring, cari nama Norwegian salmon soup. Di sana juga bisa dicek pilihan pesan antar ke alamat tujuan, termasuk kalau sedang menginap di sekitar Ungasan. Untuk makan di tempat, pesanan sup yang sama ada di menu utama seharga Rp70.000."
+            ]
+          }
+        ],
+        "facts": [
+          [
+            "Isi sup",
+            "Salmon, kentang, wortel, kaldu ikan, krim, dan roti panggang"
+          ],
+          [
+            "Harga di menu",
+            "Rp70.000"
+          ],
+          [
+            "Asal hidangan",
+            "Tradisi sup ikan di pesisir Norwegia"
+          ],
+          [
+            "Lokasi",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ]
+        ],
+        "faq": [
+          {
+            "q": "Berapa harga sup salmon di Signa Cafe, Nusa Dua?",
+            "a": "Rp70.000 per porsi. Nama yang tertera di menu adalah Norwegian salmon soup."
+          },
+          {
+            "q": "Apa saja isi supnya?",
+            "a": "Salmon, kentang, dan wortel disajikan dalam kaldu ikan dengan krim, bersama potongan roti panggang."
+          },
+          {
+            "q": "Apakah sup ini bisa dipesan dari Ungasan?",
+            "a": "Cek jangkauan pengantaran untuk alamat tujuan lewat menu Signa Cafe di https://signa.dishi.rest/."
+          }
+        ]
+      }
     }
   ]
 }

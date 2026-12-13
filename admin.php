@@ -490,6 +490,6 @@ require_once __DIR__ . '/lib/writing-rules.php';
 <div id="root"></div>
 <?= signa_writing_rules_script() ?>
 
-<script type="text/babel" src="admin.php?asset=jsx&amp;v=20261204a"></script>
+<script type="text/babel" src="admin.php?asset=jsx&amp;v=20261214a"></script>
 </body>
 </html>

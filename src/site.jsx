@@ -43,16 +43,28 @@ window.hydrateContent = hydrateContent;
 
 // ---------- Page nav model ----------
 const PAGE_NAV = [
-  { id: "home",    href: "index.html", key: "nav_home" },
-  { id: "menu",    href: "menu.html",  key: "nav_menu" },
-  // /stories is server-rendered PHP, not a React page — absolute path on purpose.
+  { id: "home",    href: "/",          key: "nav_home" },
+  { id: "menu",    href: "/menu.html", key: "nav_menu" },
+  { id: "pizza",   href: "/pizza",     key: "nav_pizza" },
   { id: "stories", href: "/stories",   key: "nav_stories" },
-  { id: "about",   href: "about.html", key: "nav_about" },
-  { id: "visit",   href: "visit.html", key: "nav_visit" },
+  { id: "about",   href: "/about.html", key: "nav_about" },
+  { id: "visit",   href: "/visit.html", key: "nav_visit" },
 ];
 
+function sitePageUrl(path, lang) {
+  if (lang !== "ru" && lang !== "id") return path;
+  return path === "/stories" ? `${path}/${lang}` : `${path}?lang=${lang}`;
+}
+window.sitePageUrl = sitePageUrl;
+
+function siteLanguage() {
+  const lang = document.documentElement.lang;
+  return lang === "ru" || lang === "id" ? lang : "en";
+}
+window.siteLanguage = siteLanguage;
+
 // ---------- Header ----------
-function PageHeader({ page = "home", lang, setLang }) {
+function PageHeader({ page = "home", lang }) {
   const t = window.T(lang || "en");
   const [open, setOpen] = useState(false);
 
@@ -72,22 +84,22 @@ function PageHeader({ page = "home", lang, setLang }) {
   return (
     <header className="signa-header" data-screen-label="header">
       <div className="signa-header-row">
-        <a className="signa-mark" href="index.html">
+        <a className="signa-mark" href={sitePageUrl("/", lang)}>
           <span className="star" aria-hidden="true"></span>
           <span className="name">Signa<span style={{ color: "var(--red)" }}>.</span></span>
         </a>
         <nav>
           {PAGE_NAV.map((p) => (
-            <a key={p.id} href={p.href} className={page === p.id ? "is-current" : ""}>{t(p.key)}</a>
+            <a key={p.id} href={sitePageUrl(p.href, lang)} className={page === p.id ? "is-current" : ""}>{t(p.key)}</a>
           ))}
         </nav>
-        <window.LangToggle lang={lang || "en"} onChange={setLang} />
-        <span className="header-open-status header-slot"><window.OpenStatus compact /></span>
+        <window.LangToggle lang={lang || "en"} page={page} />
+        <span className="header-open-status header-slot"><window.OpenStatus compact lang={lang} /></span>
         <a className="desk-cta" href="https://signa.dishi.rest/" target="_blank" rel="noreferrer">{t("cta_order")}</a>
         <button
           type="button"
           className={"burger" + (open ? " is-open" : "")}
-          aria-label="Menu"
+          aria-label={t("nav_menu")}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
@@ -99,7 +111,7 @@ function PageHeader({ page = "home", lang, setLang }) {
       <div id="mobile-nav" className={"mobile-nav" + (open ? " is-open" : "")} hidden={!open}>
         <nav>
           {PAGE_NAV.map((p) => (
-            <a key={p.id} href={p.href} className={page === p.id ? "is-current" : ""} onClick={() => setOpen(false)}>
+            <a key={p.id} href={sitePageUrl(p.href, lang)} className={page === p.id ? "is-current" : ""} onClick={() => setOpen(false)}>
               {t(p.key)}
             </a>
           ))}
@@ -182,9 +194,9 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
       queue = [];
       try {
         if (useBeacon && navigator.sendBeacon) {
-          navigator.sendBeacon("track.php", new Blob([payload], { type: "application/json" }));
+          navigator.sendBeacon("/track.php", new Blob([payload], { type: "application/json" }));
         } else {
-          fetch("track.php", {
+          fetch("/track.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: payload, keepalive: true,
@@ -204,6 +216,7 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
     enqueue({
       t: "pv",
+      v: 2,   // 2: this page view also reports depth in % (t: "depth"); older ones did not
       page,
       lang,
       ref: document.referrer || "",
@@ -219,11 +232,12 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
       if (href.startsWith("#")) return "nav_" + href.slice(1);
       if (href.startsWith("tel:")) return "phone";
       if (href.startsWith("mailto:")) return "email";
-      if (/^index\.html?(\?|#|$)/.test(href) || href === "/") return "page_home";
-      if (/^menu\.html?(\?|#|$)/.test(href))  return "page_menu";
-      if (/^about\.html?(\?|#|$)/.test(href)) return "page_about";
-      if (/^visit\.html?(\?|#|$)/.test(href)) return "page_visit";
+      if (/^\/(\?|#|$)/.test(href) || /^\/?index\.html?(\?|#|$)/.test(href)) return "page_home";
+      if (/^\/?menu\.html?(\?|#|$)/.test(href)) return "page_menu";
+      if (/^\/?about\.html?(\?|#|$)/.test(href)) return "page_about";
+      if (/^\/?visit\.html?(\?|#|$)/.test(href)) return "page_visit";
       if (/^\/stories(\/|\?|#|$)/.test(href))   return "page_stories";
+      if (/^\/pizza(\?|#|$)/.test(href))         return "page_pizza";
       if (href.includes("signa.dishi.rest")) return "menu_dishi";
       if (href.includes("gofood.link")) return "gofood";
       if (href.includes("food.grab.com")) return "grabfood";
@@ -271,10 +285,22 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
         }
       });
     };
+    // Share of the page scrolled, the same marks the PHP pages send (st_track in lib/stories.php),
+    // so the admin can compare depth across every page: 25, 50, 75 and 100 %, once each.
+    const marks = new Set();
+    const onDepth = () => {
+      const h = document.documentElement.scrollHeight;
+      const f = h > 0 ? (window.pageYOffset + window.innerHeight) / h : 1;
+      [25, 50, 75, 100].forEach((p) => {
+        if (!marks.has(p) && f >= (p === 100 ? 0.98 : p / 100)) { marks.add(p); enqueue({ t: "depth", page, pct: p }); }
+      });
+    };
     let scrollRaf;
-    const scrollHandler = () => { cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(onScrollDepth); };
+    const scrollHandler = () => { cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(() => { onScrollDepth(); onDepth(); }); };
     window.addEventListener("scroll", scrollHandler, { passive: true });
     onScrollDepth();
+    // The page grows as React renders and photos load: check the first screen once everything is in.
+    if (document.readyState === "complete") onDepth(); else window.addEventListener("load", onDepth, { once: true });
 
     const onHide = () => flush(true);
     window.addEventListener("pagehide", onHide);
@@ -289,24 +315,14 @@ function useSiteAnalytics({ page = "unknown", lang = "en" } = {}) {
       flush(true);
     };
   }, []);  // mount once per page load; page/lang captured in closure
-
-  // Lang switch — emit a separate event when user toggles language
-  useEffect(() => {
-    if (!window.__signaTrack || !lang) return;
-    const last = window.__signaLastLang;
-    if (last && last !== lang) {
-      window.__signaTrack({ t: "lang", from: last, to: lang, page });
-    }
-    window.__signaLastLang = lang;
-  }, [lang]);
 }
 window.useSiteAnalytics = useSiteAnalytics;
 
 // ---------- Shell ----------
-function SiteShell({ page = "home", lang, setLang, scrapbook = true, showBottomCta = true, children }) {
+function SiteShell({ page = "home", lang, scrapbook = true, showBottomCta = true, children }) {
   return (
     <div className="signa-app">
-      <window.PageHeader page={page} lang={lang} setLang={setLang} />
+      <window.PageHeader page={page} lang={lang} />
       <main>{children}</main>
       {showBottomCta && <window.BottomCTA lang={lang} />}
     </div>
@@ -318,15 +334,12 @@ window.SiteShell = SiteShell;
 // usage: mountSitePage("home", (props) => <>...sections...</>)
 function mountSitePage(page, renderSections, opts = {}) {
   function PageApp() {
-    const [lang, setLangState] = useState(() => {
-      try { return localStorage.getItem("signa.lang") || "en"; } catch (_) { return "en"; }
-    });
-    const setLang = (v) => { setLangState(v); try { localStorage.setItem("signa.lang", v); } catch (_) {} };
+    const lang = siteLanguage();
     const scrapbook = opts.scrapbook !== false;
     window.useSiteChrome({ scrapbook });
     window.useSiteAnalytics({ page, lang });
     return (
-      <window.SiteShell page={page} lang={lang} setLang={setLang} scrapbook={scrapbook} showBottomCta={opts.showBottomCta !== false}>
+      <window.SiteShell page={page} lang={lang} scrapbook={scrapbook} showBottomCta={opts.showBottomCta !== false}>
         {renderSections({ lang, scrapbook })}
       </window.SiteShell>
     );
