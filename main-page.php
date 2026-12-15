@@ -220,6 +220,7 @@ ob_start();
     </nav>
   </main>
 </div>
+<?php st_other_language_pages($lang); ?>
 <?php
 $body = ob_get_clean();
 

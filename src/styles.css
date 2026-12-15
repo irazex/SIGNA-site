@@ -1246,6 +1246,36 @@ button{ font: inherit; color: inherit; cursor: pointer;}
   color: rgba(255,254,249,.5);
 }
 
+.site-language-links{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding: 20px var(--pad-x) 24px;
+  border-top: 1px solid rgba(255,254,249,.18);
+  background: var(--ink);
+  color: var(--paper);
+}
+#root + .site-language-links{
+  padding-bottom: calc(var(--bottom-cta-h) + 24px);
+}
+.site-language-links p{
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.site-language-links ul{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-language-links a{
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 /* =============================================================
    BOTTOM STICKY CTA
 ============================================================= */
