@@ -188,6 +188,7 @@ function st_t(string $key, string $lang): string {
         'en' => [
             'nav_home' => 'Home', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Place',
             'nav_visit' => 'Visit', 'nav_stories' => 'Stories',
+            'nav_other_languages' => 'Site pages in other languages',
             'cta_order' => 'Order →',
             'section' => 'Stories', 'kicker' => 'One dish, one story, every week',
             'index_title_a' => 'ONE DISH,', 'index_title_b' => 'ONE STORY.',
@@ -206,6 +207,7 @@ function st_t(string $key, string $lang): string {
         'ru' => [
             'nav_home' => 'Главная', 'nav_menu' => 'Меню', 'nav_pizza' => 'Пицца', 'nav_about' => 'О нас',
             'nav_visit' => 'Визит', 'nav_stories' => 'Истории',
+            'nav_other_languages' => 'Страницы сайта на других языках',
             'cta_order' => 'Заказать →',
             'section' => 'Истории', 'kicker' => 'Одно блюдо, одна история, каждую неделю',
             'index_title_a' => 'ОДНО БЛЮДО,', 'index_title_b' => 'ОДНА ИСТОРИЯ.',
@@ -224,6 +226,7 @@ function st_t(string $key, string $lang): string {
         'id' => [
             'nav_home' => 'Beranda', 'nav_menu' => 'Menu', 'nav_pizza' => 'Pizza', 'nav_about' => 'Tentang',
             'nav_visit' => 'Kunjungi', 'nav_stories' => 'Cerita',
+            'nav_other_languages' => 'Halaman situs dalam bahasa lain',
             'cta_order' => 'Pesan →',
             'section' => 'Cerita', 'kicker' => 'Satu hidangan, satu cerita, setiap minggu',
             'index_title_a' => 'SATU HIDANGAN,', 'index_title_b' => 'SATU CERITA.',
@@ -332,7 +335,7 @@ function st_head(array $o): void {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/src/styles.css?v=20261210a" />
+<link rel="stylesheet" href="/src/styles.css?v=20261216" />
 </head>
 <?php
 }
@@ -391,6 +394,31 @@ function st_header(string $lang, array $alts = [], string $current = 'stories'):
 <?php
 }
 
+/** Cross-language links to the main sections, available in the original HTML. */
+function st_other_language_pages(string $lang): void {
+    $pages = [
+        '/' => 'nav_home',
+        '/menu.html' => 'nav_menu',
+        '/about.html' => 'nav_about',
+        '/visit.html' => 'nav_visit',
+    ];
+    ?>
+<nav class="site-language-links" aria-label="<?= e(st_t('nav_other_languages', $lang)) ?>">
+  <?php foreach (ST_LANGS as $otherLang): ?>
+    <?php if ($otherLang === $lang) continue; ?>
+    <div lang="<?= e($otherLang) ?>">
+      <p><?= e(st_t('lang_label', $otherLang)) ?></p>
+      <ul>
+        <?php foreach ($pages as $path => $label): ?>
+          <li><a href="<?= e(st_page_url($path, $otherLang)) ?>" hreflang="<?= e($otherLang) ?>"><?= e(st_t($label, $otherLang)) ?></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  <?php endforeach; ?>
+</nav>
+<?php
+}
+
 function st_footer(string $lang): void {
     $site = st_site();
     ?>
@@ -419,6 +447,7 @@ function st_footer(string $lang): void {
   </div>
 </section>
 <?php
+    st_other_language_pages($lang);
 }
 
 /**
