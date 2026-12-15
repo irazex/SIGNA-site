@@ -25,6 +25,14 @@ const ST_MAIN_PAGES = [
     '/about.html' => 'about.html',
     '/visit.html' => 'visit.html',
 ];
+const ST_PAGE_NAV = [
+    'home' => ['/', 'nav_home'],
+    'menu' => ['/menu.html', 'nav_menu'],
+    'pizza' => ['/pizza', 'nav_pizza'],
+    'stories' => ['/stories', 'nav_stories'],
+    'about' => ['/about.html', 'nav_about'],
+    'visit' => ['/visit.html', 'nav_visit'],
+];
 const ST_WPM    = 180; // reading speed used for the "N min read" label
 const ST_GTM    = 'GTM-WN7NK7GD'; // Google Tag Manager container (GA4 lives inside it)
 
@@ -342,15 +350,8 @@ function st_head(array $o): void {
 
 /** Header links, in the same order as PAGE_NAV in src/site.jsx. $current gets the underline. */
 function st_nav_links(string $lang, string $current): void {
-    $links = [
-        'home' => [st_page_url('/', $lang), 'nav_home'],
-        'menu' => [st_page_url('/menu.html', $lang), 'nav_menu'],
-        'pizza' => [st_page_url('/pizza', $lang), 'nav_pizza'],
-        'stories' => [st_url(null, $lang, false), 'nav_stories'],
-        'about' => [st_page_url('/about.html', $lang), 'nav_about'],
-        'visit' => [st_page_url('/visit.html', $lang), 'nav_visit'],
-    ];
-    foreach ($links as $id => [$href, $key]) {
+    foreach (ST_PAGE_NAV as $id => [$path, $key]) {
+        $href = $id === 'stories' ? st_url(null, $lang, false) : st_page_url($path, $lang);
         echo '      <a href="' . e($href) . '"' . ($id === $current ? ' class="is-current"' : '') . '>' . e(st_t($key, $lang)) . "</a>\n";
     }
 }
@@ -396,12 +397,7 @@ function st_header(string $lang, array $alts = [], string $current = 'stories'):
 
 /** Cross-language links to the main sections, available in the original HTML. */
 function st_other_language_pages(string $lang): void {
-    $pages = [
-        '/' => 'nav_home',
-        '/menu.html' => 'nav_menu',
-        '/about.html' => 'nav_about',
-        '/visit.html' => 'nav_visit',
-    ];
+    $pages = array_filter(ST_PAGE_NAV, static fn(array $page): bool => isset(ST_MAIN_PAGES[$page[0]]));
     ?>
 <nav class="site-language-links" aria-label="<?= e(st_t('nav_other_languages', $lang)) ?>">
   <?php foreach (ST_LANGS as $otherLang): ?>
@@ -409,7 +405,7 @@ function st_other_language_pages(string $lang): void {
     <div lang="<?= e($otherLang) ?>">
       <p><?= e(st_t('lang_label', $otherLang)) ?></p>
       <ul>
-        <?php foreach ($pages as $path => $label): ?>
+        <?php foreach ($pages as [$path, $label]): ?>
           <li><a href="<?= e(st_page_url($path, $otherLang)) ?>" hreflang="<?= e($otherLang) ?>"><?= e(st_t($label, $otherLang)) ?></a></li>
         <?php endforeach; ?>
       </ul>
