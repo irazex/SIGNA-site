@@ -1,6 +1,5 @@
 // Text of the pizza page (/pizza) in the three site languages.
 // *word* is painted brand red in titles. Prices and hours: docs/agents/pizza.md, «Факты».
-// Indonesian is waiting for a native speaker check (TASKS.md).
 export const LANGS = ['en', 'ru', 'id'];
 
 export const STRINGS = {
