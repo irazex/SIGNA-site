@@ -1,7 +1,364 @@
 {
-  "version": "20261204a",
+  "version": "20261217a",
   "note": "Source of truth for /stories. Edited by hand or via /admin -> Stories tab. Rendered server-side by story.php / stories.php - no build step, no JS required, so AI crawlers see full text.",
   "posts": [
+    {
+      "slug": "mushroom-truffle-oil-pizza-nusa-dua",
+      "date": "2026-12-24",
+      "cover": "assets/stories/mushroom-truffle-oil-pizza-d5646c13.webp",
+      "dish": {
+        "name": "Mushroom - Truffle Oil Pizza",
+        "price": "85 000 IDR",
+        "menuUrl": "https://signa.dishi.rest/",
+        "syrveId": "d5646c13-b154-4349-0190-61e945cd37d0",
+        "syrveCategory": "PIZZA - available 14:00 - 23:00 daily"
+      },
+      "tags": [
+        "pizza",
+        "mushroom",
+        "truffle-oil",
+        "nusa-dua",
+        "signa-cafe",
+        "bali"
+      ],
+      "sourceFacts": [
+        "Signa Cafe lists Mushroom - Truffle Oil Pizza in the PIZZA section of the menu.",
+        "Mushroom - Truffle Oil Pizza costs 85 000 IDR.",
+        "The menu description is: cream sauce, mozzarella, mushrooms, truffle oil, olive oil, black pepper, parsley.",
+        "Signa Cafe serves pizza daily from 14:00 to 23:00 because the pizza oven fires from 14:00.",
+        "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30.",
+        "Signa Cafe is located at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361.",
+        "Signa Cafe has been open since 2024.",
+        "Signa Cafe’s online menu and delivery link is https://signa.dishi.rest/.",
+        "Pizza developed in Naples as a flatbread topped with ingredients such as tomatoes, cheese, oil, anchovies, or garlic before the modern pizzeria era.",
+        "Antica Pizzeria Port'Alba in Naples is widely cited as opening as a pizzeria in 1830.",
+        "The popular story is that Raffaele Esposito of Pizzeria Brandi in Naples made a tomato, mozzarella, and basil pizza for Queen Margherita of Savoy in 1889.",
+        "White pizza, often called pizza bianca in Italian, is pizza made without tomato sauce.",
+        "A cream-sauce pizza is usually assembled by spreading a dairy-based sauce on stretched pizza dough, then adding cheese and toppings before baking in a hot oven.",
+        "Mushrooms used on pizza are commonly sliced so they cook quickly and release moisture during baking.",
+        "Truffle oil is commonly added after baking or near the end of preparation because its aroma is volatile.",
+        "The menu text contains mozzarella and cream sauce, so this dish contains dairy.",
+        "The menu text contains mushrooms and no meat or seafood ingredients.",
+        "Pizza is commonly served with water, soft drinks, beer, wine, or salad."
+      ],
+      "en": {
+        "faq": [
+          {
+            "q": "Where can I eat mushroom truffle oil pizza in Nusa Dua?",
+            "a": "You can order Mushroom - Truffle Oil Pizza at Signa Cafe in Nusa Dua from 14:00 to 23:00 daily. The pizza is made with cream sauce, mozzarella, mushrooms, truffle oil, olive oil, black pepper and parsley."
+          },
+          {
+            "q": "Is Signa Cafe good for pizza after brunch on the Bukit?",
+            "a": "Yes. Signa Cafe is open from breakfast through evening, and pizza starts when the oven fires at 14:00. It works well if brunch turns into a longer cafe stop and you want something savoury later in the day."
+          },
+          {
+            "q": "Is Mushroom - Truffle Oil Pizza kid-friendly?",
+            "a": "Mushroom - Truffle Oil Pizza can suit children who like mushrooms and creamy cheese, and it contains no meat or seafood ingredients. It does contain dairy because the menu lists cream sauce and mozzarella."
+          },
+          {
+            "q": "Can I get pizza near Ungasan in the afternoon?",
+            "a": "Yes. Signa Cafe is a family cafe in Nusa Dua, on the Bukit peninsula, a short drive from Ungasan, and the pizza oven fires from 14:00 daily."
+          }
+        ],
+        "seoTitle": "Mushroom Truffle Oil Pizza in Nusa Dua",
+        "category": "Pizza",
+        "description": "Mushroom - Truffle Oil Pizza in Nusa Dua at Signa Cafe: cream sauce, mozzarella, mushrooms and truffle oil, served daily from 14:00.",
+        "keywords": [
+          "mushroom truffle oil pizza",
+          "pizza nusa dua",
+          "truffle oil pizza",
+          "mushroom pizza",
+          "white pizza",
+          "cream sauce pizza",
+          "family cafe",
+          "kid-friendly",
+          "brunch",
+          "breakfast",
+          "coffee",
+          "ungasan"
+        ],
+        "facts": [
+          [
+            "Origin",
+            "Pizza developed in Naples before the modern pizzeria era"
+          ],
+          [
+            "Widely cited pizzeria year",
+            "Antica Pizzeria Port'Alba in Naples, 1830"
+          ],
+          [
+            "Dish style",
+            "White pizza with cream sauce, mozzarella, mushrooms and truffle oil"
+          ],
+          [
+            "Price",
+            "85 000 IDR"
+          ],
+          [
+            "Best time",
+            "Pizza is available daily from 14:00 to 23:00"
+          ],
+          [
+            "Address",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ]
+        ],
+        "lead": "Mushroom - Truffle Oil Pizza in Nusa Dua is a white pizza with cream sauce, mozzarella, mushrooms and truffle oil at Signa Cafe.",
+        "title": "Mushroom - Truffle Oil Pizza: a creamy white pizza in Nusa Dua",
+        "blocks": [
+          {
+            "h": "A white pizza for the afternoon table",
+            "p": [
+              "Mushroom - Truffle Oil Pizza is Signa Cafe’s creamy, meat-free pizza for the part of the day when you want something richer than a snack but still easy to share. Signa Cafe is a family cafe in Nusa Dua, on the Bukit peninsula, a short drive from Ungasan, so it suits guests coming from the resort area as well as people crossing the hill for a late lunch or early dinner.",
+              "The pizza costs 85 000 IDR, and it is made with cream sauce, mozzarella, mushrooms, truffle oil, olive oil, black pepper and parsley. That gives the slice a white base, melted dairy, sliced mushrooms and the smell of truffle oil, without meat or seafood.",
+              "Because it has cream sauce and mozzarella, this is not dairy-free. For guests who want a mushroom pizza without tomato sauce or cured meat, the choice is clear on the plate. Children who already like mushrooms will usually understand it quickly, which is why it can be a kid-friendly pick for a shared table."
+            ]
+          },
+          {
+            "h": "The Naples story behind the pizza category",
+            "p": [
+              "Pizza developed in Naples as a flatbread topped with ingredients such as tomatoes, cheese, oil, anchovies or garlic before the modern pizzeria era. That early idea still explains why pizza is so adaptable: dough as the base, toppings added for flavour, and heat doing the final work. The toppings have changed many times, but the useful structure remains the same.",
+              "Antica Pizzeria Port'Alba in Naples is widely cited as opening as a pizzeria in 1830. Another well-known piece of pizza history is the popular story that Raffaele Esposito of Pizzeria Brandi in Naples made a tomato, mozzarella and basil pizza for Queen Margherita of Savoy in 1889. Those stories belong to the wider history of pizza rather than to every modern topping combination, but they explain why a simple flatbread with cheese can carry so much expectation.",
+              "This pizza belongs to the white pizza side of the family. White pizza, often called pizza bianca in Italian, is made without tomato sauce. On a cream-sauce version, the base has a softer dairy richness, so mushrooms and black pepper are easier to notice than they would be under a sharper tomato layer."
+            ]
+          },
+          {
+            "h": "How a cream-sauce mushroom pizza works",
+            "p": [
+              "A cream-sauce pizza is usually assembled by spreading a dairy-based sauce on stretched pizza dough, then adding cheese and toppings before baking in a hot oven. Too much sauce can make the centre heavy, while too little can leave the white base tasting dry. Mozzarella helps because it melts across the surface and holds the slice together.",
+              "Mushrooms used on pizza are commonly sliced so they cook quickly and release moisture during baking. That moisture is part of the flavour, but it also needs enough oven heat to avoid a soggy bite. In a mushroom pizza, the topping brings earthiness, moisture and chew, while the cheese brings salt and stretch.",
+              "Truffle oil is commonly added after baking or near the end of preparation because its aroma is volatile. That is why it reads first through smell, then through taste. Olive oil adds roundness, black pepper gives a little edge, and parsley leaves a cleaner finish."
+            ]
+          },
+          {
+            "h": "When to come and what to drink with it",
+            "p": [
+              "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30, but pizza starts later because the pizza oven fires from 14:00. So if you are searching for breakfast or coffee in the morning, come for the cafe side of the day; if this pizza is the reason for the visit, plan from the afternoon onward.",
+              "The best window for this dish is the afternoon into the evening. It works after brunch if you have stayed out longer than planned, and it also works as an early dinner before the last part of the day. The current daily pizza offer from 14:00 to 18:00 is Pizza for 89.000 IDR, which fits the same time window as the oven opening.",
+              "Pizza is commonly served with water, soft drinks, beer, wine or salad. For this one, water or a soft drink keeps the cream and truffle oil from feeling too rich, while wine or beer makes sense if the table is sharing more than one dish. A salad is the useful add-on if you want the meal to feel lighter without moving away from pizza."
+            ]
+          },
+          {
+            "h": "Who will enjoy it most",
+            "p": [
+              "This is a good order for someone who likes mushrooms, creamy sauces and cheese, and who does not need tomato sauce on every pizza. It is also useful for a mixed table because the toppings are clear and familiar, with no meat or seafood ingredients listed. The truffle oil gives it a more aromatic profile, so it suits guests who enjoy that style rather than a plain cheese pizza.",
+              "For a family table, the practical question is whether the children like mushrooms and black pepper. If they do, the creamy base and mozzarella make the slice easy to approach. If they do not, it may be better as a shared pizza for the adults while the table orders something simpler alongside it.",
+              "You can check the online menu and delivery link at https://signa.dishi.rest/ before you come. Signa Cafe has been open since 2024 and uses the tagline Eat. Meet. Create., which fits the way this pizza is most useful: as a shared plate for people meeting in the middle of the day."
+            ]
+          }
+        ],
+        "coverAlt": "Mushroom - Truffle Oil Pizza with cream sauce, mozzarella, mushrooms and parsley"
+      },
+      "ru": {
+        "faq": [
+          {
+            "q": "Сколько стоит пицца с грибами и трюфельным маслом в Signa Cafe?",
+            "a": "Пицца с грибами и трюфельным маслом стоит 85 000 IDR."
+          },
+          {
+            "q": "Когда в Signa Cafe в Нуса Дуа можно заказать пиццу?",
+            "a": "В Signa Cafe пиццу подают ежедневно с 14:00 до 23:00, потому что печь для пиццы разжигают с 14:00."
+          },
+          {
+            "q": "Подходит ли пицца с грибами и трюфельным маслом тем, кто не ест мясо?",
+            "a": "В составе указаны сливочный соус, моцарелла, грибы, трюфельное масло, оливковое масло, черный перец и петрушка; мясо и морепродукты в составе не указаны."
+          },
+          {
+            "q": "Где находится Signa Cafe рядом с Букит?",
+            "a": "Signa Cafe находится по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361."
+          }
+        ],
+        "seoTitle": "Пицца с грибами и трюфельным маслом в Нуса Дуа",
+        "category": "Пицца",
+        "description": "Белая пицца со сливочным соусом, моцареллой, грибами и трюфельным маслом в Signa Cafe. Цена, состав и время подачи.",
+        "keywords": [
+          "пицца с грибами нуса дуа",
+          "пицца с трюфельным маслом",
+          "белая пицца нуса дуа",
+          "Signa Cafe пицца",
+          "пицца на буките",
+          "пицца унгасан",
+          "семейное кафе нуса дуа",
+          "где поесть пиццу на бали",
+          "пицца со сливочным соусом",
+          "Signa Cafe меню"
+        ],
+        "facts": [
+          [
+            "Блюдо",
+            "Пицца с грибами и трюфельным маслом"
+          ],
+          [
+            "Название в меню",
+            "Mushroom - Truffle Oil Pizza"
+          ],
+          [
+            "Цена",
+            "85 000 IDR"
+          ],
+          [
+            "Состав",
+            "сливочный соус, моцарелла, грибы, трюфельное масло, оливковое масло, черный перец, петрушка"
+          ],
+          [
+            "Подача пиццы",
+            "ежедневно с 14:00 до 23:00"
+          ],
+          [
+            "Онлайн-меню и доставка",
+            "https://signa.dishi.rest/"
+          ]
+        ],
+        "lead": "Пицца с грибами и трюфельным маслом в Signa Cafe - белая пицца на сливочном соусе, с моцареллой, грибами, оливковым маслом, черным перцем и петрушкой. Ее удобно заказывать днем или вечером, когда хочется мягкого сливочного вкуса без томатной основы.",
+        "title": "Пицца с грибами и трюфельным маслом (Mushroom - Truffle Oil Pizza)",
+        "blocks": [
+          {
+            "h": "Белая пицца без томатного соуса",
+            "p": [
+              "У этой пиццы спокойный состав: сливочный соус, моцарелла, грибы, трюфельное масло, оливковое масло, черный перец и петрушка. Вкус строится вокруг молочной основы и грибов, поэтому здесь нет томатной кислинки, которая обычно сразу задает тон классической пицце. Сливочный соус дает мягкую базу, моцарелла добавляет тягучесть и сырную плотность, а грибы делают начинку более насыщенной по аромату.",
+              "Такой вариант относится к белой пицце: в Италии ее часто называют пицца бьянка, то есть пицца без томатного соуса. В случае сливочной основы на растянутое тесто наносят молочный соус, затем добавляют сыр и начинку, после чего пиццу отправляют в горячую печь. Грибы для пиццы обычно режут ломтиками: так они быстрее пропекаются и отдают влагу во время выпекания.",
+              "Трюфельное масло в таких блюдах важно именно ароматом. Его обычно добавляют после выпекания или ближе к концу приготовления, потому что запах у него летучий. В этой пицце оно работает вместе с грибами и черным перцем: грибы дают землянистую ноту, масло усиливает грибной аромат, перец добавляет сухую остроту без лишней тяжести. Петрушка завершает вкус более свежим травяным оттенком."
+            ]
+          },
+          {
+            "h": "Кому подойдет такой заказ",
+            "p": [
+              "Пицца с грибами и трюфельным маслом подойдет тем, кто выбирает пиццу без мяса и морепродуктов: в составе указаны грибы, сливочный соус, моцарелла, масла, перец и зелень. При этом она содержит молочные продукты, потому что в рецептуре есть сливочный соус и моцарелла.",
+              "По настроению это скорее обеденная или вечерняя пицца, а не завтрак. У Signa Cafe есть кофе и другие позиции для начала дня, но пиццу здесь начинают готовить позже, когда работает печь. Для гостей, которые приезжают с детьми, такой состав может быть понятен: сыр, грибы и сливочная основа без резкой томатной кислоты. При этом трюфельное масло и черный перец делают вкус более взрослым, поэтому чувствительность к таким ароматам лучше учитывать при заказе.",
+              "С пиццей обычно берут воду, прохладительные напитки, пиво, вино или салат. Сливочная основа хорошо сочетается с чем-то нейтральным по вкусу, а салат может добавить свежести к сыру и грибам. Для бранча такая пицца тоже уместна, если речь идет о позднем заказе, ближе к дневному времени."
+            ]
+          },
+          {
+            "h": "Время подачи и цена",
+            "p": [
+              "В Signa Cafe пиццу подают ежедневно с 14:00 до 23:00: печь для пиццы разжигают с 14:00. Пицца с грибами и трюфельным маслом стоит 85 000 IDR. Кафе открыто каждый день с 08:00 до 23:00, последний заказ принимают в 22:30, поэтому вечером лучше учитывать время кухни.",
+              "Онлайн-меню и доставку можно открыть по ссылке https://signa.dishi.rest/. Это удобно, если хочется заранее посмотреть доступные блюда или заказать пиццу домой, в отель или на виллу."
+            ]
+          },
+          {
+            "h": "Немного о пицце и белой основе",
+            "p": [
+              "Пицца развивалась в Неаполе как лепешка с добавками: помидорами, сыром, маслом, анчоусами или чесноком. Позже появились пиццерии в современном смысле; Antica Pizzeria Port'Alba в Неаполе часто называют пиццерией, открывшейся в 1830 году. Популярная история связывает пиццу с Раффаэле Эспозито из Pizzeria Brandi: в 1889 году он приготовил для королевы Маргариты Савойской пиццу с томатами, моцареллой и базиликом.",
+              "Белая пицца пошла другим путем: вместо томатного соуса в ней используют основу без помидоров, иногда со сливочным или сырным характером. Поэтому вкус получается мягче и круглее. В пицце с грибами и трюфельным маслом эта линия особенно заметна: здесь главные акценты идут от молочной основы, грибов и ароматного масла, а не от кислоты томатов."
+            ]
+          },
+          {
+            "h": "Где искать Signa Cafe",
+            "p": [
+              "Signa Cafe работает с 2024 года и находится по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Это семейное кафе с формулой Eat. Meet. Create., куда можно зайти на кофе утром, а за пиццей приехать днем или вечером. У места рейтинг 4.7 по более чем 1426 отзывам в Google, телефон для связи: +62 896 540 27190, Instagram: @signa.cafe.",
+              "Для тех, кто живет или отдыхает в Нуса Дуа, дорога до кафе обычно воспринимается как часть повседневного маршрута по району. С Букит и из Унгасан сюда удобно закладывать поездку на поздний обед или ранний ужин, когда печь уже работает. Пицца с грибами и трюфельным маслом как раз относится к тем заказам, которые хорошо вписываются в спокойный дневной перерыв или ужин без большого набора блюд."
+            ]
+          }
+        ],
+        "coverAlt": "Пицца с грибами и трюфельным маслом в Signa Cafe"
+      },
+      "id": {
+        "faq": [
+          {
+            "q": "Berapa harga Mushroom - Truffle Oil Pizza di Signa Cafe Nusa Dua?",
+            "a": "Mushroom - Truffle Oil Pizza di Signa Cafe Nusa Dua berharga 85 000 IDR. Pizza ini masuk bagian PIZZA dan tersedia setiap hari pada jam layanan pizza."
+          },
+          {
+            "q": "Jam berapa bisa pesan pizza di area Bukit di Signa Cafe?",
+            "a": "Di Signa Cafe area Bukit, pizza tersedia setiap hari pukul 14:00-23:00 karena oven pizza mulai menyala dari 14:00. Kafe buka 08:00-23:00 dengan pesanan terakhir pukul 22:30."
+          },
+          {
+            "q": "Apakah Mushroom - Truffle Oil Pizza mengandung produk susu?",
+            "a": "Ya, Mushroom - Truffle Oil Pizza mengandung produk susu karena memakai saus krim dan mozzarella. Komposisinya juga mencantumkan jamur, minyak truffle, minyak zaitun, lada hitam, dan peterseli."
+          },
+          {
+            "q": "Apakah Mushroom - Truffle Oil Pizza memakai daging atau seafood?",
+            "a": "Tidak, Mushroom - Truffle Oil Pizza tidak mencantumkan daging atau seafood. Namun pizza ini tetap mengandung produk susu dari saus krim dan mozzarella."
+          }
+        ],
+        "seoTitle": "Mushroom Truffle Oil Pizza di Nusa Dua",
+        "category": "Pizza",
+        "description": "Mushroom - Truffle Oil Pizza di Signa Cafe Nusa Dua: saus krim, mozzarella, jamur, minyak truffle, tersedia 14:00-23:00.",
+        "keywords": [
+          "mushroom truffle oil pizza",
+          "pizza nusa dua",
+          "pizza saus krim",
+          "pizza jamur bali",
+          "signa cafe nusa dua",
+          "pizza bukit",
+          "pizza ungasan",
+          "kafe keluarga nusa dua",
+          "brunch nusa dua",
+          "kopi nusa dua"
+        ],
+        "facts": [
+          [
+            "Nama menu",
+            "Mushroom - Truffle Oil Pizza"
+          ],
+          [
+            "Harga",
+            "85 000 IDR"
+          ],
+          [
+            "Bagian menu",
+            "PIZZA, tersedia 14:00-23:00 setiap hari"
+          ],
+          [
+            "Alamat",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Jam buka",
+            "08:00-23:00 setiap hari, pesanan terakhir 22:30"
+          ],
+          [
+            "Menu online dan delivery",
+            "https://signa.dishi.rest/"
+          ]
+        ],
+        "lead": "Mushroom - Truffle Oil Pizza di Signa Cafe mengambil jalur pizza putih: saus krim, mozzarella, jamur, minyak truffle, minyak zaitun, lada hitam, dan peterseli. Pilihan ini cocok untuk tamu yang ingin pizza tanpa saus tomat, dengan rasa jamur dan aroma truffle yang lebih menonjol.",
+        "title": "Mushroom - Truffle Oil Pizza: Pizza Putih dengan Jamur dan Minyak Truffle di Nusa Dua",
+        "blocks": [
+          {
+            "h": "Pizza putih untuk sore di Nusa Dua",
+            "p": [
+              "Di antara menu yang mudah dibagi di meja, Mushroom - Truffle Oil Pizza punya karakter yang jelas. Ini pizza berbasis krim, bukan pizza merah dengan saus tomat. Di Signa Cafe, pizza ini masuk bagian PIZZA dengan harga 85 000 IDR dan disajikan setiap hari pada pukul 14:00-23:00, mengikuti waktu oven pizza yang mulai menyala dari 14:00.",
+              "Karena memakai bahan berbasis susu, pizza ini tidak cocok untuk tamu yang menghindari produk susu. Tamu yang mencari pizza jamur tanpa daging atau seafood tetap bisa membaca arahnya dengan mudah: rasa utamanya bertumpu pada krim, keju, jamur, dan minyak aromatik.",
+              "Buat tamu yang datang setelah sarapan atau mencari jeda sebelum makan malam, pizza seperti ini enak dipesan untuk meja bersama. Satu loyang bisa dipotong dan dibagi, lalu dipasangkan dengan minuman dingin, air putih, soft drink, bir, wine, atau salad sesuai suasana makan."
+            ]
+          },
+          {
+            "h": "Saus krim, mozzarella, dan jamur",
+            "p": [
+              "White pizza, yang dalam bahasa Italia sering disebut pizza bianca, berarti pizza tanpa saus tomat. Pada versi berbasis krim, adonan yang sudah dibentangkan diberi saus berbahan susu, lalu ditambah keju dan topping sebelum masuk oven panas. Hasilnya cenderung gurih lembut, tanpa rasa asam segar yang biasa datang dari tomat.",
+              "Jamur pada pizza umumnya diiris agar cepat matang dan melepas kelembapan saat dipanggang. Cara ini membuat jamur lebih menyatu dengan permukaan pizza, sementara mozzarella memberi lapisan keju yang dikenal dalam banyak gaya pizza modern.",
+              "Minyak truffle punya peran berbeda dari topping yang ikut dipanggang lama. Aromanya mudah menguap, sehingga minyak truffle lazim ditambahkan setelah pizza keluar dari oven atau mendekati akhir persiapan. Pada pizza jamur, cara ini membantu aroma truffle tetap terasa tanpa menutupi bahan utama."
+            ]
+          },
+          {
+            "h": "Dari Naples sampai pizza tanpa tomat",
+            "p": [
+              "Membicarakan pizza hampir selalu membawa kita ke Naples. Di kota itu, pizza berkembang dari roti pipih yang diberi topping seperti tomat, keju, minyak, ikan teri, atau bawang putih sebelum era pizzeria modern. Antica Pizzeria Port'Alba di Naples luas disebut sebagai pizzeria yang buka pada 1830, salah satu penanda penting dalam cerita panjang pizza.",
+              "Kisah populer lain datang dari 1889, saat Raffaele Esposito dari Pizzeria Brandi di Naples disebut membuat pizza tomat, mozzarella, dan basil untuk Ratu Margherita dari Savoy. Cerita itu sering dipakai saat orang membahas pizza bergaya klasik dengan warna dan bahan yang mudah dikenali.",
+              "Mushroom - Truffle Oil Pizza berada di cabang lain dari keluarga pizza: pizza putih. Tanpa saus tomat, perhatian berpindah ke tekstur krim dan rasa jamur. Bagi pembaca yang biasa memesan pizza merah, perbedaannya terasa sejak gigitan awal karena tomat tidak menjadi pusat rasa."
+            ]
+          },
+          {
+            "h": "Kapan memesannya di Signa Cafe",
+            "p": [
+              "Signa Cafe buka setiap hari pukul 08:00-23:00, dengan pesanan terakhir pukul 22:30. Jika rencana Anda adalah brunch panjang, bekerja seharian, lalu lanjut makan sore di Nusa Dua, perhatikan dulu waktu layanan pizza sebelum datang khusus untuk menu ini.",
+              "Lokasinya berada di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Area ini mudah masuk dalam rute tamu yang bergerak di sekitar Nusa Dua, Bukit, atau Ungasan, tanpa perlu mengubah rencana makan menjadi terlalu formal. Signa Cafe memakai tagline Eat. Meet. Create. dan telah buka sejak 2024.",
+              "Dengan rating Google 4.7 dari 1426+ ulasan, Signa Cafe juga sering dicari sebagai kafe keluarga, tempat ramah anak, tempat brunch, dan tempat kopi. Untuk melihat menu online atau memesan delivery, tautannya adalah https://signa.dishi.rest/. Kontak telepon yang tercantum adalah +62 896 540 27190, dan akun Instagramnya @signa.cafe."
+            ]
+          },
+          {
+            "h": "Cara membaca menu ini sebelum pesan",
+            "p": [
+              "Mushroom - Truffle Oil Pizza paling mudah dipahami sebagai pilihan untuk tamu yang suka pizza gurih dengan aroma jamur. Karakternya berbeda dari pizza tomat yang lebih umum, sehingga cocok saat meja ingin memesan satu menu yang rasanya lebih lembut dan tidak terlalu asam.",
+              "Pizza ini juga cocok sebagai menu berbagi. Satu pizza bisa ditempatkan di tengah meja saat tamu ingin makan santai tanpa memilih hidangan berat masing-masing. Bila datang bersama anak, keluarga, atau teman kerja, gaya pizza putih seperti ini memberi variasi di antara pilihan lain yang lebih biasa.",
+              "Bagi pencari pizza di Nusa Dua, khususnya yang sedang berada di jalur Bukit atau Ungasan, detail paling penting adalah waktu. Datang terlalu pagi berarti oven pizza belum mulai bekerja. Setelah waktu layanan dimulai, Mushroom - Truffle Oil Pizza masuk sebagai salah satu opsi pizza putih di Signa Cafe."
+            ]
+          }
+        ],
+        "coverAlt": "Mushroom - Truffle Oil Pizza dengan saus krim, jamur, mozzarella, dan minyak truffle"
+      }
+    },
     {
       "slug": "watermelon-juice-nusa-dua",
       "date": "2026-12-17",

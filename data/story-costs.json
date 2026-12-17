@@ -1754,6 +1754,134 @@
         "reasoning": 221
       },
       "usd": 0.0772
+    },
+    {
+      "at": "2026-12-17T01:00:51.879Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "brief",
+      "seconds": 24,
+      "responseId": "resp_05307158fc3b93ef006b23342eb8e487d0841c5714285e2356",
+      "tokens": {
+        "input": 1041,
+        "cachedInput": 0,
+        "output": 459,
+        "reasoning": 0
+      },
+      "usd": 0.019
+    },
+    {
+      "at": "2026-12-17T01:01:26.997Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 35,
+      "responseId": "resp_031fdf7339ba1476006b233443fa1887d0b87c9f6348994330",
+      "tokens": {
+        "input": 3417,
+        "cachedInput": 0,
+        "output": 1848,
+        "reasoning": 49
+      },
+      "usd": 0.0725
+    },
+    {
+      "at": "2026-12-17T01:02:02.232Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 35,
+      "responseId": "resp_0d016794ae5a5202006b233467210487d0af718ee49b862058",
+      "tokens": {
+        "input": 3607,
+        "cachedInput": 0,
+        "output": 2117,
+        "reasoning": 76
+      },
+      "usd": 0.0815
+    },
+    {
+      "at": "2026-12-17T01:02:33.490Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 31,
+      "responseId": "resp_0dd8751b34d316dc006b23348abedc87d0b9b2a9a9cbb5b6fa",
+      "tokens": {
+        "input": 5714,
+        "cachedInput": 2816,
+        "output": 2262,
+        "reasoning": 305
+      },
+      "usd": 0.0838
+    },
+    {
+      "at": "2026-12-17T01:03:13.996Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "write:id",
+      "seconds": 40,
+      "responseId": "resp_00bf0789e1ac7839006b2334a995a487d0a6a4737772837b2f",
+      "tokens": {
+        "input": 2483,
+        "cachedInput": 0,
+        "output": 1969,
+        "reasoning": 59
+      },
+      "usd": 0.0715
+    },
+    {
+      "at": "2026-12-17T01:04:00.075Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "polish:en",
+      "seconds": 46,
+      "responseId": "resp_00ce63aaf05af630006b2334d2284c87d08d7db034573a5151",
+      "tokens": {
+        "input": 3109,
+        "cachedInput": 0,
+        "output": 1923,
+        "reasoning": 221
+      },
+      "usd": 0.0732
+    },
+    {
+      "at": "2026-12-17T01:04:29.776Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "polish:ru",
+      "seconds": 30,
+      "responseId": "resp_020da2a2ffdabb54006b2335002bcc87d0887e7d3d8fd3855a",
+      "tokens": {
+        "input": 4301,
+        "cachedInput": 0,
+        "output": 1826,
+        "reasoning": 0
+      },
+      "usd": 0.0763
+    },
+    {
+      "at": "2026-12-17T01:04:59.602Z",
+      "slug": "mushroom-truffle-oil-pizza",
+      "postDate": "2026-12-24",
+      "model": "gpt-5.5",
+      "stage": "polish:id",
+      "seconds": 30,
+      "responseId": "resp_0e32f85fbc05f67b006b23351ddee487d0834d200f01149aee",
+      "tokens": {
+        "input": 3388,
+        "cachedInput": 0,
+        "output": 1888,
+        "reasoning": 119
+      },
+      "usd": 0.0736
     }
   ]
 }
