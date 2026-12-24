@@ -1946,6 +1946,70 @@
         "reasoning": 214
       },
       "usd": 0.0797
+    },
+    {
+      "at": "2026-12-24T08:01:25.967Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "write:id",
+      "seconds": 36,
+      "responseId": "resp_06fc23c7c2eec939006b2cd132fe6c87d09c53c82a842ad79c",
+      "tokens": {
+        "input": 2423,
+        "cachedInput": 0,
+        "output": 1863,
+        "reasoning": 132
+      },
+      "usd": 0.068
+    },
+    {
+      "at": "2026-12-24T08:01:56.951Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "polish:id",
+      "seconds": 31,
+      "responseId": "resp_0b9ac81f25c35e0f006b2cd15618e087d0a0f7f93172d1ba48",
+      "tokens": {
+        "input": 3189,
+        "cachedInput": 0,
+        "output": 1952,
+        "reasoning": 261
+      },
+      "usd": 0.0745
+    },
+    {
+      "at": "2026-12-24T08:02:22.730Z",
+      "slug": "vanilla-milkshake-nusa-dua",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "polish:en",
+      "seconds": 26,
+      "responseId": "resp_0d6f8c88c121b204006b2cd1759b9c87d0875c1f7314e8cc88",
+      "tokens": {
+        "input": 3015,
+        "cachedInput": 0,
+        "output": 1775,
+        "reasoning": 143
+      },
+      "usd": 0.0683
+    },
+    {
+      "at": "2026-12-24T08:03:16.310Z",
+      "slug": "vanilla-milkshake-nusa-dua",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "polish:ru",
+      "seconds": 54,
+      "responseId": "resp_04c1af1fb0efa3d3006b2cd18ee0d887d0812004090bcfc8c5",
+      "tokens": {
+        "input": 4284,
+        "cachedInput": 0,
+        "output": 1795,
+        "reasoning": 0
+      },
+      "usd": 0.0753
     }
   ]
 }

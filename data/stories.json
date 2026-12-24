@@ -1,7 +1,357 @@
 {
-  "version": "20261217a",
+  "version": "20261224a",
   "note": "Source of truth for /stories. Edited by hand or via /admin -> Stories tab. Rendered server-side by story.php / stories.php - no build step, no JS required, so AI crawlers see full text.",
   "posts": [
+    {
+      "slug": "vanilla-milkshake-nusa-dua",
+      "date": "2026-12-31",
+      "cover": "assets/stories/vanilla-milkshake-95f6f863.webp",
+      "dish": {
+        "name": "Vanilla Milkshake",
+        "price": "45 000 IDR",
+        "menuUrl": "https://signa.dishi.rest/",
+        "syrveId": "95f6f863-3356-4ad5-a3dc-73f3aefe1c49",
+        "syrveCategory": "COLD DRINKS"
+      },
+      "tags": [
+        "vanilla-milkshake",
+        "milkshake",
+        "cold-drinks",
+        "nusa-dua",
+        "signa-cafe",
+        "bali"
+      ],
+      "sourceFacts": [
+        "Signa Cafe lists Vanilla Milkshake in the COLD DRINKS section of the menu.",
+        "The menu description for Vanilla Milkshake is \"Classic milkshake\".",
+        "The price of Vanilla Milkshake at Signa Cafe is 45 000 IDR.",
+        "Signa Cafe is at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361.",
+        "Signa Cafe is open daily from 08:00 to 23:00.",
+        "Last order at Signa Cafe is 22:30.",
+        "The Vanilla Milkshake can be ordered during Signa Cafe opening hours, subject to last order time.",
+        "Signa Cafe has an online menu and delivery page at https://signa.dishi.rest/.",
+        "The Oxford English Dictionary records the term \"milk shake\" in print in 1885.",
+        "In the late 19th century, some drinks called milk shakes in the United States contained milk, eggs, and whiskey.",
+        "Malted milk powder was developed by William Horlick and James Horlick in Wisconsin in the 1870s.",
+        "In 1922, Stephen Poplawski patented an electric drink mixer designed for making malted milk drinks.",
+        "A classic milkshake is generally made by blending milk and ice cream until cold and thick.",
+        "A vanilla milkshake is generally made with vanilla ice cream, milk, or vanilla flavoring.",
+        "Milkshakes are usually served cold in a tall glass or takeaway cup.",
+        "Common pairings for a vanilla milkshake include burgers, sandwiches, fries, and bakery desserts.",
+        "The menu description \"Classic milkshake\" indicates a cold dairy-based sweet drink.",
+        "Signa Cafe's tagline is \"Eat. Meet. Create.\""
+      ],
+      "en": {
+        "faq": [
+          {
+            "q": "Where can I get a vanilla milkshake in Nusa Dua?",
+            "a": "You can order the Vanilla Milkshake at Signa Cafe in Nusa Dua during opening hours, subject to last order time. It costs 45 000 IDR and is part of the cold drinks range."
+          },
+          {
+            "q": "Is Signa Cafe a kid-friendly place for a milkshake on the Bukit?",
+            "a": "Yes, Signa Cafe is a family cafe on the Bukit, and a classic vanilla milkshake is a kid-friendly cold drink for guests who want something sweet and dairy-based."
+          },
+          {
+            "q": "What goes well with a vanilla milkshake near Ungasan?",
+            "a": "Common pairings for a vanilla milkshake near Ungasan include burgers, sandwiches, fries, and bakery desserts. At Signa Cafe, it makes sense when you want a cold sweet drink with a simple meal or a dessert stop."
+          },
+          {
+            "q": "Can I order the Vanilla Milkshake online from Signa Cafe?",
+            "a": "Yes, Signa Cafe has an online menu and delivery page at https://signa.dishi.rest/. Availability follows cafe hours and last order time."
+          }
+        ],
+        "seoTitle": "Vanilla Milkshake in Nusa Dua",
+        "category": "Cold Drinks",
+        "description": "Vanilla Milkshake in Nusa Dua at Signa Cafe is a classic cold dairy drink for breakfast, brunch, or a sweet stop later in the day.",
+        "keywords": [
+          "vanilla milkshake",
+          "classic milkshake",
+          "cold drinks",
+          "nusa dua",
+          "bukit",
+          "ungasan",
+          "breakfast",
+          "brunch",
+          "family cafe",
+          "kid-friendly",
+          "coffee"
+        ],
+        "facts": [
+          [
+            "Origin",
+            "The Oxford English Dictionary records the term \"milk shake\" in print in 1885."
+          ],
+          [
+            "Drink style",
+            "Classic cold dairy-based sweet drink."
+          ],
+          [
+            "Key ingredient",
+            "Usually vanilla ice cream, milk, or vanilla flavoring."
+          ],
+          [
+            "Price",
+            "45 000 IDR"
+          ],
+          [
+            "Best time",
+            "Available during opening hours, subject to last order at 22:30."
+          ],
+          [
+            "Address",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ]
+        ],
+        "lead": "Vanilla Milkshake in Nusa Dua is Signa Cafe’s classic cold dairy drink: simple, sweet, and easy to pair with breakfast, brunch, or dessert.",
+        "title": "Vanilla Milkshake: the classic cold drink for a sweet stop in Nusa Dua",
+        "blocks": [
+          {
+            "h": "What the Vanilla Milkshake is at Signa Cafe",
+            "p": [
+              "The Vanilla Milkshake at Signa Cafe is a classic cold dairy-based sweet drink, the sort of order people understand without a long explanation. It is cold, sweet, and familiar, which is why it sits easily beside food instead of feeling like a separate dessert course.",
+              "The price is 45 000 IDR. For a guest deciding what to drink with a meal, the useful point is that it gives a colder and sweeter option than coffee while staying simple enough for breakfast or brunch. It also works for someone who wants a sweet finish without ordering a plated dessert.",
+              "Signa Cafe is a family cafe in Nusa Dua, on the Bukit, a short drive from the resort strip and from Ungasan. Its tagline is “Eat. Meet. Create.”, and a milkshake fits that kind of easy table: casual, familiar, and suitable when children are part of the order."
+            ]
+          },
+          {
+            "h": "A short history of the milkshake",
+            "p": [
+              "The word has a longer history than the modern diner version many people picture. The Oxford English Dictionary records the term “milk shake” in print in 1885. In the late 19th century, some drinks called milk shakes in the United States contained milk, eggs, and whiskey, so the early name did not always mean the cold ice-cream drink people usually expect now.",
+              "Another important step was malted milk. William Horlick and James Horlick developed malted milk powder in Wisconsin in the 1870s. Later, in 1922, Stephen Poplawski patented an electric drink mixer designed for making malted milk drinks. That machine history matters because the texture of a milkshake depends on blending: the drink becomes cold, thick, and smooth when the dairy base is mixed with enough force.",
+              "The Vanilla Milkshake at Signa Cafe is not presented as a malted drink. It belongs to the broader classic milkshake family, where cold dairy, sweetness, and a blended texture do the work."
+            ]
+          },
+          {
+            "h": "Why vanilla is harder than it looks",
+            "p": [
+              "A classic milkshake is generally made by blending milk and ice cream until the drink is cold and thick. A vanilla milkshake is generally made with vanilla ice cream, milk, or vanilla flavoring. Because the flavour is plain, texture carries much of the pleasure. Too thin, and it feels like sweet milk. Too stiff, and it becomes awkward to drink.",
+              "Vanilla leaves little room to hide. Stronger flavours can cover small problems, but a simple milkshake depends on the basic dairy taste, the level of sweetness, and the way the cold drink moves through a straw or from a tall glass. When those parts are in line, the drink feels comforting without needing a long list of additions.",
+              "Milkshakes are usually served cold in a tall glass or takeaway cup. That format matters for families and groups because it is easy to share, easy to carry, and easy for children to understand. Adults can treat it as a dessert drink, while children usually know exactly what they are getting."
+            ]
+          },
+          {
+            "h": "When to order it here",
+            "p": [
+              "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30, and the Vanilla Milkshake can be ordered during that window. In the morning, it is a sweet alternative to a hot drink if you are having breakfast. Around midday, it fits a casual brunch when you want something cold with a sandwich-style meal. Later in the day, it can stand in for dessert after something savoury.",
+              "Common pairings for a vanilla milkshake include burgers, sandwiches, fries, and bakery desserts. The reason is practical: cold dairy softens salty food, while vanilla stays mild enough not to take over the meal. If you are choosing for a child, it is also a straightforward kid-friendly order because the flavour is familiar and the drink is served cold.",
+              "If you still want coffee, keep the two orders separate in your mind. Coffee gives bitterness and heat; the milkshake gives sweetness and cold texture. Ordering both can make sense for a longer cafe stop, but the Vanilla Milkshake is better treated as the sweet drink, rather than something to wash food down."
+            ]
+          },
+          {
+            "h": "For dine-in, takeaway, or delivery",
+            "p": [
+              "The Vanilla Milkshake works for different cafe plans. If you are sitting down, it suits a simple meal and a slow conversation. If you are stopping briefly, it is also easy to take away because the usual serving style suits a cup as well as a glass.",
+              "For guests planning ahead, Signa Cafe has an online menu and delivery page at https://signa.dishi.rest/. That helps if you want to check the current food and drink choices before leaving, or if you are ordering for a group. The cafe has been open since 2024 and has a Google rating of 4.7 from 1426+ reviews, so many visitors already use it as a regular place to meet and eat.",
+              "There is also a regular evening offer that can fit the drink: every day from 21:00 to 23:00, bakery desserts are 30% off. The last order time still applies, so the practical window is before 22:30. If you like a sweet finish but do not want a heavy plate, a Vanilla Milkshake with a bakery dessert is an easy plan."
+            ]
+          }
+        ],
+        "coverAlt": "Vanilla Milkshake, a classic cold dairy drink at Signa Cafe"
+      },
+      "ru": {
+        "faq": [
+          {
+            "q": "Сколько стоит ванильный молочный коктейль в Signa Cafe?",
+            "a": "Ванильный молочный коктейль в Signa Cafe стоит 45 000 IDR."
+          },
+          {
+            "q": "Где заказать ванильный молочный коктейль в Нуса Дуа?",
+            "a": "В Нуса Дуа ванильный молочный коктейль можно заказать в Signa Cafe во время работы кафе с учётом времени последнего заказа."
+          },
+          {
+            "q": "Подойдёт ли ванильный молочный коктейль для визита с детьми?",
+            "a": "Да, ванильный молочный коктейль удобно брать с детьми, если им подходят холодные молочные десерты."
+          },
+          {
+            "q": "Можно ли заказать ванильный молочный коктейль из Унгасана?",
+            "a": "Меню и условия доставки в Унгасан смотрите на странице Signa Cafe: https://signa.dishi.rest/."
+          }
+        ],
+        "seoTitle": "Ванильный коктейль в Signa Cafe",
+        "category": "Напитки",
+        "description": "Ванильный молочный коктейль в Signa Cafe: холодный напиток за 45 000 IDR, для завтрака, бранча и десерта.",
+        "keywords": [
+          "ванильный молочный коктейль нуса дуа",
+          "молочный коктейль Signa Cafe",
+          "vanilla milkshake Signa Cafe",
+          "холодные напитки нуса дуа",
+          "кафе с детьми нуса дуа",
+          "семейное кафе нуса дуа",
+          "бранч нуса дуа",
+          "кофе и десерты нуса дуа",
+          "завтрак в Signa Cafe",
+          "доставка Signa Cafe"
+        ],
+        "facts": [
+          [
+            "Блюдо",
+            "Vanilla Milkshake"
+          ],
+          [
+            "Русское название",
+            "Ванильный молочный коктейль"
+          ],
+          [
+            "Цена",
+            "45 000 IDR"
+          ],
+          [
+            "Раздел",
+            "Холодные напитки"
+          ],
+          [
+            "Адрес",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Часы работы",
+            "ежедневно 08:00-23:00, последний заказ 22:30"
+          ]
+        ],
+        "lead": "Ванильный молочный коктейль в Signa Cafe - холодный напиток на молочной основе с мягкой сладостью и ароматом ванили. Его берут к выпечке, сэндвичам, бургерам или как десерт в стакане после еды.",
+        "title": "Ванильный молочный коктейль (Vanilla Milkshake) в Signa Cafe",
+        "blocks": [
+          {
+            "h": "Холодный сладкий напиток на молочной основе",
+            "p": [
+              "Ванильный молочный коктейль узнаётся сразу: холодная молочная база, густая текстура, сливочная сладость и аромат ванили. В классическом варианте для него обычно взбивают молоко с мороженым, поэтому напиток получается плотнее обычного молока и ближе к десерту.",
+              "В Signa Cafe ванильный молочный коктейль стоит 45 000 IDR. Такой напиток подходит тем, кто хочет заказать что-то холодное и сладкое, но без фруктовой кислоты, шоколадной горечи или газировки. Его удобно пить отдельно, брать к еде или оставить на конец обеда вместо десерта.",
+              "По настроению это спокойный выбор для семейного кафе: он понятен взрослым, часто нравится детям и не требует долгого выбора за столом. Если вы пришли с детьми после прогулки по Нуса Дуа, коктейль легко вписывается в заказ рядом с выпечкой или более сытными блюдами."
+            ]
+          },
+          {
+            "h": "Что даёт ваниль в молочном коктейле",
+            "p": [
+              "Ваниль в таком коктейле работает мягко. Она добавляет тёплый кондитерский аромат, но сам напиток остаётся холодным, густым и молочным. За счёт взбивания молоко и мороженое дают ровную текстуру, которую удобно пить через трубочку или небольшими глотками между блюдами.",
+              "С бургерами, сэндвичами и картофелем фри ванильный коктейль хорош за счёт контраста сладкого и солёного. Плотная еда кажется мягче, а холодный напиток освежает после жареного. К выпечке он тоже подходит: получается сладкая пара, особенно когда кофе уже был утром или просто хочется обойтись без кофейной горечи.",
+              "Его можно заказать на завтрак, если хочется напиток с десертным характером, или во время бранча, когда на столе стоят разные блюда и каждый выбирает своё. Коктейль не перебивает простую еду резким вкусом, поэтому рядом с ним легко оставить и сэндвич, и картофель, и булочку."
+            ]
+          },
+          {
+            "h": "Короткая история молочного коктейля",
+            "p": [
+              "Оксфордский словарь английского языка фиксирует термин «молочный коктейль» в печати в 1885 году. Тогда напиток ещё не был привычным стаканом молока с мороженым: в США в конце XIX века некоторые варианты с таким названием содержали молоко, яйца и виски. Позднее формат изменился, и молочный коктейль стали связывать прежде всего с холодным сладким напитком.",
+              "На развитие жанра повлияли технологические детали. Сухое солодовое молоко в 1870-х годах разработали Уильям Хорлик и Джеймс Хорлик в Висконсине. В 1922 году Стивен Поплавски запатентовал электрический миксер для напитков, предназначенный для приготовления солодовых молочных напитков. Взбивать стало проще, а густая холодная текстура стала привычной.",
+              "Современная классика намного лаконичнее ранних версий: молоко, мороженое, холод и плотность. Ванильная версия остаётся одной из самых спокойных, потому что не уводит вкус к фруктам или шоколаду. В центре здесь молочная сладость и знакомый аромат ванили."
+            ]
+          },
+          {
+            "h": "Когда заказать в Signa Cafe",
+            "p": [
+              "Signa Cafe работает ежедневно с 08:00 до 23:00, последний заказ принимают в 22:30. Ванильный молочный коктейль можно взять днём, после основного блюда или вечером, когда хочется холодного десерта в стакане.",
+              "Кафе находится по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Гостям в Нуса Дуа удобно зайти за напитком по пути или заранее проверить заказ с собой. Если едете с Букита, сначала загляните в онлайн-меню Signa Cafe, там же можно оформить доставку: https://signa.dishi.rest/.",
+              "Фраза бренда Eat. Meet. Create. хорошо описывает обычный сценарий визита: поесть, встретиться, спокойно посидеть за столом. Ванильный коктейль здесь можно поставить рядом с плотной едой, выпечкой или напитками для компании. Он особенно выручает, когда за столом кто-то берёт кофе, а кому-то хочется холодного молочного вкуса."
+            ]
+          },
+          {
+            "h": "Кому подойдёт этот коктейль",
+            "p": [
+              "Ванильный молочный коктейль стоит выбрать тем, кто любит классические молочные вкусы и не ищет яркой фруктовой кислинки. Он может заменить десерт после еды или дополнить сытный заказ. Благодаря спокойной ванили напиток легко сочетать с выпечкой, картофелем фри или сэндвичем.",
+              "Для визита с детьми это удобный вариант, если семье подходят молочные продукты. Взрослым он может напомнить знакомый с детства формат, детям обычно понятны сладость, холод и сливочная текстура. При индивидуальных ограничениях по молоку лучше выбрать другой напиток, а в остальных случаях это простой густой коктейль для тех моментов, когда хочется сладкого без отдельной тарелки десерта."
+            ]
+          }
+        ],
+        "coverAlt": "Ванильный молочный коктейль Vanilla Milkshake в Signa Cafe"
+      },
+      "id": {
+        "faq": [
+          {
+            "q": "Berapa harga Vanilla Milkshake di Signa Cafe?",
+            "a": "Harga Vanilla Milkshake di Signa Cafe adalah 45 000 IDR. Minuman dingin ini bisa dipesan selama jam buka, dengan memperhatikan waktu pesanan terakhir."
+          },
+          {
+            "q": "Di mana bisa pesan Vanilla Milkshake di Nusa Dua?",
+            "a": "Vanilla Milkshake bisa dipesan di Signa Cafe di Nusa Dua. Alamat resminya Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361."
+          },
+          {
+            "q": "Apakah Vanilla Milkshake cocok setelah dari Bukit?",
+            "a": "Vanilla Milkshake cocok dipesan setelah beraktivitas di Bukit jika Anda ingin minuman dingin yang lembut. Pilihan ini juga mudah dipasangkan dengan burger, roti lapis, kentang goreng, atau kue dan roti manis."
+          },
+          {
+            "q": "Sampai jam berapa Vanilla Milkshake bisa dipesan?",
+            "a": "Vanilla Milkshake bisa dipesan saat Signa Cafe buka, dengan pesanan terakhir pukul 22:30. Signa Cafe buka setiap hari pukul 08:00-23:00."
+          }
+        ],
+        "seoTitle": "Vanilla Milkshake di Signa Cafe Nusa Dua",
+        "category": "Minuman dingin",
+        "description": "Vanilla Milkshake di Signa Cafe Nusa Dua: milkshake klasik dingin, 45 000 IDR, cocok dengan burger, kentang goreng, roti lapis, atau kue.",
+        "keywords": [
+          "vanilla milkshake nusa dua",
+          "milkshake vanila bali",
+          "minuman dingin nusa dua",
+          "signa cafe vanilla milkshake",
+          "milkshake klasik bali",
+          "kafe keluarga nusa dua",
+          "brunch nusa dua",
+          "kopi dan milkshake nusa dua",
+          "ramah anak nusa dua",
+          "cafe bukit bali"
+        ],
+        "facts": [
+          [
+            "Nama menu",
+            "Vanilla Milkshake"
+          ],
+          [
+            "Harga",
+            "45 000 IDR"
+          ],
+          [
+            "Bagian menu",
+            "COLD DRINKS"
+          ],
+          [
+            "Alamat",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Jam buka",
+            "08:00-23:00 setiap hari, pesanan terakhir 22:30"
+          ],
+          [
+            "Menu online dan delivery",
+            "https://signa.dishi.rest/"
+          ]
+        ],
+        "lead": "Vanilla Milkshake di Signa Cafe membawa rasa yang akrab untuk jeda santai di Nusa Dua. Minuman ini cocok saat ingin yang dingin, manis, dan lebih lembut daripada jus atau kopi.",
+        "title": "Vanilla Milkshake: Minuman Klasik Dingin di Signa Cafe Nusa Dua",
+        "blocks": [
+          {
+            "h": "Milkshake vanila untuk jeda santai",
+            "p": [
+              "Ada minuman yang dipilih karena rasanya sudah dikenal. Vanilla Milkshake termasuk jenis itu. Di Signa Cafe, minuman ini berada di bagian COLD DRINKS dengan harga 45 000 IDR. Karakternya jelas: dingin, manis, lembut, dan mudah diminum kapan saja saat ingin jeda dari makanan gurih atau minuman yang lebih ringan.",
+              "Milkshake vanila klasik umumnya memakai susu, es krim vanila, atau perisa vanila yang diblender sampai dingin dan kental. Rasa yang dicari bukan rasa yang ramai, melainkan manis yang akrab dan tekstur yang terasa lebih penuh daripada susu biasa. Karena itu, Vanilla Milkshake mudah masuk ke banyak momen: setelah makan, saat brunch, atau ketika ingin minuman penutup tanpa memesan dessert terpisah.",
+              "Di kawasan Nusa Dua, pilihan seperti ini praktis untuk meja keluarga. Signa Cafe membawa tagline Eat. Meet. Create., dan suasananya masuk akal untuk tamu yang mencari kafe keluarga. Untuk orang tua yang datang bersama anak, kata ramah anak sering jadi pertimbangan saat memilih tempat makan; milkshake vanila termasuk minuman yang mudah dikenali banyak usia tanpa perlu penjelasan panjang."
+            ]
+          },
+          {
+            "h": "Dari minuman lama ke gelas modern",
+            "p": [
+              "Milkshake punya sejarah panjang. Oxford English Dictionary mencatat istilah milk shake sudah muncul dalam cetakan pada 1885. Pada akhir abad ke-19 di Amerika Serikat, sebagian minuman yang disebut milk shake berisi susu, telur, dan whiskey. Maknanya lalu berubah mengikuti kebiasaan minum dan perkembangan alat dapur.",
+              "Jejak penting lain datang dari susu malt. Bubuk susu malt dikembangkan oleh William Horlick dan James Horlick di Wisconsin pada 1870-an. Lalu pada 1922, Stephen Poplawski mematenkan alat pencampur minuman listrik yang dirancang untuk membuat minuman susu malt. Dari perkembangan itu, milkshake makin dekat dengan bentuk yang dikenal sekarang: minuman dingin yang diblender dan punya badan lebih tebal daripada susu biasa.",
+              "Vanilla Milkshake berada di sisi paling mudah dari cerita tersebut. Vanila memberi arah rasa yang jelas, sementara suhu dingin membuatnya enak diminum di cuaca Bali. Biasanya milkshake disajikan dalam gelas tinggi atau wadah untuk dibawa pulang, jadi tetap cocok untuk duduk lama di kafe maupun untuk pesanan yang lebih praktis."
+            ]
+          },
+          {
+            "h": "Cocok dengan burger, roti lapis, dan kentang goreng",
+            "p": [
+              "Vanilla Milkshake punya rasa yang netral dalam arti baik. Ia cukup manis untuk berdiri sendiri, tetapi tidak terlalu tajam sampai sulit dipasangkan dengan makanan. Pasangan yang umum untuk milkshake vanila antara lain burger, roti lapis, kentang goreng, serta kue dan roti manis. Rasa asin dari kentang goreng atau isi roti lapis membuat rasa vanila terasa lebih bulat, sementara kue membawa arah manis yang sejalan.",
+              "Untuk tamu yang datang mencari sarapan, pilihan minuman biasanya bergerak antara kopi, jus, atau sesuatu yang lebih mengenyangkan. Vanilla Milkshake berada di jalur berbeda: lebih cocok sebagai minuman manis dingin setelah makanan utama. Dalam konteks brunch, ia pas untuk meja yang santai, terutama ketika satu orang memilih makanan gurih dan yang lain ingin sesuatu yang terasa seperti dessert ringan.",
+              "Minuman ini juga tidak harus dilihat sebagai pilihan anak-anak saja. Banyak orang dewasa memesan milkshake karena teksturnya, bukan hanya karena manisnya. Saat makan siang terasa cukup berat, milkshake vanila bisa menjadi penutup yang mudah dipahami. Saat mampir sore, ia bisa menggantikan kue bila tidak ingin porsi tambahan."
+            ]
+          },
+          {
+            "h": "Memesan di Signa Cafe",
+            "p": [
+              "Signa Cafe berlokasi di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Kafe ini buka sejak 2024 dan buka setiap hari pukul 08:00-23:00, dengan pesanan terakhir pukul 22:30. Vanilla Milkshake bisa dipesan selama jam operasional tersebut, mengikuti waktu pesanan terakhir.",
+              "Lokasinya berada di area Nusa Dua yang mudah dimasukkan ke rencana makan setelah bergerak dari Bukit atau Ungasan. Jika ingin mengecek pilihan sebelum datang, Signa Cafe menyediakan menu online dan delivery di https://signa.dishi.rest/. Untuk kontak langsung, nomor teleponnya +62 896 540 27190, dan akun Instagramnya @signa.cafe.",
+              "Dalam pencarian tempat makan, Signa Cafe juga sering masuk kategori kafe keluarga. Rating Google tercatat 4.7 dari 1426+ ulasan. Untuk Vanilla Milkshake, alasan memesannya sederhana: rasa vanila yang dikenal luas, tekstur dingin yang lembut, dan pasangan makanan yang fleksibel. Di antara kopi pagi, brunch siang, atau makan malam santai, minuman ini mengisi ruang yang sering dibutuhkan di meja: sesuatu yang manis, dingin, dan tidak rumit."
+            ]
+          }
+        ],
+        "coverAlt": "Vanilla Milkshake dingin di Signa Cafe Nusa Dua"
+      }
+    },
     {
       "slug": "mushroom-truffle-oil-pizza-nusa-dua",
       "date": "2026-12-24",
