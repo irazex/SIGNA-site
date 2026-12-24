@@ -590,6 +590,13 @@ export async function recoverBilledDraft({ key, dish, date, draft, site, promos,
 // ---------- validation ----------
 const wordsOf = (b) => [b.lead, ...b.blocks.flatMap((x) => [x.h, ...x.p])].join(" ").split(/\s+/).filter(Boolean).length;
 
+// Russian declines: "для семейного кафе" carries the search term as well as
+// "семейное кафе" does. On 24.12.2026 the literal match rejected a sound RU
+// Vanilla Milkshake twice and the post for 31.12 was not written. Kept here,
+// not in story-prompt.mjs: that file's hash is part of the draft fingerprint.
+const INFLECTED = { "семейное кафе": /(?<![а-яё])семейн(?:ое|ого|ому|ым|ом)\s+кафе(?![а-яё])/ };
+const hasTerm = (low, term) => INFLECTED[term]?.test(low) ?? low.includes(term);
+
 export function validate(post, langs = opts.langs, menuName = post.dish?.name) {
   const issues = [];
   for (const lang of langs) {
@@ -627,7 +634,7 @@ export function validate(post, langs = opts.langs, menuName = post.dish?.name) {
       .reduce((n, g) => n + (lowNoAddr.match(new RegExp(g.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length, 0);
     if (secondaryCount > 3) issues.push(`${tag}: ${secondaryCount} mentions of the side districts, cap is 3`);
 
-    const posMiss = POSITIONING[lang].filter((t) => !low.includes(t.toLowerCase()));
+    const posMiss = POSITIONING[lang].filter((t) => !hasTerm(low, t.toLowerCase()));
     if (posMiss.length) issues.push(`${tag}: positioning terms missing: ${posMiss.join(", ")}`);
 
     const w = wordsOf(b);
