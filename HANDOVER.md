@@ -56,7 +56,7 @@
   2. в `data/stories.json` на VPS появился пост на 2026-09-17?
   3. в Telegram («SIGNA AI. Managers», топик 12613) пришли два сообщения - анонс и
      черновик для Google Business Profile?
-  4. `git push` в логе упал - это ожидаемо, токена нет (см. TASKS.md).
+  4. коммит крона дошёл до GitHub? С 24.12.2026 отправка с VPS работает. Строка `push unavailable` в логе теперь означает сбой, см. «Доступы».
 
 ### 2.2 Ответы на отзывы Google - крон в Routines приложения
 
@@ -95,7 +95,8 @@
 | FTP / cPanel (`aqq17894`) | пароль в `~/.razex-creds/signa-ftp.txt`, хост `atlas.multihost.cloud`, путь `/home/aqq17894/signa.cafe/` |
 | Админка `/admin` | своя форма на PHP-сессии, логины `razex` и `admin`, пароль в `~/.razex-creds/signa-admin.txt`, bcrypt-хэши в `/.admin-auth.php` на хосте |
 | VPS | `ssh balilikko` (Tailscale), клон `/home/razex/signa-cafe-repo` |
-| GitHub | `irazex/signa-cafe`, ветка `main` |
+| GitHub | `irazex/SIGNA-site`, ветка `main` |
+| Отправка с VPS в GitHub | ключ развёртывания `VPS stories cron (signa-cafe-deploy)` с правом записи только в этот репозиторий, на VPS лежит в `~/.ssh/signa-cafe-deploy`. Чтение идёт по HTTPS без ключа, отправка по SSH (`pushurl` и `core.sshCommand` в клоне). Проверка: `git push --dry-run origin main`. Отозвать: Settings → Deploy keys |
 | Telegram | «SIGNA AI. Managers» `-1003008104766`, топик `12613`, бот `@inmyrest_report_bot` |
 
 SSH на хостинге нет и не будет - только FTP.
@@ -127,8 +128,8 @@ SSH на хостинге нет и не будет - только FTP.
 ## 6. Что открыто
 
 Живой список - в [TASKS.md](TASKS.md). Коротко: ждём одобрения Google на Business Profile
-API (до тех пор посты и ответы идут через браузер и Telegram) и одну команду владельца,
-чтобы включить `git push` с VPS. Всё остальное в работе не блокировано.
+API (до тех пор посты и ответы идут через браузер и Telegram). Всё остальное в работе
+не блокировано.
 
 ## 7. Старт за 5 минут
 
