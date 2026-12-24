@@ -63,6 +63,16 @@ test('Russian language and cringe gates remain active', () => {
   assert(issues.some(x => x.includes('dead construction')));
 });
 
+test('RU family cafe term counts in any singular case, but not when it is absent', () => {
+  const post = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/stories.json'))).posts.find(p => p.ru);
+  const missing = (phrase) => {
+    const copy = JSON.parse(JSON.stringify(post).replace(/семейн[а-яё]+ кафе/gi, phrase));
+    return validate(copy, ['ru']).some(x => x.includes('positioning terms missing: семейное кафе'));
+  };
+  for (const ok of ['семейное кафе', 'семейного кафе', 'семейному кафе', 'семейным кафе', 'семейном кафе']) assert.equal(missing(ok), false, ok);
+  for (const bad of ['семейное место', 'семейные кафе', 'несемейное кафе', 'уютное кафе']) assert.equal(missing(bad), true, bad);
+});
+
 test('the worst possible next response is reserved inside day/month/run limits', () => {
   const ceiling = requestCeiling({ messages: [{ content: 'Привет' }], jsonSchema: {}, maxTokens: 16000, model: 'gpt-5.5', rates: { models: { 'gpt-5.5': { input: 5, output: 30 } } } });
   assert(ceiling > .48);
