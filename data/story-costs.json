@@ -1882,6 +1882,70 @@
         "reasoning": 119
       },
       "usd": 0.0736
+    },
+    {
+      "at": "2026-12-24T01:00:35.123Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "brief",
+      "seconds": 19,
+      "responseId": "resp_01e49e5a5c8fb143006b2c6ea345d087d0a47f75ca47b17f5d",
+      "tokens": {
+        "input": 1037,
+        "cachedInput": 0,
+        "output": 474,
+        "reasoning": 75
+      },
+      "usd": 0.0194
+    },
+    {
+      "at": "2026-12-24T01:01:05.611Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 30,
+      "responseId": "resp_064c38594c3cc843006b2c6eb413ec87d08431997a24ad3a55",
+      "tokens": {
+        "input": 3354,
+        "cachedInput": 0,
+        "output": 1771,
+        "reasoning": 56
+      },
+      "usd": 0.0699
+    },
+    {
+      "at": "2026-12-24T01:01:48.235Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 43,
+      "responseId": "resp_0037cbc91d0e7a58006b2c6ed1b8a087d08a70f93009bd6910",
+      "tokens": {
+        "input": 3547,
+        "cachedInput": 0,
+        "output": 2033,
+        "reasoning": 100
+      },
+      "usd": 0.0787
+    },
+    {
+      "at": "2026-12-24T01:02:18.091Z",
+      "slug": "vanilla-milkshake",
+      "postDate": "2026-12-31",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 30,
+      "responseId": "resp_0307b85290865182006b2c6efc577887d09b5b9ed6908d835b",
+      "tokens": {
+        "input": 5571,
+        "cachedInput": 2816,
+        "output": 2152,
+        "reasoning": 214
+      },
+      "usd": 0.0797
     }
   ]
 }
