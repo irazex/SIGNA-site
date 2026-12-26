@@ -1,10 +1,13 @@
 # Signa Cafe release queue
 
-## signa-id-omg-indexing-20261226 - READY 2026-12-26
+## signa-id-omg-indexing-20261226
 
-- Сокращён поисковый заголовок индонезийской статьи про напиток OMG. Живой тест Bing нашёл длинный title и подтвердил, что страница доступна для индексации.
-- Bing сохранил английский canonical индонезийской главной после обхода 28 ноября. В живом тесте от 26 декабря он получил правильный canonical на /?lang=id.
-- После выпуска сверить заголовок и языковые переходы на сайте. Отправить главную и статью в Bing, статью в Google Search Console.
+- **DONE**, 26 декабря 2026 WITA. Выпущен [PR #48](https://github.com/irazex/SIGNA-site/pull/48), main e606bc54f8b420b3f7a8ea277a4781963eee6614. Заголовок индонезийской статьи про OMG сократился с 71 до 59 символов. Независимое ревью прошло. Тесты Stories и крона прошли, все 15 записей прошли проверку данных.
+- По FTPS и HTTPS сошлась контрольная сумма Stories bd5d6e9dc476f4283aea94c21cfb981a14d26f9c85f012f7b3b89659c79694d9. Число записей осталось 15, в карте 60 адресов. Chrome подтвердил полную загрузку при переходе на /?lang=id и /stories/id/omg-cold-drink-nusa-dua. Обе страницы отдают HTTP 200 со своим canonical.
+- В живом тесте Bing у статьи исчезло замечание к заголовку. Bing подтвердил отправку [главной ID](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252F%253Flang%253Did) и [статьи](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252Fstories%252Fid%252Fomg-cold-drink-nusa-dua). Google добавил [статью](https://search.google.com/search-console/inspect?resource_id=sc-domain%3Asigna.cafe&id=l4FQa7OQzXFFAfCrdFQe9A) в приоритетную очередь. У Google главная ID уже в индексе со своим canonical.
+- За 15 минут 19 секунд прошло 16 проверок без ошибок. В журнале хостинга с 15:54:12 до 16:09:54 WITA зафиксировано 62 ответа HTTP 200 по двум страницам, карте и файлу Stories. Ответов 5xx не было.
+- После отправки Bing ещё показывал сохранённые ноябрьские обходы. В Google статья пока вне индекса. Повторная проверка индексации Signa назначена на 30 декабря.
+- Копия для отката в закрытой папке хостинга .signa-id-omg-rollback-e606bc54f8b4-20261226T075412Z/stories.json.
 
 ## signa-localized-indexing-20261216
 
