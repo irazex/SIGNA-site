@@ -5,6 +5,13 @@
 
 ## 🟡 В работе
 
+- [x] **26.12.2026. Повторный обход четырёх языковых страниц в Bing.**
+  Bing обнаружил четыре адреса 4 декабря. Перед отправкой в отчёте индекса не было даты обхода.
+  Живой тест Bing прошёл по всем четырём адресам. Каждый ответил HTTP 200 со своим canonical, а в HTML и карте сайта есть взаимные hreflang.
+  В Chrome при смене языка загрузился новый документ с нужным языком заголовка. Для этих страниц достаточно запроса на повторный обход.
+  Bing подтвердил все четыре запроса. Повторная сверка Signa назначена на 30 декабря.
+  [Меню RU](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252Fmenu.html%253Flang%253Dru) · [Контакты RU](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252Fvisit.html%253Flang%253Dru) · [О кафе ID](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252Fabout.html%253Flang%253Did) · [Контакты ID](https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fsigna.cafe%2F&urlToInspect=https%253A%252F%252Fsigna.cafe%252Fvisit.html%253Flang%253Did)
+
 - [x] **16.12.2026 — повторный обход восьми языковых страниц Google.** Добавлены прямые ссылки на главную, меню, «О нас» и контакты на русском и индонезийском. Выпуск `546e352` на рабочем сайте, переходы с полной перезагрузкой проверены. Search Console принял все восемь запросов и карту сайта. Наблюдение за сайтом завершено, статусы индексации ждут обхода Google. [PR #43](https://github.com/irazex/SIGNA-site/pull/43) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-localized-indexing-20261216).
 
 - [x] **10.12.2026 — просмотры и глубина по каждой странице в админке.** Владелец попросил видеть в админке, сколько раз открывали каждую страницу и как далеко её читали. Счётчик теперь стоит и на Stories, постах и `/pizza`, все страницы шлют отметки 25, 50, 75 и 100 %, во вкладке Analytics появилась таблица по страницам. Устройство и инварианты: [docs/agents/analytics.md](docs/agents/analytics.md). Выпущено 10.12 из main `3153d4b`, на живом журнале проверено, что события доходят и сводка считается. [PR #39](https://github.com/irazex/SIGNA-site/pull/39) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-page-stats-20261210).
