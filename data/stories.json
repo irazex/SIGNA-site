@@ -1,7 +1,361 @@
 {
-  "version": "20261224a",
+  "version": "20261231a",
   "note": "Source of truth for /stories. Edited by hand or via /admin -> Stories tab. Rendered server-side by story.php / stories.php - no build step, no JS required, so AI crawlers see full text.",
   "posts": [
+    {
+      "slug": "salmon-creamy-pasta-nusa-dua",
+      "date": "2027-01-07",
+      "cover": "assets/stories/salmon-creamy-pasta-096df181.webp",
+      "dish": {
+        "name": "Salmon Creamy Pasta",
+        "price": "90 000 IDR",
+        "menuUrl": "https://signa.dishi.rest/",
+        "syrveId": "096df181-9c1c-4666-a539-6bfb765d79fe",
+        "syrveCategory": "MAINS"
+      },
+      "tags": [
+        "salmon",
+        "pasta",
+        "fettuccine",
+        "mains",
+        "nusa-dua",
+        "cream-sauce"
+      ],
+      "sourceFacts": [
+        "Signa Cafe lists Salmon Creamy Pasta in the MAINS section.",
+        "Signa Cafe's menu description for Salmon Creamy Pasta is: home-made fettuccine, cream sauce, salmon, tomato, oregano, parmesan.",
+        "The price of Salmon Creamy Pasta at Signa Cafe is 90 000 IDR.",
+        "Signa Cafe is at Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361.",
+        "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30.",
+        "Salmon Creamy Pasta can fit guests who eat fish and dairy, based on the menu description.",
+        "Salmon Creamy Pasta is not suitable for a dairy-free meal, based on the cream sauce and parmesan in the menu description.",
+        "Fettuccine is a flat ribbon-shaped pasta associated with Roman and Tuscan cooking.",
+        "The Italian word fettuccine means “little ribbons.”",
+        "Alfredo di Lelio served fettuccine with butter and parmesan at his Rome restaurant Alfredo alla Scrofa, which opened in 1914.",
+        "Mary Pickford and Douglas Fairbanks ate at Alfredo alla Scrofa in Rome in 1920 and helped make fettuccine Alfredo known in the United States.",
+        "Traditional Roman fettuccine Alfredo is made by emulsifying butter, parmesan and hot pasta water with cooked fettuccine.",
+        "Cream is common in many international versions of fettuccine Alfredo and other creamy pasta dishes, but it is not part of the traditional Roman butter-and-parmesan version.",
+        "Fresh fettuccine is usually cooked in salted boiling water until just tender, then finished briefly in the sauce so the pasta and sauce combine.",
+        "Creamy salmon pasta is generally made by cooking salmon separately or in pieces, preparing a cream-based sauce, and combining the sauce with cooked pasta.",
+        "Tomato can add acidity to cream-based pasta sauces, while oregano is commonly used as a dried herb in tomato and Mediterranean-style sauces.",
+        "Parmesan is commonly grated into or over pasta sauces to add salt and umami.",
+        "Creamy salmon pasta is commonly paired with a green salad, bread, or a non-sweet drink."
+      ],
+      "en": {
+        "faq": [
+          {
+            "q": "Where can I eat creamy salmon pasta in Nusa Dua?",
+            "a": "You can eat Salmon Creamy Pasta at Signa Cafe in Nusa Dua. It is made with home-made fettuccine, cream sauce, salmon, tomato, oregano and parmesan, and it costs 90 000 IDR."
+          },
+          {
+            "q": "Is Signa Cafe a family cafe near Ungasan for pasta?",
+            "a": "Yes, Signa Cafe is a family cafe within reach of Ungasan, and Salmon Creamy Pasta suits guests who eat fish and dairy. It can also work for a kid-friendly lunch or early dinner if your child likes creamy pasta and salmon."
+          },
+          {
+            "q": "What time is good for brunch on the Bukit at Signa Cafe?",
+            "a": "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30, so brunch is easy to plan. For Salmon Creamy Pasta, late morning or lunch is a good fit when you want something more filling than breakfast."
+          },
+          {
+            "q": "Is Salmon Creamy Pasta dairy-free?",
+            "a": "No, Salmon Creamy Pasta is not suitable for a dairy-free meal. The menu description includes cream sauce and parmesan."
+          }
+        ],
+        "seoTitle": "Salmon Creamy Pasta in Nusa Dua",
+        "category": "Mains",
+        "description": "Salmon Creamy Pasta in Nusa Dua with home-made fettuccine, cream sauce, salmon, tomato, oregano and parmesan at Signa Cafe.",
+        "keywords": [
+          "salmon creamy pasta",
+          "nusa dua pasta",
+          "bukit cafe",
+          "ungasan cafe",
+          "family cafe",
+          "kid-friendly",
+          "brunch",
+          "breakfast",
+          "coffee",
+          "fettuccine",
+          "creamy salmon pasta",
+          "signa cafe"
+        ],
+        "facts": [
+          [
+            "Address",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Origin",
+            "Fettuccine is a flat ribbon-shaped pasta associated with Roman and Tuscan cooking"
+          ],
+          [
+            "Year",
+            "Alfredo alla Scrofa opened in Rome in 1914"
+          ],
+          [
+            "Key ingredient",
+            "Home-made fettuccine with salmon, cream sauce, tomato, oregano and parmesan"
+          ],
+          [
+            "Price",
+            "90 000 IDR"
+          ],
+          [
+            "Hours",
+            "08:00-23:00 daily, last order 22:30"
+          ]
+        ],
+        "lead": "Salmon Creamy Pasta in Nusa Dua is a creamy main at Signa Cafe, built on home-made fettuccine with salmon, tomato, oregano and parmesan.",
+        "title": "Salmon Creamy Pasta in Nusa Dua: home-made fettuccine with salmon and cream",
+        "blocks": [
+          {
+            "h": "A creamy pasta built on fettuccine",
+            "p": [
+              "Salmon Creamy Pasta sits in the MAINS section at Signa Cafe, which makes sense for the way it eats. This is a full plate rather than a light snack, with ribbons of pasta, fish and a rich sauce. It is the sort of order to make when lunch needs to feel settled, or when dinner calls for something familiar and filling.",
+              "The flat shape matters. A ribbon gives a thick sauce more surface to hold than a thin strand would, so the pasta carries the sauce well instead of leaving it at the bottom of the plate. With this style of pasta, the cook has to keep enough movement in the pan for the strands to stay loose, because heavy sauce can quickly make them clump if it is left to sit."
+            ]
+          },
+          {
+            "h": "The history behind the ribbons",
+            "p": [
+              "Fettuccine is a flat ribbon-shaped pasta associated with Roman and Tuscan cooking. The Italian word means “little ribbons,” which is plain and useful because it describes the shape without dressing it up.",
+              "The best-known story comes from Rome. Alfredo di Lelio served a version with butter and hard cheese at his restaurant Alfredo alla Scrofa, which opened in 1914. In 1920, Mary Pickford and Douglas Fairbanks ate there and helped make the style known in the United States.",
+              "That Roman preparation is its own thing. Traditional Roman fettuccine Alfredo is made by emulsifying butter, grated cheese and hot pasta water with cooked ribbons until glossy. Many international versions moved toward richer dairy-based sauces, and Salmon Creamy Pasta belongs to that wider, more flexible family rather than to the strict Roman version."
+            ]
+          },
+          {
+            "h": "How creamy salmon pasta usually comes together",
+            "p": [
+              "Fresh ribbons are usually cooked in salted boiling water until just tender, then finished briefly in the sauce. That last minute in the pan is where texture is decided. If the sauce is too loose, it slips away; if it is reduced too hard, the plate becomes heavy.",
+              "For this kind of pasta, the fish is usually cooked separately or added in pieces near the end. The timing matters because fish dries out faster than many people expect, while a dairy-rich sauce thickens as it stands. A good plate keeps the fish distinct and lets the pasta carry the sauce cleanly.",
+              "This style also suits a non-sweet drink. Earlier in the day, coffee can make sense, especially for someone easing from breakfast into a later meal. At lunch or dinner, something plain and cold is usually easier with a creamy main than a sweet drink."
+            ]
+          },
+          {
+            "h": "Who should order it at Signa Cafe",
+            "p": [
+              "Salmon Creamy Pasta suits guests who eat fish and dairy. If someone at the table avoids dairy, they should choose something else, because this is a rich pasta by design. For everyone else, it is a clear main-course order rather than a side to share around the table.",
+              "For families, the shape and creamy style can be approachable. A child who already likes creamy pasta may find it familiar, while the fish makes it more substantial than a plain cheese pasta. Signa Cafe is a family cafe, so it can be a kid-friendly choice when the table wants one steady order among several different appetites.",
+              "The price is 90 000 IDR. For guests looking for pasta in Nusa Dua, or driving across the Bukit from Ungasan, that gives a clear idea of where it sits as a main."
+            ]
+          },
+          {
+            "h": "When to come and what to drink with it",
+            "p": [
+              "Signa Cafe is open daily from 08:00 to 23:00, with last order at 22:30. Since the cafe starts early, you can come for breakfast, but this pasta usually makes more sense for brunch, lunch or dinner. If you arrive between 08:00 and 09:00, the current offer is free coffee with any order, which may suit an early stop.",
+              "Creamy pasta is easier to enjoy when you have time to sit. It is built around ribbons, sauce and fish, so it belongs at the table rather than in a hurry between plans. On the Bukit, that can be useful after a morning of errands, before an afternoon drive, or when a group wants one simple main that feels familiar.",
+              "If you want something alongside it, keep the rest of the order quiet. A green salad, bread or a plain cold drink will usually sit better with a rich plate than another sweet or heavy choice. That way the meal stays comfortable from the first few bites to the end."
+            ]
+          }
+        ],
+        "coverAlt": "Salmon Creamy Pasta with fettuccine, salmon, tomato, oregano and parmesan"
+      },
+      "ru": {
+        "faq": [
+          {
+            "q": "Где в Нуса Дуа попробовать сливочную пасту с лососем?",
+            "a": "В Signa Cafe в Нуса Дуа можно заказать сливочную пасту с лососем на домашнем феттучине. Кафе находится по адресу Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361."
+          },
+          {
+            "q": "Подойдёт ли паста с лососем гостям на Буките?",
+            "a": "Да, подойдёт гостям на Буките, которые едят рыбу и молочные продукты. В блюде есть сливочный соус и пармезан, поэтому для безмолочного питания оно не подходит."
+          },
+          {
+            "q": "Сколько стоит паста с лососем в Signa Cafe?",
+            "a": "Паста с лососем в Signa Cafe стоит 90 000 IDR. Её удобно брать как горячее блюдо на обед или ужин."
+          },
+          {
+            "q": "Что пить с пастой с лососем?",
+            "a": "Со сливочной пастой с лососем обычно выбирают несладкий напиток. Днём к ней можно взять кофе, а к тарелке добавить зелёный салат или хлеб."
+          }
+        ],
+        "seoTitle": "Сливочная паста с лососем в Signa Cafe",
+        "category": "Основные блюда",
+        "description": "Домашнее феттучине со сливочным соусом, лососем, томатом, орегано и пармезаном в Signa Cafe в Нуса Дуа.",
+        "keywords": [
+          "сливочная паста с лососем нуса дуа",
+          "паста с лососем Signa Cafe",
+          "феттучине с лососем бали",
+          "где поесть пасту в нуса дуа",
+          "паста с рыбой и сливками",
+          "семейное кафе нуса дуа",
+          "паста на буките",
+          "ужин с детьми нуса дуа",
+          "бранч и кофе Signa Cafe",
+          "основные блюда Signa Cafe"
+        ],
+        "facts": [
+          [
+            "Блюдо",
+            "Сливочная паста с лососем"
+          ],
+          [
+            "Состав",
+            "Домашнее феттучине, сливочный соус, лосось, томат, орегано, пармезан"
+          ],
+          [
+            "Цена",
+            "90 000 IDR"
+          ],
+          [
+            "Кому подойдёт",
+            "Гостям, которые едят рыбу и молочные продукты"
+          ],
+          [
+            "Адрес",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Часы работы",
+            "Ежедневно 08:00-23:00, последний заказ в 22:30"
+          ]
+        ],
+        "lead": "Сливочная паста с лососем в Signa Cafe - сытная горячая тарелка на домашнем феттучине. Её можно заказать на обед, ранний ужин или поздний бранч, когда после завтрака уже хочется чего-то плотнее.",
+        "title": "Сливочная паста с лососем (Salmon Creamy Pasta)",
+        "blocks": [
+          {
+            "h": "Паста для спокойного обеда или ужина",
+            "p": [
+              "В основе этой пасты - домашнее феттучине, сливочный соус, лосось, томат, орегано и пармезан. Плоские ленты хорошо держат соус, поэтому блюдо получается плотным и удобным для неспешного обеда: не закуска на пару вилок, а полноценная горячая тарелка.",
+              "Лосось добавляет рыбный вкус и делает пасту сытнее. Пармезан даёт солёную сырную ноту, томат добавляет лёгкую кислотность рядом со сливками, а орегано поддерживает средиземноморский характер блюда без резкого аромата. Такой состав подойдёт тем, кто ест рыбу и молочные продукты; для безмолочного питания пасту лучше не выбирать.",
+              "Паста стоит 90 000 IDR. Её удобно заказывать, когда хочется знакомого блюда без сложной подачи: вилку феттучине, немного рыбы, сливочный соус и понятный горячий обед в одной тарелке."
+            ]
+          },
+          {
+            "h": "Почему именно феттучине",
+            "p": [
+              "Феттучине - плоская ленточная паста, связанная с римской и тосканской кухней. Итальянское название переводится как «маленькие ленты», и форма хорошо объясняет, почему её часто берут для сливочных и сырных соусов. Широкая поверхность удерживает больше соуса, чем тонкая паста, поэтому каждый кусок ощущается мягче и плотнее.",
+              "Свежие феттучине обычно варят в подсоленной кипящей воде до мягкости, но без разваривания, а затем ненадолго перекладывают в соус. Так паста успевает впитать часть сливочной основы, а кусочки рыбы и томат распределяются по тарелке равномернее. Для блюда с лососем это важно: соус остаётся рядом с лентами, и тарелка не распадается на отдельно сваренную пасту и отдельно добавленную рыбу."
+            ]
+          },
+          {
+            "h": "От римской классики к сливочным версиям",
+            "p": [
+              "История феттучине часто вспоминается рядом с феттучине Альфредо. Альфредо ди Лелио подавал феттучине с маслом и пармезаном в своём римском ресторане «Альфредо алла Скрофа», который открылся в 1914 году. В 1920 году Мэри Пикфорд и Дуглас Фэрбенкс ели там это блюдо и помогли сделать феттучине Альфредо известным в Соединённых Штатах.",
+              "В римской версии соус получают из масла, пармезана и горячей воды от пасты, смешивая их с готовыми феттучине. Сливок в классическом варианте нет, зато за пределами Италии сливочные версии стали привычными: их делают мягче, плотнее и часто соединяют с курицей, грибами или рыбой. Паста с лососем в Signa Cafe ближе к этой международной линии, где сливки служат основой для тёплого соуса, а рыба делает блюдо более сытным."
+            ]
+          },
+          {
+            "h": "С чем сочетать",
+            "p": [
+              "Сливочная паста с лососем хорошо работает как самостоятельное блюдо, но к ней часто берут зелёный салат, хлеб или несладкий напиток. Салат добавляет свежести рядом со сливками и сыром, хлеб помогает подобрать соус с тарелки, а напиток без сахара оставляет вкус рыбы и пармезана на первом плане.",
+              "Днём к такой тарелке логично заказать кофе, особенно если визит пришёлся между завтраком и ужином. Формат Signa Cafe подходит для спокойного обеда одному, встречи за столом или визита с детьми: паста знакомая, порция сытная, вкус мягкий. Для гостей, которые ищут семейное кафе в Нуса Дуа, это удобный вариант на бранч или обед после прогулки."
+            ]
+          },
+          {
+            "h": "Где заказать",
+            "p": [
+              "Signa Cafe работает в Нуса Дуа с 2024 года под коротким девизом Eat. Meet. Create. Адрес: Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Кафе открыто ежедневно с 08:00 до 23:00, последний заказ принимают в 22:30.",
+              "Сюда удобно заглянуть гостям, которые живут или отдыхают в Нуса Дуа, а также тем, кто едет с Букита или из Унгасана и хочет найти горячие основные блюда, десерты и напитки в одном месте. Онлайн-меню и доставка доступны по ссылке https://signa.dishi.rest/, телефон для связи: +62 896 540 27190, Instagram кафе - @signa.cafe. У Signa Cafe рейтинг Google 4.7 на основе больше 1400 отзывов."
+            ]
+          }
+        ],
+        "coverAlt": "Сливочная паста с лососем Salmon Creamy Pasta в Signa Cafe"
+      },
+      "id": {
+        "faq": [
+          {
+            "q": "Berapa harga Salmon Creamy Pasta di Signa Cafe Nusa Dua?",
+            "a": "Salmon Creamy Pasta di Signa Cafe Nusa Dua berharga 90 000 IDR. Hidangan ini berada di bagian MAINS dan berisi fettuccine buatan sendiri dengan saus krim, salmon, tomat, oregano, dan parmesan."
+          },
+          {
+            "q": "Apakah Salmon Creamy Pasta cocok untuk makan di area Bukit?",
+            "a": "Ya, Salmon Creamy Pasta cocok untuk tamu di area Bukit yang mencari pasta ikan dengan saus krim. Berdasarkan isi hidangannya, menu ini sesuai untuk tamu yang makan ikan dan produk susu."
+          },
+          {
+            "q": "Apakah Salmon Creamy Pasta bebas susu?",
+            "a": "Tidak, Salmon Creamy Pasta tidak cocok untuk makanan bebas susu. Saus krim dan parmesan membuat hidangan ini mengandung produk susu."
+          },
+          {
+            "q": "Apa pasangan yang cocok untuk creamy salmon pasta?",
+            "a": "Creamy salmon pasta umum dipasangkan dengan salad hijau, roti, atau minuman yang tidak manis. Pilihan seperti itu membantu menjaga rasa saus krim tetap nyaman saat disantap."
+          }
+        ],
+        "seoTitle": "Salmon Creamy Pasta di Signa Cafe Nusa Dua",
+        "category": "Pasta",
+        "description": "Salmon Creamy Pasta di Signa Cafe Nusa Dua: fettuccine buatan sendiri, saus krim, salmon, tomat, oregano, parmesan.",
+        "keywords": [
+          "salmon creamy pasta nusa dua",
+          "pasta salmon bali",
+          "pasta krim salmon",
+          "signa cafe nusa dua",
+          "makan pasta di bukit",
+          "kafe keluarga nusa dua",
+          "brunch nusa dua",
+          "kopi nusa dua",
+          "pasta fettuccine bali",
+          "makan di ungasan"
+        ],
+        "facts": [
+          [
+            "Nama menu",
+            "Salmon Creamy Pasta"
+          ],
+          [
+            "Harga",
+            "90 000 IDR"
+          ],
+          [
+            "Bagian menu",
+            "MAINS"
+          ],
+          [
+            "Alamat",
+            "Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361"
+          ],
+          [
+            "Jam buka",
+            "08:00-23:00 daily, last order 22:30"
+          ],
+          [
+            "Kontak",
+            "Telepon +62 896 540 27190, menu dan delivery https://signa.dishi.rest/, Instagram @signa.cafe"
+          ]
+        ],
+        "lead": "Salmon Creamy Pasta di Signa Cafe membawa fettuccine ke arah yang akrab bagi penikmat pasta krim: ikan, parmesan, dan sentuhan tomat dalam satu piring utama.",
+        "title": "Salmon Creamy Pasta: fettuccine krim dengan salmon di Nusa Dua",
+        "blocks": [
+          {
+            "h": "Pasta utama yang terasa akrab",
+            "p": [
+              "Di antara pilihan MAINS di Signa Cafe, Salmon Creamy Pasta mudah dikenali sebagai pasta berpita dengan saus krim dan salmon. Hidangan ini berisi fettuccine buatan sendiri, saus krim, salmon, tomat, oregano, dan parmesan, dengan harga 90 000 IDR.",
+              "Saus krim memberi dasar yang lembut dan gurih, salmon membawa rasa ikan yang jelas, sementara parmesan menambah asin dan umami. Tomat bisa memberi sedikit keasaman pada saus berbasis krim, lalu oregano masuk sebagai herba kering yang umum dipakai dalam saus tomat dan gaya Mediterania.",
+              "Pasta ini cocok untuk tamu yang makan ikan dan produk susu. Hidangan ini tidak cocok untuk makanan bebas susu karena memakai saus krim dan parmesan. Informasi itu membantu tamu yang sedang memilih makan sesuai pola makan masing-masing."
+            ]
+          },
+          {
+            "h": "Fettuccine, pita kecil dari tradisi Italia",
+            "p": [
+              "Fettuccine adalah pasta berbentuk pita pipih yang terkait dengan masakan Roma dan Toskana. Dalam bahasa Italia, fettuccine berarti “pita kecil”. Bentuknya membuat saus lebih mudah menempel, terutama saus yang teksturnya lebih tebal seperti saus krim.",
+              "Nama fettuccine juga sering membuat orang teringat pada fettuccine Alfredo. Alfredo di Lelio menyajikan fettuccine dengan mentega dan parmesan di restoran Alfredo alla Scrofa di Roma, yang buka pada 1914. Pada 1920, Mary Pickford dan Douglas Fairbanks makan di Alfredo alla Scrofa, lalu ikut membuat fettuccine Alfredo dikenal di Amerika Serikat.",
+              "Versi tradisional Roma untuk fettuccine Alfredo dibuat dengan mengemulsikan mentega, parmesan, dan air rebusan pasta panas bersama fettuccine matang. Krim umum dipakai dalam banyak versi internasional fettuccine Alfredo dan pasta krim lain, tetapi krim bukan bagian dari versi Roma yang berbasis mentega dan parmesan."
+            ]
+          },
+          {
+            "h": "Mengapa salmon dan saus krim sering berjalan bersama",
+            "p": [
+              "Creamy salmon pasta biasanya dibuat dengan memasak salmon terpisah atau dalam potongan, menyiapkan saus berbasis krim, lalu menggabungkan saus itu dengan pasta matang. Dengan cara ini, pasta bertemu saus di tahap akhir, saat teksturnya masih bisa diatur di wajan atau langsung di piring.",
+              "Fettuccine segar umumnya dimasak dalam air mendidih bergaram sampai cukup empuk, lalu diselesaikan sebentar di dalam saus. Tahap singkat ini penting dalam dunia pasta karena saus melapisi permukaan pasta, bukan sekadar dituangkan di atasnya.",
+              "Dalam piring seperti ini, rasa gurih dari keju, rasa ikan dari salmon, dan sedikit segar dari tomat berada di jalur yang familier bagi penyuka pasta krim. Untuk pendamping, creamy salmon pasta umum dipadukan dengan salad hijau, roti, atau minuman yang tidak manis."
+            ]
+          },
+          {
+            "h": "Kapan memesannya di Signa Cafe",
+            "p": [
+              "Signa Cafe berada di Jl. Dharmawangsa, Jl. Raya Kampial, Benoa, Nusa Dua, Bali 80361. Kafe ini buka setiap hari pukul 08:00 sampai 23:00, dengan pesanan terakhir pukul 22:30. Bagi tamu yang bergerak dari Nusa Dua, Bukit, atau Ungasan, informasi waktu ini membantu saat memilih antara sarapan, brunch yang lebih santai, atau makan malam tanpa terburu-buru.",
+              "Signa Cafe memakai tagline Eat. Meet. Create. dan sudah buka sejak 2024. Tempat ini juga tercatat memiliki rating Google 4.7 dari 1426+ ulasan. Di luar pasta, oven pizza mulai menyala dari 14:00, sementara Salmon Creamy Pasta tetap berada di jalur hidangan utama berbasis fettuccine dan saus krim.",
+              "Untuk tamu yang datang bersama keluarga, pilihan pasta seperti ini bisa masuk dalam suasana kafe keluarga yang ramah anak, selama selera dan kebutuhan makan masing-masing cocok dengan ikan serta produk susu. Tamu yang ingin melihat menu daring atau memesan delivery bisa memakai https://signa.dishi.rest/, menghubungi +62 896 540 27190, atau melihat Instagram @signa.cafe."
+            ]
+          },
+          {
+            "h": "Untuk pencinta pasta krim di Bali selatan",
+            "p": [
+              "Salmon Creamy Pasta cocok untuk tamu yang ingin makan pasta krim dengan rasa ikan yang jelas. Bentuk fettuccine memberi gigitan yang lebih lebar daripada pasta kecil, sehingga saus terasa merata di tiap suapan.",
+              "Bagi sebagian tamu, pasta krim terasa pas saat ingin makan sesuatu yang mengenyangkan tanpa memilih hidangan daging berat. Bagi yang lain, salmon memberi alasan untuk mengambil menu ikan dalam bentuk yang tetap akrab. Jika datang sejak pagi untuk kopi atau sarapan, hidangan ini bisa menjadi pilihan lain ketika waktu makan sudah bergeser ke porsi utama."
+            ]
+          }
+        ],
+        "coverAlt": "Salmon Creamy Pasta dengan fettuccine, saus krim, salmon, tomat, oregano, dan parmesan"
+      }
+    },
     {
       "slug": "vanilla-milkshake-nusa-dua",
       "date": "2026-12-31",

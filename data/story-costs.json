@@ -2010,6 +2010,134 @@
         "reasoning": 0
       },
       "usd": 0.0753
+    },
+    {
+      "at": "2026-12-31T01:00:49.559Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "brief",
+      "seconds": 23,
+      "responseId": "resp_066eaf123d3db3dd006b35a92ce21887d0990fe67caa0863e1",
+      "tokens": {
+        "input": 1071,
+        "cachedInput": 0,
+        "output": 613,
+        "reasoning": 107
+      },
+      "usd": 0.0237
+    },
+    {
+      "at": "2026-12-31T01:01:24.765Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "write:en",
+      "seconds": 35,
+      "responseId": "resp_011061b5a4b009f3006b35a941ad4c87d08fe9752aa3a82276",
+      "tokens": {
+        "input": 3492,
+        "cachedInput": 0,
+        "output": 1705,
+        "reasoning": 69
+      },
+      "usd": 0.0686
+    },
+    {
+      "at": "2026-12-31T01:02:00.344Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 36,
+      "responseId": "resp_051fb05acf56d19e006b35a964e6d887d09fcde4360329e709",
+      "tokens": {
+        "input": 3689,
+        "cachedInput": 0,
+        "output": 2000,
+        "reasoning": 124
+      },
+      "usd": 0.0784
+    },
+    {
+      "at": "2026-12-31T01:02:24.438Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "write:ru",
+      "seconds": 24,
+      "responseId": "resp_00c7797511c83879006b35a988791887d0af3217934f52b518",
+      "tokens": {
+        "input": 5629,
+        "cachedInput": 2816,
+        "output": 2011,
+        "reasoning": 131
+      },
+      "usd": 0.0758
+    },
+    {
+      "at": "2026-12-31T01:02:59.364Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "write:id",
+      "seconds": 35,
+      "responseId": "resp_00744a43416287a3006b35a9a0904487d085a9ef1c1b0c8cb2",
+      "tokens": {
+        "input": 2564,
+        "cachedInput": 0,
+        "output": 1791,
+        "reasoning": 81
+      },
+      "usd": 0.0665
+    },
+    {
+      "at": "2026-12-31T01:03:28.912Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "polish:en",
+      "seconds": 30,
+      "responseId": "resp_0f0385fb23646b62006b35a9c37a4087d0a505e8f4ef5fb9f2",
+      "tokens": {
+        "input": 2941,
+        "cachedInput": 0,
+        "output": 1786,
+        "reasoning": 281
+      },
+      "usd": 0.0683
+    },
+    {
+      "at": "2026-12-31T01:03:58.368Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "polish:ru",
+      "seconds": 29,
+      "responseId": "resp_0786e3af39233178006b35a9e1036887d0ab9931f9f861720a",
+      "tokens": {
+        "input": 4220,
+        "cachedInput": 0,
+        "output": 1832,
+        "reasoning": 0
+      },
+      "usd": 0.0761
+    },
+    {
+      "at": "2026-12-31T01:04:28.259Z",
+      "slug": "salmon-creamy-pasta",
+      "postDate": "2027-01-07",
+      "model": "gpt-5.5",
+      "stage": "polish:id",
+      "seconds": 30,
+      "responseId": "resp_0e1a03c20c1d45f4006b35a9fe76d087d0b7f40ea69dc27ef8",
+      "tokens": {
+        "input": 3184,
+        "cachedInput": 0,
+        "output": 1731,
+        "reasoning": 88
+      },
+      "usd": 0.0678
     }
   ]
 }
