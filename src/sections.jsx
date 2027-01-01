@@ -828,7 +828,7 @@ function BrandSection({ scrapOn }) {
 const MENU_DATA_DEFAULT = [
   { id: 1, title: "Syrniki — cottage cheese pancakes", price: "80k", cat: "breakfast", img: "assets/syrniki.webp", badge: "★ Popular", tags: ["veg"] },
   { id: 2, title: "Big Breakfast", price: "85k", cat: "breakfast", img: "assets/photo-breakfast.webp", badge: "★ Popular" },
-  { id: 3, title: "Best Scramble", price: "55k", cat: "breakfast", img: "assets/photo-9742.webp", tags: ["veg"] },
+  { id: 3, title: "Best Scramble", price: "73k", cat: "breakfast", img: "assets/photo-9742.webp", tags: ["veg"] },
   { id: 4, title: "Pizza Margarita", price: "65k", cat: "pizza", img: "assets/pizza-margherita.webp", badge: "from 14:00", tags: ["veg"] },
   { id: 5, title: "Creamy Beef Bacon Pasta", price: "80k", cat: "pasta", img: "assets/photo-dinner.webp" },
   { id: 6, title: "Big Poke Bowl", price: "75k", cat: "main", img: "assets/photo-9887.webp", badge: "★ Chef's" },
