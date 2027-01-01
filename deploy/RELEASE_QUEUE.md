@@ -135,3 +135,15 @@
 - Finished 2026-11-09: independent technical POST PASS and editorial POST PASS. Public JSON SHA `643b72111bea9b1a2b0fca05b3f6323a7bfd6bc8c82857c77b420d2fb464b61d`, 10 stored/9 published, 33 sitemap URLs. Future 12Nov URLs 302 to matching indexes and absent from feed/sitemap/llms; all four referenced assets byte-match. Private cost/pricing/admin source paths remain403.
 - Repeat acceptance 13:58:38-13:59:17 WITA: existing Thursday slot reused, no paid generation, no duplicate announcement; cost SHA `9a34418fca8615c0ee0833889a6b495d5182309ac492fcf345944ae4fc5198f6` unchanged, $1.5253 November; TG receipt18422 unchanged; pending=false. Crontab active09:00Thursday WITA. Actual future calendar opening remains unobserved until12Nov.
 - Evidence: `deploy/evidence/signa-stories-recovery-20261109.json`, `docs/incidents/signa-stories-recovery-20261109.md`. Documentation-only closure does not rebuild or relabel source77db708/artifactd6c9c5. No new qualified CI/blue-green claim and no VPS push credential provisioned.
+
+<a id="signa-menu-price-20270101"></a>
+
+## signa-menu-price-20270101 - DONE LIVE a81f0052a 01.01.2027 17:26:34 WITA
+
+- [№51](https://github.com/irazex/SIGNA-site/pull/51). Три цены меню Signa синхронизированы с базовым прайсом. На сайте с 01.01.2027 17:26:34 WITA, `a81f0052a69a54d3e52ce0089802118abc51d968`.
+- Best Scramble 55k → 73k, French Omelette 75k → 85k, Norwegian salmon soup 70k → 99k. Caesar 79k уже совпадал. Источник: базовый прайс Syrve, read-only 01.01 в 13:03 WITA. Цены доставки, касса, iiko и Dishi не изменены.
+- ИТОГ PASS независимого ревью DATA/INT/LOGIC/MONEY/REL/SEC на 9d3587f2abce9d04fd7b3421d2ff175152716f0d, дерево 0d609073c77f102369772899c579fdaffe2db14d совпало с main. Сборка и build:check прошли, тесты 24/24; 12/12 статических Offer, 24/24 no-JS. Нативный PHP/Chromium в Cloud недоступен; реальные серверные EN/RU/ID проверены на проде.
+- Точечный выпуск с Balilikko под общим замком и замком FTPS-хостинга: 6/6 прежних файлов совпали с базой 60f007fa5f41c8804e9bb3d9d417402a5ef3ef20; сохранена и проверена резервная копия, затем 6/6 новых файлов атомарно заменены по одному. На хосте тронуты только content.json, js/core.js и четыре HTML-шаблона.
+- Откат: закрытая папка хостинга ~/.signa-menu-price-rollback-a81f0052a69a-20270101T092345Z (6 исходных файлов и manifest.json с SHA256). Оба замка сняты штатно.
+- По FTPS после выката и после наблюдения 6/6 совпали с Git, HTTPS content.json/core.js совпали с Git. Публичное меню EN/RU/ID: 12/12 цен в каждом языке, включая 73k, 85k, 99k и неизменные 79k. Главная, о кафе, контакты во всех трёх языках, Stories, Pizza, sitemap, llms и admin HTTP 200.
+- OBSERVE_OK 17:42:37 WITA: 64/64 проверок за 15 минут; два HTTPS-журнала за период после переключения содержат 82 запроса, 0 ответов 5xx. Откат не потребовался.
