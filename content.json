@@ -1,5 +1,5 @@
 {
-  "version": "20261205a",
+  "version": "20270101a",
   "site": {
     "tagline": "Eat. Meet. Create.",
     "since": "2024",
@@ -57,7 +57,7 @@
     {
       "id": 3,
       "title": "Best Scramble",
-      "price": "55k",
+      "price": "73k",
       "cat": "breakfast",
       "img": "assets/menu-03-best-scramble.webp",
       "tags": [
@@ -87,7 +87,7 @@
     {
       "id": 5,
       "title": "French Omelette",
-      "price": "75k",
+      "price": "85k",
       "cat": "breakfast",
       "img": "assets/menu-05-french-omelette.webp",
       "tags": [],
@@ -154,7 +154,7 @@
     {
       "id": 10,
       "title": "Norwegian salmon soup",
-      "price": "70k",
+      "price": "99k",
       "cat": "main",
       "img": "assets/menu-10-norwegian-salmon-soup.webp",
       "desc": "Creamy fish broth with salmon, carrot, potato and croutons.",
