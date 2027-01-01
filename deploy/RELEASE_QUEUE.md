@@ -136,6 +136,18 @@
 - Repeat acceptance 13:58:38-13:59:17 WITA: existing Thursday slot reused, no paid generation, no duplicate announcement; cost SHA `9a34418fca8615c0ee0833889a6b495d5182309ac492fcf345944ae4fc5198f6` unchanged, $1.5253 November; TG receipt18422 unchanged; pending=false. Crontab active09:00Thursday WITA. Actual future calendar opening remains unobserved until12Nov.
 - Evidence: `deploy/evidence/signa-stories-recovery-20261109.json`, `docs/incidents/signa-stories-recovery-20261109.md`. Documentation-only closure does not rebuild or relabel source77db708/artifactd6c9c5. No new qualified CI/blue-green claim and no VPS push credential provisioned.
 
+<a id="signa-salmon-story-price-20270101"></a>
+
+## signa-salmon-story-price-20270101 - DONE LIVE 555512917 01.01.2027 23:16:17 WITA
+
+- [№53](https://github.com/irazex/SIGNA-site/pull/53). Цена норвежского супа в Stories исправлена на 99k. На сайте с 01.01.2027 23:16:17 WITA, `5555129178eb503853cdcd42d7a27512a332a8f5`.
+- Только статья norwegian-salmon-soup-nusa-dua и 12 полей EN/RU/ID в data/stories.json: 70 000 IDR → 99 000 IDR, Rp70.000 → Rp99.000. Остальные 15 постов неизменны (всего 16), будущий salmon-creamy-pasta-nusa-dua от 07.01 сохранён. Меню уже 99k, касса, iiko, Dishi, GoFood не изменены.
+- Независимый ИТОГ PASS на 1f7669f53e8dd29a2f314e6d1922d4154f6ea4d8, дерево 32119f115a72f5ea9cafdc5feae4b6882a9969e3 совпало с main. Штатный new-story.mjs --check: 16/16, 0 предупреждений; Stories/cron 24/24, git diff --check PASS.
+- Прежний stories.json на HTTPS и FTPS побайтно совпал с базой 0fd2858c7611ff9a49100c4698bdf539f56f19a3, blob 2c74d3ad4d25424b9e1b86de383d13ff754106ed. Проверены чистота tracked story и отсутствие generator/acquire/pending response. Под общим, weekly и хостинговым замками выполнен защищённый FTPS atomic swap только data/stories.json; costs/admin, обложки, пинги и уведомления не тронуты.
+- Откат: закрытая резервная папка хостинга ~/.signa-salmon-price-rollback-5555129178eb-20270101T151510Z (исходный stories.json и manifest.json), оба сверены. До и после наблюдения FTPS/HTTPS нового JSON побайтно совпали с Git, SHA256 fb3386ede077cbbce98ee00f094bce2af751e15881bd0fb72f71792406589ddf. Все три замка штатно сняты.
+- EN/RU/ID статьи 200: видимая цена 99 000 / Rp99.000, MenuItem Offer.price 99000, FAQ 99k; старые 70k отсутствуют в статье, JSON-LD/FAQ и meta. Цены меню EN/RU/ID 99k. Feed и индонезийский список Stories — лишь замена цены; EN/RU список, sitemap, llms, три версии другой статьи и content.json побайтно неизменны; будущие три маршрута 404, private endpoints 403/403/401 без изменений.
+- OBSERVE_OK 23:32:26 WITA: 75/75 HTTP-проверок за 15 минут; 98 запросов после выпуска в двух SSL-журналах, 0 ответов 5xx. Откат не потребовался.
+
 <a id="signa-menu-price-20270101"></a>
 
 ## signa-menu-price-20270101 - DONE LIVE a81f0052a 01.01.2027 17:26:34 WITA

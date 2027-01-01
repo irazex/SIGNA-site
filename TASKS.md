@@ -5,6 +5,8 @@
 
 ## 🟡 В работе
 
+- [x] **01.01.2027 — Signa Stories: цена норвежского супа с лососем.** Исправлено во всех трёх языках; выпущено 23:16 WITA, 75/75 проверок, 0 ответов 5xx. [PR #53](https://github.com/irazex/SIGNA-site/pull/53) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-salmon-story-price-20270101).
+
 - [x] **01.01.2027 — синхронизация трёх цен сайта с базовыми ценами Signa.** Выпущено в 17:26 WITA; 12/12 цен на EN/RU/ID, 64/64 проверок, 0 ответов 5xx. [PR #51](https://github.com/irazex/SIGNA-site/pull/51) · [запись выпуска](deploy/RELEASE_QUEUE.md#signa-menu-price-20270101).
 
 - [x] **26.12.2026. Повторный обход четырёх языковых страниц в Bing.**
